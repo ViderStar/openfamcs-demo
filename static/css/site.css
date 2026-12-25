@@ -1,4 +1,4 @@
-/* EDU FAMCS platform — site layer on top of brand/tokens.css + brand/components.css.
+/* OPEN FAMCS platform — site layer on top of brand/tokens.css + brand/components.css.
    Section 1: page chrome and shared helpers written for the platform.
    Section 2: page patterns lifted from the brand UI kit (ui-kit.html) — reuse these classes.
    Colors only via var(--…). Feature apps put page-specific CSS in apps/<app>/static/<app>/<app>.css. */
@@ -213,7 +213,7 @@ details.callout.md>summary+*{margin-top:0}
 @media (max-width:980px){.streams{grid-template-columns:1fr}.soon{flex-wrap:wrap}.soon .tags{margin-left:0}}
 
 /* Как устроено */
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.flow{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:16px}
 .flow-i{display:flex;flex-direction:column;gap:28px;padding:24px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line)}
 .flow-i .fi{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--surface-2);color:var(--heading)}
 .flow-i .fi .ico{width:26px;height:26px}
@@ -395,7 +395,7 @@ details.callout.md>summary+*{margin-top:0}
 .ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
 .ftr ul a{color:var(--snow-2);text-decoration:none}.ftr ul a:hover{color:var(--heading)}
 .ftr-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--night-line);font-size:13px;color:var(--snow-faint)}
-.ftr-big{margin-top:56px;font:800 min(176px,calc((100vw - 2 * var(--gutter)) / 7.8))/.8 var(--font-display);letter-spacing:-.05em;color:var(--night-2);white-space:nowrap;user-select:none}
+.ftr-big{margin-top:56px;font:800 min(146px,calc((100vw - 2 * var(--gutter)) / 8.2))/.8 var(--font-display);letter-spacing:-.05em;color:var(--night-2);white-space:nowrap;user-select:none}
 .ftr-big .d{color:var(--orange);opacity:.7}
 @media (max-width:860px){.ftr-top{grid-template-columns:1fr 1fr}.ftr-top>div:first-child{grid-column:1/-1}.ftr-top img{height:40px}}
 /* ── 3. Auth (allauth pages; accounts app may restyle) ─────────────── */
@@ -413,7 +413,7 @@ details.callout.md>summary+*{margin-top:0}
 
 /* короткие страницы: подвал не должен быть выше контента */
 body.pg-short .ftr{padding-top:40px}
-body.pg-short .ftr-big{margin-top:28px;font-size:min(96px,calc((100vw - 2 * var(--gutter)) / 7.8))}
+body.pg-short .ftr-big{margin-top:28px;font-size:min(96px,calc((100vw - 2 * var(--gutter)) / 8.2))}
 .demo-bar{padding:8px 16px;text-align:center;font-size:13px;line-height:1.4;background:var(--accent);color:var(--on-accent)}
 
 /* ── 4. Flat layer (design/flat): no boxes — type, whitespace, hairlines ─────────────
@@ -500,8 +500,10 @@ details.callout.md>:not(summary){margin:0 0 16px}
 .stat-tile.is-on{border-top:2px solid var(--heading)}
 
 /* flow (steps) */
-.flow{gap:0 32px}
+.flow{gap:28px 32px}
 .flow-i,.flow-i.hl{padding:20px 0 0;gap:20px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--text)}
+a.flow-i{text-decoration:none}
+a.flow-i:hover .h4{color:var(--link)}
 .flow-i .fi,.flow-i.hl .fi{width:auto;height:auto;border-radius:0;background:none;color:var(--muted);justify-content:start}
 .flow-i.hl .fi{color:var(--accent-ink)}
 .flow-i.hl .h4{color:var(--heading)}

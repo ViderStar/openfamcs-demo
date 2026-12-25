@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Доверительные интервалы и проверка гипотез — Основы машинного обучения · OPEN FAMCS</title>
+<meta name="description" content="Доверительные интервалы и проверка гипотез: урок бесплатного курса «Основы машинного обучения» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/ml-basics/math/intervaly-i-proverka-gipotez/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/ml-basics/math/intervaly-i-proverka-gipotez/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "yOmQoPkL6Fco5Ju43b76DemcQZ4At0IjzcbL3uwkB9OYlY298fCEGbcCQ9e4QfZP"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/math/intervaly-i-proverka-gipotez/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/" aria-current="page"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/ml-basics/#m-math">Математическая база</a></div>
+<h1 class="h1">Доверительные интервалы и проверка гипотез</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 16</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/" aria-current="page"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/" aria-current="step" title="1. Доверительные интервалы и проверка гипотез" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Доверительные интервалы и проверка гипотез</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Математическая база</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>15&nbsp;мин</span></div>
+    <h3 class="h3">Доверительные интервалы и проверка гипотез</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/math/intervaly-i-proverka-gipotez/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Точечная оценка без указания точности почти бесполезна: «конверсия выросла на 0,3 п.п.» — это сигнал или шум? Доверительные интервалы и проверка гипотез дают формальный ответ. Тот же аппарат решает, выкатывать ли новую модель рекомендаций по итогам A/B-теста, и является частью ежедневной работы ML-инженера.</p>
+<h2 id="доверительный-интервал">Доверительный интервал</h2>
+<p><strong>Доверительный интервал</strong> уровня <span class="tex">1-\alpha</span> для параметра <span class="tex">\theta</span> — пара статистик <span class="tex">\big(\underline\theta(X),\overline\theta(X)\big)</span>, для которой</p>
+<div class="tex tex-block">P\big(\underline\theta(X)&lt;\theta&lt;\overline\theta(X)\big)\ge1-\alpha.</div>
+<p>Случаен здесь интервал, а не параметр. Частотная интерпретация: если повторять эксперимент много раз и каждый раз строить интервал уровня 95%, около 95% интервалов накроют истинное <span class="tex">\theta</span>. Утверждение «с вероятностью 95% параметр лежит в этом конкретном интервале» формально неверно: после наблюдения интервал фиксирован, и параметр либо внутри, либо нет. (Такое утверждение допустимо лишь для байесовского «достоверного» интервала с априорным распределением.)</p>
+<h3 id="интервал-для-среднего">Интервал для среднего</h3>
+<p>Выборка <span class="tex">x_1,\dots,x_n\sim\mathcal{N}(\mu,\sigma^2)</span>.</p>
+<p><strong>Известная <span class="tex">\sigma</span>.</strong> Статистика <span class="tex">\sqrt n(\bar x-\mu)/\sigma\sim\mathcal{N}(0,1)</span>, значит</p>
+<div class="tex tex-block">\mu\in\Big(\bar x-z_{1-\alpha/2}\tfrac{\sigma}{\sqrt n},\ \bar x+z_{1-\alpha/2}\tfrac{\sigma}{\sqrt n}\Big),\quad z_{0{,}975}\approx1{,}96.</div>
+<p><strong>Неизвестная <span class="tex">\sigma</span></strong> (обычный случай). Заменяем её на <span class="tex">s</span>, но статистика <span class="tex">\sqrt n(\bar x-\mu)/s</span> уже не нормальна: она имеет <strong>распределение Стьюдента</strong> <span class="tex">t_{n-1}</span> — отношение стандартной нормальной величины к независимой от неё <span class="tex">\sqrt{\chi^2_{n-1}/(n-1)}</span> (для нормальной выборки <span class="tex">\bar x</span> и <span class="tex">s^2</span> независимы — теорема Фишера). У него тяжелее хвосты, так как <span class="tex">s</span> тоже случайно:</p>
+<div class="tex tex-block">\mu\in\Big(\bar x-t_{n-1,1-\alpha/2}\tfrac{s}{\sqrt n},\ \bar x+t_{n-1,1-\alpha/2}\tfrac{s}{\sqrt n}\Big).</div>
+<p>При <span class="tex">n=10</span> квантиль <span class="tex">t_{9,0{,}975}=2{,}26</span>, при <span class="tex">n=30</span> — <span class="tex">2{,}05</span>, при <span class="tex">n\to\infty</span> стремится к <span class="tex">1{,}96</span>. Вывод точной формулы использует нормальность выборки; для не слишком скошенных данных при большом <span class="tex">n</span> по ЦПТ (<a href="/openfamcs-demo/handbook/math/teoriya-veroyatnostej/" rel="noopener noreferrer nofollow">теория вероятностей</a>) интервал остаётся приблизительно верным.</p>
+<p><strong>Интервал для дисперсии.</strong> Статистика <span class="tex">(n-1)s^2/\sigma^2\sim\chi^2_{n-1}</span> — распределена как сумма квадратов <span class="tex">n-1</span> (а не <span class="tex">n</span>: одна степень свободы ушла на <span class="tex">\bar x</span>) независимых стандартных нормальных величин. Отсюда, обозначая через <span class="tex">\chi^2_{n-1,q}</span> квантиль уровня <span class="tex">q</span>,</p>
+<div class="tex tex-block">\sigma^2\in\Big(\frac{(n-1)s^2}{\chi^2_{n-1,1-\alpha/2}},\ \frac{(n-1)s^2}{\chi^2_{n-1,\alpha/2}}\Big).</div>
+<p>Интервал несимметричен и очень чувствителен к ненормальности выборки.</p>
+<p><strong>Интервал для доли</strong> (CTR, конверсия): нормальная аппроксимация <span class="tex">\hat p\pm z\sqrt{\hat p(1-\hat p)/n}</span> плохо работает при малых <span class="tex">n</span> и <span class="tex">p</span> у границ; лучше интервал Уилсона (Wilson, 1927; <code>statsmodels.stats.proportion.proportion_confint(..., method='wilson')</code>).</p>
+<h2 id="проверка-гипотез">Проверка гипотез</h2>
+<p><strong>Статистическая гипотеза</strong> — предположение о распределении данных. Формулируют две: <strong>нулевую</strong> <span class="tex">H_0</span> (обычно «эффекта нет») и <strong>альтернативу</strong> <span class="tex">H_1</span>. По выборке вычисляют <strong>статистику критерия</strong> <span class="tex">T</span>, чьё распределение при <span class="tex">H_0</span> известно. Решение принимают по её значению: нулевую отвергают, если <span class="tex">T</span> оказалась в маловероятной при <span class="tex">H_0</span> области.</p>
+<p>Возможны две ошибки:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><span class="tex">H_0</span> верна</th>
+<th><span class="tex">H_0</span> неверна</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Отвергли <span class="tex">H_0</span></td>
+<td>ошибка I рода, вероятность <span class="tex">\alpha</span> (ложная тревога)</td>
+<td>верное решение, <strong>мощность</strong> <span class="tex">1-\beta</span></td>
+</tr>
+<tr>
+<td>Не отвергли <span class="tex">H_0</span></td>
+<td>верное решение</td>
+<td>ошибка II рода, вероятность <span class="tex">\beta</span> (пропуск эффекта)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Уровень значимости</strong> <span class="tex">\alpha</span> (как правило, <span class="tex">0{,}05</span>) выбирается заранее и задаёт допустимую вероятность ошибки I рода. <strong>p-value</strong> — вероятность при условии <span class="tex">H_0</span> получить значение статистики не менее экстремальное, чем наблюдённое. Если <span class="tex">p&lt;\alpha</span>, <span class="tex">H_0</span> отвергается. Тест Колмогорова из ноутбука лекции — типичный пример: <span class="tex">T=\sqrt n\sup_x|F_n(x)-F_0(x)|</span>, а p-value — хвост распределения Колмогорова. Это распределение выведено для полностью заданной непрерывной <span class="tex">F_0</span>; если параметры <span class="tex">F_0</span> оценены по той же выборке (как <span class="tex">\hat\lambda</span> в ноутбуке) или <span class="tex">F_0</span> дискретна (Пуассон), тест становится консервативным, и p-value завышено — нужна поправка Лиллиефорса или параметрический бутстрап.</p>
+<h3 id="как-p-value-читают-неверно">Как p-value читают неверно</h3>
+<ul>
+<li><strong>Это не вероятность <span class="tex">H_0</span>.</strong> <span class="tex">p=0{,}03</span> не означает «с вероятностью 97% эффект есть»: <span class="tex">P(\text{данные}\mid H_0)\neq P(H_0\mid\text{данные})</span>, и для обратного нужен априорный <span class="tex">P(H_0)</span> (та же логика, что в формуле Байеса с редкой болезнью).</li>
+<li><strong>Значимость — не важность.</strong> На огромной выборке ничтожная разница даёт <span class="tex">p&lt;10^{-10}</span>; значимость не равна важности. Всегда смотрите на эффект и его интервал.</li>
+<li><strong><span class="tex">p&gt;\alpha</span> — не доказательство отсутствия эффекта,</strong> а лишь отсутствие свидетельств. Возможно, мощности не хватило.</li>
+<li><strong>p-value случайно.</strong> При верной <span class="tex">H_0</span> и непрерывной статистике оно равномерно на <span class="tex">[0,1]</span>: 5% экспериментов «значимы» просто по случайности.</li>
+</ul>
+<h3 id="мощность-и-размер-выборки">Мощность и размер выборки</h3>
+<p>Мощность <span class="tex">1-\beta</span> — вероятность обнаружить эффект данного размера. Она растёт с размером эффекта <span class="tex">\delta</span>, с <span class="tex">n</span>, с <span class="tex">\alpha</span> и падает с шумом <span class="tex">\sigma</span>. Для сравнения двух средних с равными группами по <span class="tex">n</span> приблизительно</p>
+<div class="tex tex-block">n=\frac{2\,(z_{1-\alpha/2}+z_{1-\beta})^2\,\sigma^2}{\delta^2}\quad\text{на группу}.</div>
+<p>При <span class="tex">\alpha=0{,}05</span>, мощности <span class="tex">0{,}8</span> получаем <span class="tex">(1{,}96+0{,}84)^2\cdot2\approx15{,}7</span>, то есть <span class="tex">n\approx15{,}7\,\sigma^2/\delta^2</span>. Эффект вдвое меньше требует в 4 раза больше данных. Размер выборки рассчитывают <strong>до</strong> эксперимента, исходя из <strong>минимального детектируемого эффекта</strong> (MDE, minimum detectable effect) — наименьшего эффекта, который имеет смысл для бизнеса, — а не подгоняют по ходу.</p>
+<h2 id="стандартные-критерии">Стандартные критерии</h2>
+<p>Критерии из ноутбука лекции 4 (нормальность, дисперсии, средние, корреляция) и несколько соседних — с условиями применимости:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Критерий</th>
+<th>Допущения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>нормальность</td>
+<td>Шапиро–Уилк (<code>shapiro</code>)</td>
+<td>на больших <span class="tex">n</span> отвергает из-за малейших отклонений — смотрите QQ-график</td>
+</tr>
+<tr>
+<td>равенство дисперсий</td>
+<td>Левене (<code>levene</code>), F-критерий</td>
+<td>F-критерий очень чувствителен к ненормальности, Левене устойчивее</td>
+</tr>
+<tr>
+<td>равенство средних, 2 выборки</td>
+<td>t-тест Уэлча (<code>ttest_ind(equal_var=False)</code>)</td>
+<td>примерная нормальность средних; дисперсии могут различаться</td>
+</tr>
+<tr>
+<td>парные наблюдения</td>
+<td>парный t-тест (<code>ttest_rel</code>)</td>
+<td>нормальность разностей</td>
+</tr>
+<tr>
+<td>сравнение без нормальности</td>
+<td>Манна–Уитни (<code>mannwhitneyu</code>)</td>
+<td>независимость; проверяет <span class="tex">P(X&gt;Y)=\tfrac12</span> (сдвиг распределений), а не равенство средних</td>
+</tr>
+<tr>
+<td>независимость категорий</td>
+<td><span class="tex">\chi^2</span> на таблице сопряжённости (<code>chi2_contingency</code>)</td>
+<td>ожидаемые частоты <span class="tex">\ge5</span></td>
+</tr>
+<tr>
+<td>линейная связь</td>
+<td>значимость корреляции Пирсона (<code>pearsonr</code>)</td>
+<td>двумерная нормальность; ранговый вариант — <code>spearmanr</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>t-тест Уэлча</strong> для двух выборок: <span class="tex">t=\dfrac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}</span> с приближённым числом степеней свободы по Уэлчу–Саттертвейту. Классический тест Стьюдента требует <span class="tex">\sigma_1=\sigma_2</span>; Уэлч этого не требует и почти ничего не теряет при равенстве, поэтому по умолчанию берут его. Проверка равенства дисперсий перед t-тестом как обязательный «шаг 1» — устаревшая практика: двухэтапная процедура сама искажает уровень значимости.</p>
+<h3 id="две-доли-z-тест-ctr-конверсия">Две доли: z-тест (CTR, конверсия)</h3>
+<p>Главный случай A/B: <span class="tex">x_1</span> из <span class="tex">n_1</span> в контроле и <span class="tex">x_2</span> из <span class="tex">n_2</span> в тесте, <span class="tex">\hat p_j=x_j/n_j</span>, <span class="tex">H_0:p_1=p_2</span>. При <span class="tex">H_0</span> у обеих групп одна доля, её оценивают пулом <span class="tex">\hat p=\frac{x_1+x_2}{n_1+n_2}</span>, и по ЦПТ</p>
+<div class="tex tex-block">z=\frac{\hat p_2-\hat p_1}{\sqrt{\hat p(1-\hat p)\big(\frac1{n_1}+\frac1{n_2}\big)}}\approx\mathcal{N}(0,1),\qquad p\text{-value}=2\big(1-\Phi(|z|)\big).</div>
+<p>Пример: контроль <span class="tex">480/10\,000</span> (<span class="tex">4{,}8\%</span>), тест <span class="tex">540/10\,000</span> (<span class="tex">5{,}4\%</span>). Пул <span class="tex">\hat p=0{,}051</span>, <span class="tex">\mathrm{SE}=0{,}00311</span>, <span class="tex">z=1{,}93</span>, <span class="tex">p=0{,}054</span> — на уровне <span class="tex">0{,}05</span> эффект не подтверждён, хотя относительный рост <span class="tex">+12{,}5\%</span> выглядит внушительно. Для интервала разности стандартную ошибку берут <strong>без</strong> пула (при <span class="tex">H_1</span> доли разные): <span class="tex">\sqrt{\hat p_1(1-\hat p_1)/n_1+\hat p_2(1-\hat p_2)/n_2}=0{,}00311</span>, интервал <span class="tex">+0{,}60</span> п.п. <span class="tex">\pm\,0{,}61</span>, то есть <span class="tex">(-0{,}01;\ +1{,}21)</span> п.п.: он едва задевает ноль, и честный вывод — «данных мало». Чтобы уверенно ловить такой эффект (<span class="tex">\delta=0{,}6</span> п.п.) при мощности <span class="tex">0{,}8</span>, нужно около <span class="tex">21\,100</span> пользователей на группу — по формуле выше с <span class="tex">\sigma^2=p_1(1-p_1)+p_2(1-p_2)</span> вместо <span class="tex">2\sigma^2</span>. Квадрат <span class="tex">z</span> совпадает со статистикой <span class="tex">\chi^2</span> на таблице <span class="tex">2\times2</span> без поправки на непрерывность; в коде — <code>statsmodels.stats.proportion.proportions_ztest</code>. Подробнее — в <a href="/openfamcs-demo/handbook/math/statistika-ab-testov/" rel="noopener noreferrer nofollow">статистике A/B-тестов</a>.</p>
+<h2 id="множественные-сравнения">Множественные сравнения</h2>
+<p>Если проверить 20 независимых гипотез при <span class="tex">\alpha=0{,}05</span> и все <span class="tex">H_0</span> верны, вероятность хотя бы одной ложной тревоги — <span class="tex">1-0{,}95^{20}\approx64\%</span>. Это важно при тестировании множества метрик, сегментов, вариантов. Две защиты:</p>
+<ul>
+<li><strong>Бонферрони</strong>: отвергать при <span class="tex">p_i&lt;\alpha/m</span>. Контролирует вероятность хотя бы одной ошибки (FWER); консервативна при больших <span class="tex">m</span>.</li>
+<li><strong>Бенджамини–Хохберг</strong> (1995): отсортировать <span class="tex">p_{(1)}\le\dots\le p_{(m)}</span>, найти наибольшее <span class="tex">k</span> с <span class="tex">p_{(k)}\le\frac km\alpha</span> и отвергнуть первые <span class="tex">k</span> гипотез. Контролирует долю ложных открытий (FDR) — разумный выбор при сотнях гипотез и допустимой доле ложных срабатываний. Реализация: <code>statsmodels.stats.multitest.multipletests(p, method='fdr_bh')</code>. Гарантия <span class="tex">\mathrm{FDR}\le\alpha\,m_0/m</span> (<span class="tex">m_0</span> — число верных <span class="tex">H_0</span>) доказана для <strong>независимых</strong> статистик и при условии положительной регрессионной зависимости (PRDS): метрики движутся вместе, как положительно коррелированные нормальные величины. Для произвольной зависимости используют поправку Бенджамини–Йекутили: порог <span class="tex">\frac km\alpha/c(m)</span>, <span class="tex">c(m)=\sum_{i=1}^m\frac1i</span> (при <span class="tex">m=20</span> — <span class="tex">3{,}6</span>, <code>method='fdr_by'</code>), заметно строже. Метрики с отрицательной связью (выручка на сессию против числа сессий) условие нарушают.</li>
+</ul>
+<p>Другой способ нарваться на ту же проблему — «подглядывание»: проверять p-value каждый день и остановить тест, когда оно упало ниже <span class="tex">0{,}05</span>. Уровень ошибки I рода при этом растёт в разы; нужна заранее фиксированная длительность либо последовательные критерии.</p>
+<h2 id="бутстрап-интервалы-и-ab-тесты">Бутстрап-интервалы и A/B-тесты</h2>
+<p>Когда распределение статистики неизвестно (медиана, отношение метрик, AUC), используйте процентильный бутстрап из <a href="/openfamcs-demo/handbook/math/ocenki-parametrov-i-mmp/" rel="noopener noreferrer nofollow">предыдущей главы</a>: 2,5% и 97,5% квантили распределения <span class="tex">T^*</span>. Для разности метрик в A/B ресэмплируют пользователей в каждой группе, пересчитывают метрику и берут интервал разности: если он не содержит нуля, эффект значим примерно на уровне 5%.</p>
+<p>В A/B-тестах <a href="/openfamcs-demo/handbook/recsys/prodakshen-i-ab-testy/" rel="noopener noreferrer nofollow">рекомендательной системы</a> работает та же схема: <span class="tex">H_0</span> — «модели одинаковы по целевой метрике», рандомизация по пользователям, MDE и длительность определяются до старта, решение — по интервалу эффекта и guardrail-метрикам. Специфика: метрики на уровне пользователя с выбросами (чек), зависимость событий одного пользователя (считайте на уровне пользователя, не события), CUPED (Deng et al., 2013) — снижение дисперсии за счёт ковариаты из периода до эксперимента.</p>
+<p><strong>Проверки самого эксперимента.</strong> Прежде чем читать результат, сверяют <strong>SRM</strong> (sample ratio mismatch): фактическое деление трафика против плана через <span class="tex">\chi^2</span> на количествах. При плане <span class="tex">50/50</span> на <span class="tex">100\,000</span> пользователей наблюдение <span class="tex">50\,900/49\,100</span> даёт <span class="tex">\chi^2=32{,}4</span>, <span class="tex">p=1{,}3\cdot10^{-8}</span>: это ошибка назначения или логирования, а не случайность, и метрики такого теста недостоверны (на практике тревогу поднимают при <span class="tex">p&lt;0{,}001</span>). <strong>A/A-тест</strong> — та же сплит-система без различий между группами: p-value должны быть равномерны на <span class="tex">[0,1]</span>, а доля значимых — около <span class="tex">\alpha</span>. В симуляции на <span class="tex">2000</span> A/A-тестов по <span class="tex">10\,000</span> пользователей при <span class="tex">p=5\%</span> значимыми были <span class="tex">4{,}65\%</span>, а гистограмма p-value по пяти корзинам — <span class="tex">397/404/408/419/372</span>.</p>
+<h2 id="код">Код</h2>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+<span class="tok-k">from</span> scipy <span class="tok-k">import</span> stats
+
+rng <span class="tok-p">=</span> np<span class="tok-p">.</span>random<span class="tok-p">.</span>default_rng<span class="tok-p">(</span><span class="tok-n">0</span><span class="tok-p">)</span>
+a <span class="tok-p">=</span> rng<span class="tok-p">.</span>lognormal<span class="tok-p">(</span><span class="tok-n">3.00</span><span class="tok-p">,</span> <span class="tok-n">0.8</span><span class="tok-p">,</span> <span class="tok-n">4000</span><span class="tok-p">)</span>      <span class="tok-c"># контроль: чеки</span>
+b <span class="tok-p">=</span> rng<span class="tok-p">.</span>lognormal<span class="tok-p">(</span><span class="tok-n">3.03</span><span class="tok-p">,</span> <span class="tok-n">0.8</span><span class="tok-p">,</span> <span class="tok-n">4000</span><span class="tok-p">)</span>      <span class="tok-c"># тест: эффект ~+3%</span>
+
+<span class="tok-c"># t-интервал для среднего</span>
+m<span class="tok-p">,</span> se <span class="tok-p">=</span> a<span class="tok-p">.</span>mean<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> stats<span class="tok-p">.</span>sem<span class="tok-p">(</span>a<span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>stats<span class="tok-p">.</span>t<span class="tok-p">.</span>interval<span class="tok-p">(</span><span class="tok-n">0.95</span><span class="tok-p">,</span> df<span class="tok-p">=</span><span class="tok-f">len</span><span class="tok-p">(</span>a<span class="tok-p">)</span> <span class="tok-p">-</span> <span class="tok-n">1</span><span class="tok-p">,</span> loc<span class="tok-p">=</span>m<span class="tok-p">,</span> scale<span class="tok-p">=</span>se<span class="tok-p">)</span><span class="tok-p">)</span>
+
+<span class="tok-c"># тест Уэлча и Манна–Уитни</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>stats<span class="tok-p">.</span>ttest_ind<span class="tok-p">(</span>b<span class="tok-p">,</span> a<span class="tok-p">,</span> equal_var<span class="tok-p">=</span><span class="tok-k">False</span><span class="tok-p">)</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>stats<span class="tok-p">.</span>mannwhitneyu<span class="tok-p">(</span>b<span class="tok-p">,</span> a<span class="tok-p">,</span> alternative<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">two-sided</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>stats<span class="tok-p">.</span>shapiro<span class="tok-p">(</span>a<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">500</span><span class="tok-p">]</span><span class="tok-p">)</span><span class="tok-p">.</span>pvalue<span class="tok-p">)</span>    <span class="tok-c"># нормальность чеков отвергается</span>
+
+<span class="tok-c"># бутстрап-интервал разности средних</span>
+d <span class="tok-p">=</span> <span class="tok-p">[</span>rng<span class="tok-p">.</span>choice<span class="tok-p">(</span>b<span class="tok-p">,</span> b<span class="tok-p">.</span>size<span class="tok-p">)</span><span class="tok-p">.</span>mean<span class="tok-p">(</span><span class="tok-p">)</span> <span class="tok-p">-</span> rng<span class="tok-p">.</span>choice<span class="tok-p">(</span>a<span class="tok-p">,</span> a<span class="tok-p">.</span>size<span class="tok-p">)</span><span class="tok-p">.</span>mean<span class="tok-p">(</span><span class="tok-p">)</span> <span class="tok-k">for</span> _ <span class="tok-k">in</span> <span class="tok-f">range</span><span class="tok-p">(</span><span class="tok-n">3000</span><span class="tok-p">)</span><span class="tok-p">]</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>np<span class="tok-p">.</span>percentile<span class="tok-p">(</span>d<span class="tok-p">,</span> <span class="tok-p">[</span><span class="tok-n">2.5</span><span class="tok-p">,</span> <span class="tok-n">97.5</span><span class="tok-p">]</span><span class="tok-p">)</span><span class="tok-p">)</span>
+
+<span class="tok-c"># размер выборки на группу для эффекта delta при sigma, alpha=0.05, мощность 0.8</span>
+<span class="tok-k">def</span> <span class="tok-f">n_per_group</span><span class="tok-p">(</span>delta<span class="tok-p">,</span> sigma<span class="tok-p">,</span> alpha<span class="tok-p">=</span><span class="tok-n">0.05</span><span class="tok-p">,</span> power<span class="tok-p">=</span><span class="tok-n">0.8</span><span class="tok-p">)</span><span class="tok-p">:</span>
+    z <span class="tok-p">=</span> stats<span class="tok-p">.</span>norm<span class="tok-p">.</span>ppf<span class="tok-p">(</span><span class="tok-n">1</span> <span class="tok-p">-</span> alpha <span class="tok-p">/</span> <span class="tok-n">2</span><span class="tok-p">)</span> <span class="tok-p">+</span> stats<span class="tok-p">.</span>norm<span class="tok-p">.</span>ppf<span class="tok-p">(</span>power<span class="tok-p">)</span>
+    <span class="tok-k">return</span> <span class="tok-f">int</span><span class="tok-p">(</span>np<span class="tok-p">.</span>ceil<span class="tok-p">(</span><span class="tok-n">2</span> <span class="tok-p">*</span> <span class="tok-p">(</span>z <span class="tok-p">*</span> sigma <span class="tok-p">/</span> delta<span class="tok-p">)</span> <span class="tok-p">*</span><span class="tok-p">*</span> <span class="tok-n">2</span><span class="tok-p">)</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>n_per_group<span class="tok-p">(</span>delta<span class="tok-p">=</span><span class="tok-n">0.5</span><span class="tok-p">,</span> sigma<span class="tok-p">=</span><span class="tok-n">10</span><span class="tok-p">)</span><span class="tok-p">)</span>                 <span class="tok-c"># ~ 6280 на группу</span>
+
+<span class="tok-c"># множественные сравнения</span>
+<span class="tok-k">from</span> statsmodels.stats.multitest <span class="tok-k">import</span> multipletests   <span class="tok-c"># statsmodels нужен отдельно</span>
+p <span class="tok-p">=</span> np<span class="tok-p">.</span>array<span class="tok-p">(</span><span class="tok-p">[</span><span class="tok-n">0.001</span><span class="tok-p">,</span> <span class="tok-n">0.008</span><span class="tok-p">,</span> <span class="tok-n">0.039</span><span class="tok-p">,</span> <span class="tok-n">0.041</span><span class="tok-p">,</span> <span class="tok-n">0.2</span><span class="tok-p">,</span> <span class="tok-n">0.7</span><span class="tok-p">]</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>multipletests<span class="tok-p">(</span>p<span class="tok-p">,</span> alpha<span class="tok-p">=</span><span class="tok-n">0.05</span><span class="tok-p">,</span> method<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">fdr_bh</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-n">0</span><span class="tok-p">]</span><span class="tok-p">)</span>
+</code></pre></div>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li><strong>Интерпретация интервала как «вероятности параметра».</strong> Формулируйте так: «интервал построен методом, накрывающим параметр в 95% повторов».</li>
+<li><strong>Применение t-теста к тяжёлохвостым данным</strong> с малым <span class="tex">n</span>: проверьте QQ-график, возьмите бутстрап или лог-преобразование.</li>
+<li><strong>Игнорирование зависимости.</strong> Несколько записей одного пользователя завышают <span class="tex">n</span> и сужают интервал; усредняйте по пользователю или применяйте кластерные ошибки.</li>
+<li><strong>Тест после просмотра данных.</strong> Выбор гипотезы по графику обесценивает p-value.</li>
+<li><strong>Несколько метрик и сегментов без поправки.</strong> «Нашли значимый эффект у мобильных пользователей из Гродно» при 40 срезах — шум.</li>
+<li><strong>Критерий Колмогорова с оценёнными параметрами.</strong> Подставили <span class="tex">\hat\lambda</span> по той же выборке — p-value завышено; используйте Лиллиефорса или параметрический бутстрап.</li>
+<li><strong>Односторонний тест, выбранный постфактум.</strong> Направление гипотезы фиксируется до наблюдения данных.</li>
+<li><strong>Значимо, но бесполезно.</strong> Сочетайте p-value с MDE, размером эффекта и бизнес-порогом.</li>
+<li><strong>На собеседовании: как читать p-value <span class="tex">=0{,}03</span>?</strong> Если <span class="tex">H_0</span> верна, статистика не менее экстремальная случается в 3% повторений; это не вероятность <span class="tex">H_0</span> и не вероятность эффекта.</li>
+<li><strong>На собеседовании: тест идёт неделю, на 3-й день <span class="tex">p&lt;0{,}05</span>. Останавливаем?</strong> Нет: подглядывание раздувает ошибку I рода; нужна фиксированная длительность или последовательные критерии. Спросят и про SRM как первую проверку.</li>
+<li><strong>На собеседовании: 20 метрик, одна значима при <span class="tex">p=0{,}04</span>.</strong> Бонферрони и BH не оставят её значимой (<span class="tex">0{,}04&gt;0{,}05/20</span>); при независимых <span class="tex">H_0</span> вероятность хотя бы одной ложной тревоги <span class="tex">\approx64\%</span>.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Что означает 95%-й доверительный интервал?</summary>
+<p>Метод построения накрывает истинный параметр в 95% повторений эксперимента; конкретный интервал параметр либо накрывает, либо нет, вероятность 95% о нём не говорят.</p>
+</details>
+<details class="callout md details"><summary>Чем мощность связана с размером выборки и эффектом?</summary>
+<p>Для двух средних <span class="tex">n\approx15{,}7\,\sigma^2/\delta^2</span> на группу при <span class="tex">\alpha=0{,}05</span> и мощности <span class="tex">0{,}8</span>: вдвое меньший эффект требует вчетверо больше данных. Мощность растёт с <span class="tex">\delta</span>, <span class="tex">n</span>, <span class="tex">\alpha</span> и падает с <span class="tex">\sigma</span>.</p>
+</details>
+<details class="callout md details"><summary>Зачем в z-тесте двух долей брать пулированную долю для теста и непулированную для интервала?</summary>
+<p>Тест строится при <span class="tex">H_0</span>, где доли равны, и общая доля оценивается точнее по объединённой выборке. Интервал описывает разность при истинных, возможно разных долях, поэтому дисперсии берут раздельно.</p>
+</details>
+<details class="callout md details"><summary>Чем FWER отличается от FDR и когда выбирают BH, а не Бонферрони?</summary>
+<p>FWER — вероятность хотя бы одной ложной тревоги (Бонферрони), FDR — ожидаемая доля ложных среди отвергнутых (BH). BH мощнее при сотнях гипотез, если допустима небольшая доля ошибок, и требует независимости или PRDS.</p>
+</details>
+<details class="callout md details"><summary>Тест Манна–Уитни показал значимость, а t-тест нет. Что проверяется?</summary>
+<p>Манна–Уитни проверяет <span class="tex">P(X&gt;Y)=\frac12</span>, то есть сдвиг распределений, а не равенство средних. На тяжёлых хвостах и выбросах результаты могут расходиться: тесты отвечают на разные вопросы.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li>Student (W. Gosset). <em>The probable error of a mean</em>. Biometrika, 1908.</li>
+<li>Y. Benjamini, Y. Hochberg. <em>Controlling the false discovery rate: a practical and powerful approach to multiple testing</em>. JRSS B, 1995.</li>
+<li>R. Wasserstein, N. Lazar. <em>The ASA's statement on p-values: context, process, and purpose</em>. The American Statistician, 2016.</li>
+<li>R. Kohavi, D. Tang, Y. Xu. <em>Trustworthy Online Controlled Experiments</em>. Cambridge UP, 2020.</li>
+<li>A. Deng, Y. Xu, R. Kohavi, T. Walker. <em>Improving the sensitivity of online controlled experiments by utilizing pre-experiment data</em>. WSDM, 2013 — CUPED.</li>
+<li>H. Lilliefors. <em>On the Kolmogorov–Smirnov test for normality with mean and variance unknown</em>. JASA, 1967.</li>
+<li>Ноутбук лекции 4 курса ML ФПМИ БГУ <code>math.stat2.ipynb</code> — интервалы для нормальной выборки и тесты нормальности, дисперсий, средних, корреляции.</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/math/intervaly-i-proverka-gipotez/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span>Назад</span>Оценки параметров и метод максимального правдоподобия</a>
+        <a href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span>Дальше</span>Матричное дифференцирование</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

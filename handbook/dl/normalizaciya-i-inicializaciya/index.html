@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Нормализация и инициализация · EDU FAMCS</title>
-<meta name="description" content="Нормализация и инициализация — Введение в глубокое обучение. Хендбук ML-курса ФПМИ.">
+<title>Нормализация и инициализация · OPEN FAMCS</title>
+<meta name="description" content="Глубокая сеть — это произведение десятков случайных матриц и нелинейностей. Если на каждом слое масштаб сигнала хоть немного отличается от единицы, после 20 слоёв он либо обнуляется, либо улетает в б…">
 <meta name="theme-color" content="#060A16">
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/dl/normalizaciya-i-inicializaciya/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/dl/normalizaciya-i-inicializaciya/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Нормализация и инициализация","description":"Глубокая сеть — это произведение десятков случайных матриц и нелинейностей. Если на каждом слое масштаб сигнала хоть немного отличается от единицы, после 20 слоёв он либо обнуляется, либо улетает в бесконечность — и вместе с ним градиенты. Инициализация выбирает масштаб весов так, чтобы сигнал","url":"https://openfamcs.by/handbook/dl/normalizaciya-i-inicializaciya/","inLanguage":"ru","dateModified":"2026-11-10T11:19:57.102315+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"Введение в глубокое обучение","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
 <meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
 <meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
 <meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
@@ -27,15 +34,15 @@
 <script src="/openfamcs-demo/static/js/site.js" defer></script>
 <script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
 </head>
-<body class="" hx-headers='{"X-CSRFToken": "6Q9wBBdZkYC1qGeAULmRD7PiDyJxOnFJfoiUd5yuWJAL7vD8Zzdc9J8HjRowdlPI"}'>
+<body class="" hx-headers='{"X-CSRFToken": "9bwxNWOXZk8jKdCanV3kp5EirSA9ulu0azlssB0wuOKT0safsZySs2uIr2KDRALw"}'>
 <a class="skip" href="#main">К содержанию</a>
 <div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
 
 <header class="hdr">
   <div class="container">
-    <a class="brand" href="/openfamcs-demo/" aria-label="EDU FAMCS — главная">
-      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-edu-light.svg" alt="EDU FAMCS" width="196" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" width="196" height="40"></span>
-      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-edu-light.svg" alt="EDU FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" height="30"></span>
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Основная навигация">
       <a href="/openfamcs-demo/#courses">Курсы</a>
@@ -341,7 +348,7 @@ small  BatchNorm1d L1: 0.582 L5: 0.585 L10: 0.587 L20: 0.592
   <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
   <div class="container">
     <div class="ftr-row">
-      <a href="/openfamcs-demo/" aria-label="EDU FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" width="196" height="40"></a>
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
       <ul class="ftr-links">
         <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
         <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
@@ -353,8 +360,8 @@ small  BatchNorm1d L1: 0.582 L5: 0.585 L10: 0.587 L20: 0.592
         <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
       </ul>
     </div>
-    <div class="ftr-big" aria-hidden="true">EDU<span class="d">·</span>FAMCS</div>
-    <p class="ftr-copy">© 2026 EDU FAMCS · Минск</p>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
   </div>
 </footer>
 

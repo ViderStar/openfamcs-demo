@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML Sandbox: своя ML-платформа за вечер · OPEN FAMCS</title>
+<meta name="description" content="В компании модель редко обучают кнопкой Run в ноутбуке. Данные лежат в общем хранилище, шаги запускает оркестратор, метрики и версии моделей попадают в журнал, и через месяц можно ответить, откуда вз…">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/engineering/ml-sandbox/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/engineering/ml-sandbox/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ML Sandbox: своя ML-платформа за вечер","description":"В компании модель редко обучают кнопкой Run в ноутбуке. Данные лежат в общем хранилище, шаги запускает оркестратор, метрики и версии моделей попадают в журнал, и через месяц можно ответить, откуда взялась модель в проде. ML Sandbox — уменьшенная копия такой платформы, которую вы поднимаете у себя","url":"https://openfamcs.by/handbook/engineering/ml-sandbox/","inLanguage":"ru","dateModified":"2026-12-25T07:40:24.532469+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"Инженерия: от ноутбука до сервиса","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/handbook/handbook.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "jfACJTYpM2PvzuxmxceipDzPwu2rne8rkDpxoyaYhwr5PJ5rCgJQsApfwEcVKtpX"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" aria-current="page">Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/handbook/engineering/ml-sandbox/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container hb-page hb-tone">
+  <div class="hb-readbar" aria-hidden="true"><i></i></div>
+  <div class="hb">
+    <aside class="hb-nav" aria-label="Статьи раздела">
+      
+<form class="hb-search" action="/openfamcs-demo/handbook/search/" method="get" role="search">
+  <svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-search"/></svg>
+  <input class="input" type="search" name="q" value="" placeholder="Поиск по конспектам" aria-label="Поиск по конспектам" autocomplete="off" maxlength="120"
+    hx-get="/openfamcs-demo/handbook/search/" hx-trigger="input changed delay:250ms, search" hx-target="#hb-nav-results" hx-sync="this:replace">
+</form>
+
+      <div id="hb-nav-results" class="hb-nav-results" aria-live="polite"></div>
+      <a class="grp" href="/openfamcs-demo/handbook/engineering/">ML-платформа</a>
+      
+      <a class="cur" href="/openfamcs-demo/handbook/engineering/ml-sandbox/" aria-current="page">ML Sandbox: своя ML-платформа за вечер</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/s3-i-parquet/">S3 и Parquet: где лежат данные</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/airflow/">Airflow: расписание, повторы и пересчёт прошлого</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/reestr-modelej/">Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+      
+    </aside>
+
+    <article class="hb-main">
+      <nav class="crumbs" aria-label="Навигация"><a href="/openfamcs-demo/handbook/">Конспекты</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/handbook/engineering/">Инженерия: от ноутбука до сервиса</a></nav>
+      <h1 class="h1">ML Sandbox: своя ML-платформа за вечер</h1>
+      <div class="hb-meta">
+        
+        
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>11&nbsp;мин</span>
+        <span class="hb-authors"><span class="avatar sm" title="Артем Лебедевич">АЛ</span>Артем Лебедевич</span>
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-edit"/></svg>25 декабря 2026</span>
+        
+        
+      </div>
+
+      
+      <details class="hb-mtoc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-list"/></svg>Содержание<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+        <a class="l2" href="#что-внутри">Что внутри</a><a class="l2" href="#поднимаем">Поднимаем</a><a class="l2" href="#что-сейчас-произошло">Что сейчас произошло</a><a class="l2" href="#как-это-устроено">Как это устроено</a><a class="l2" href="#первое-изменение">Первое изменение</a><a class="l2" href="#свой-эксперимент">Свой эксперимент</a><a class="l2" href="#настоящие-данные">Настоящие данные</a><a class="l2" href="#если-не-взлетело">Если не взлетело</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+      </details>
+      
+
+      <div class="prose"><p>В компании модель редко обучают кнопкой Run в ноутбуке. Данные лежат в общем хранилище, шаги запускает оркестратор, метрики и версии моделей попадают в журнал, и через месяц можно ответить, откуда взялась модель в проде. <strong>ML Sandbox</strong> — уменьшенная копия такой платформы, которую вы поднимаете у себя тремя командами. На ней делают практику и проекты во всех потоках курса.</p>
+<p>Понадобится то, что было в главах про <a href="/openfamcs-demo/handbook/engineering/docker/" rel="noopener noreferrer nofollow">Docker</a> и <a href="/openfamcs-demo/handbook/engineering/docker-compose/" rel="noopener noreferrer nofollow">Compose</a>. Airflow знать заранее не нужно.</p>
+<h2 id="что-внутри">Что внутри</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Контейнер</th>
+<th>Что делает</th>
+<th>Адрес</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Airflow</strong></td>
+<td>Запускает шаги по порядку, повторяет упавшие, хранит логи</td>
+<td><code>localhost:8080</code></td>
+</tr>
+<tr>
+<td><strong>MLflow</strong></td>
+<td>Журнал экспериментов и реестр моделей</td>
+<td><code>localhost:5050</code></td>
+</tr>
+<tr>
+<td><strong>S3</strong> (SeaweedFS)</td>
+<td>Хранит таблицы и модели</td>
+<td>файлы: <code>localhost:8888/buckets/</code></td>
+</tr>
+<tr>
+<td><strong>Postgres</strong></td>
+<td>Память Airflow и MLflow: запуски, метрики, версии</td>
+<td>наружу не открыт</td>
+</tr>
+</tbody>
+</table></div>
+<p>S3 — это способ обращаться к файлам по HTTP: «положи объект в бакет», «отдай объект». Его придумал Amazon, но тот же язык понимают десятки хранилищ, поэтому код, написанный для песочницы, работает и с облаком. Подробнее — в главе про <a href="/openfamcs-demo/handbook/engineering/s3-i-parquet/" rel="noopener noreferrer nofollow">S3 и Parquet</a>.</p>
+<h2 id="поднимаем">Поднимаем</h2>
+<p>Нужны Docker, <code>make</code>, Python 3 и git. На macOS и Windows ставят Docker Desktop, на Linux — Docker Engine с плагином Compose. На Windows работайте внутри WSL2, в терминале Ubuntu.</p>
+<p>Отдайте Docker не меньше 4 ГБ памяти и освободите 5 ГБ на диске. Песочница занимает 1,9 ГБ в простое и 2,9 ГБ, когда работают оба примера. В первый раз скачается около 1 ГБ, дальше запуск идёт за секунды.</p>
+<p>Папка <code>sandbox/</code> лежит в репозитории курса, ссылку даст лектор потока. Дальше три команды:</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code><span class="tok-f">cd</span> sandbox
+make up       <span class="tok-c"># пароли, образ, четыре контейнера
+</span>make data     <span class="tok-c"># данные учебного магазина
+</span>make check    <span class="tok-c"># прогон примера от данных до модели
+</span></code></pre></div>
+<p>Последняя команда идёт около минуты и должна закончиться так:</p>
+<div class="code"><div class="code-head"><span class="lang">text</span></div><pre><code>✓ S3 is up
+✓ MLflow is up
+✓ Airflow is up
+✓ category_train: success
+✓ champion model: version 1, f1_macro = 0.949
+</code></pre></div>
+<p><code>make check</code> проверяет сервисы, запускает DAG и ищет модель в MLflow. Если что-то сломалось, он скажет, на каком шаге и куда смотреть.</p>
+<div class="callout md note"><p class="callout-title">Откуда пароли</p>
+<p><code>make up</code> один раз создаёт файл <code>.env</code> со случайными паролями и правами 600. В git он не попадает. Чужие пароли из примеров копировать не нужно, и в репозитории их нет.</p>
+</div>
+<h2 id="что-сейчас-произошло">Что сейчас произошло</h2>
+<p>Откройте Airflow и найдите <code>category_train</code>. Это <strong>DAG</strong> — граф шагов, в котором стрелки показывают, что от чего зависит:</p>
+<div class="code"><div class="code-head"><span class="lang">text</span></div><pre><code>check_inputs → prepare → train
+</code></pre></div>
+<ol>
+<li><code>check_inputs</code> проверяет, что таблицы на месте и в них есть нужные столбцы. Дешевле упасть здесь за секунду, чем в середине обучения.</li>
+<li><code>prepare</code> собирает текст из названия и описания товара и делит товары на обучение и тест.</li>
+<li><code>train</code> обучает TF-IDF с логистической регрессией, сравнивает её с ответом «всегда самый частый класс» и пишет оба результата в MLflow.</li>
+</ol>
+<p>На учебных данных выходит macro-F1 0,949 против 0,004 у бейзлайна. Задача лёгкая, потому что тексты сгенерированы; на настоящих описаниях, скорее всего, будет ниже.</p>
+<p>Теперь откройте MLflow и переключите меню слева на Model training. Эксперимент называется так же, как DAG: <code>category_train</code>. В нём два запуска, <code>baseline</code> и <code>tfidf-logreg</code>. В разделе Models лежит модель с тем же именем, и у одной версии стоит метка <code>champion</code>. Новая версия получает метку, только если обходит прежнюю по macro-F1 <strong>на одном и том же тесте</strong>: сравнивать числа, посчитанные на разных данных, нельзя.</p>
+<h2 id="как-это-устроено">Как это устроено</h2>
+<p>DAG отвечает за порядок, а вычисления живут в обычном Python-модуле. Связывает их <code>JobOperator</code>:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">with</span> DAG<span class="tok-p">(</span>dag_id<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">category_train</span><span class="tok-s">"</span><span class="tok-p">,</span> schedule<span class="tok-p">=</span><span class="tok-k">None</span><span class="tok-p">)</span><span class="tok-p">:</span>
+    check <span class="tok-p">=</span> JobOperator<span class="tok-p">(</span>task_id<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">check_inputs</span><span class="tok-s">"</span><span class="tok-p">,</span> job<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">jobs.check_inputs</span><span class="tok-s">"</span><span class="tok-p">)</span>
+    prepare <span class="tok-p">=</span> JobOperator<span class="tok-p">(</span>task_id<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">prepare</span><span class="tok-s">"</span><span class="tok-p">,</span> job<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">jobs.category.prepare</span><span class="tok-s">"</span><span class="tok-p">,</span> args<span class="tok-p">=</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">min_items</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-n">20</span><span class="tok-p">}</span><span class="tok-p">)</span>
+    train <span class="tok-p">=</span> JobOperator<span class="tok-p">(</span>task_id<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">train</span><span class="tok-s">"</span><span class="tok-p">,</span> job<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">jobs.category.train</span><span class="tok-s">"</span><span class="tok-p">,</span> args<span class="tok-p">=</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">alpha</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-n">0.2</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">seed</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-n">42</span><span class="tok-p">}</span><span class="tok-p">)</span>
+
+    check <span class="tok-p">&gt;&gt;</span> prepare <span class="tok-p">&gt;&gt;</span> train
+</code></pre></div>
+<p>Из этого разделения следуют три вещи.</p>
+<ul>
+<li><strong>Код не зависит от Airflow.</strong> <code>jobs.category.train</code> можно запустить руками, покрыть тестом и перенести в другой оркестратор.</li>
+<li><strong>Библиотеки не конфликтуют.</strong> Airflow фиксирует версии сотен пакетов, поэтому задания работают в отдельном окружении <code>/opt/jobs</code>.</li>
+<li><strong>Повтор безопасен.</strong> Каждый запуск пишет в свою папку <code>runs/&lt;dag&gt;/&lt;запуск&gt;/</code>. Упавший шаг можно перезапустить: он перезапишет свой файл, а в MLflow сначала удалит то, что успела записать неудачная попытка. Это свойство называют <strong>идемпотентностью</strong>, и про него почти всегда спрашивают на собеседовании.</li>
+</ul>
+<h2 id="первое-изменение">Первое изменение</h2>
+<p><code>alpha</code> — сила регуляризации, то же самое, что <code>1/C</code> в <a href="/openfamcs-demo/handbook/classic/logisticheskaya-regressiya-i-metriki/" rel="noopener noreferrer nofollow">логистической регрессии</a>. Поменяйте в <code>dags/category_train.py</code> <code>"alpha": 0.2</code> на <code>2</code> и сохраните файл. Секунд через десять Airflow его перечитает. Нажмите Trigger на странице DAG и дождитесь зелёных шагов. Потом повторите с <code>20</code>. В каком случае метка <code>champion</code> переехала и почему?</p>
+<p>Затем сломайте что-нибудь нарочно: напишите <code>alfa</code> вместо <code>alpha</code>. Airflow повторит шаг <code>train</code> ещё раз, он снова упадёт и покраснеет, а в логе будет строка <code>unknown args ['alfa']</code>. Умение дойти от красного квадрата до строки в логе пригодится каждый день.</p>
+<h2 id="свой-эксперимент">Свой эксперимент</h2>
+<ol>
+<li>Скопируйте <code>jobs/category/</code> в <code>jobs/&lt;ваше имя&gt;/</code>. Читайте таблицы через <code>io.read</code>, пишите через <code>io.write</code>, параметры берите из <code>io.args</code>, MLflow открывайте через <code>tracking.begin()</code>: он назовёт эксперимент и модель по имени DAG.</li>
+<li>Скопируйте <code>dags/category_train.py</code>, поменяйте <code>dag_id</code> и имена заданий.</li>
+<li>Запустите <code>make test</code>: он проверит, что каждый DAG импортируется и ссылается на существующий код.</li>
+<li>Нужна библиотека? Допишите её в <code>requirements.txt</code> и повторите <code>make up</code>.</li>
+</ol>
+<p>С чего начать в каждом потоке:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поток</th>
+<th>Что уже есть</th>
+<th>Что попробовать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Рекомендации и поиск</td>
+<td><code>recsys_evaluate</code>: популярное против item-to-item, MAP@12 и Recall@12 на последней неделе</td>
+<td>Item-to-item здесь проигрывает популярному (MAP@12 0,009 против 0,017). Понять почему и добавить ALS</td>
+</tr>
+<tr>
+<td>NLP, LLM и агенты</td>
+<td><code>category_train</code>: тип товара по тексту</td>
+<td>Заменить TF-IDF на эмбеддинги</td>
+</tr>
+<tr>
+<td>System Design и MLOps</td>
+<td>Весь стек</td>
+<td><a href="/openfamcs-demo/handbook/engineering/airflow/" rel="noopener noreferrer nofollow">Расписание и пересчёт прошлого</a>, <a href="/openfamcs-demo/handbook/engineering/reestr-modelej/" rel="noopener noreferrer nofollow">откат <code>champion</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p>GPU в песочнице нет. Тяжёлое обучение делают в Kaggle или Colab, а сюда приносят готовую модель и метрики.</p>
+<h2 id="настоящие-данные">Настоящие данные</h2>
+<p>Учебный магазин сгенерирован: столбцы как в наборе H&amp;M, а товары и люди выдуманы. Хорошая метрика на нём ничего не говорит о реальном мире. Для проекта возьмите настоящий набор:</p>
+<ol>
+<li>Примите правила <a href="https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations" rel="noopener noreferrer nofollow">соревнования H&amp;M на Kaggle</a> и скачайте <code>articles.csv</code> и <code>transactions_train.csv</code>.</li>
+<li>Положите их в <code>sandbox/data/</code> и выполните <code>make data-hm</code>. Команда возьмёт последние 12 недель и 50 000 покупателей, которые в них что-то купили.</li>
+</ol>
+<p>Сами данные в git не кладите и никому не пересылайте: условия использования принимает каждый за себя.</p>
+<h2 id="если-не-взлетело">Если не взлетело</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что видите</th>
+<th>Причина</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cannot connect to the Docker daemon</code></td>
+<td>Docker не запущен</td>
+<td>Откройте Docker Desktop и подождите, пока он загрузится</td>
+</tr>
+<tr>
+<td><code>port is already allocated</code> или <code>address already in use</code></td>
+<td>Порт занят другой программой</td>
+<td><code>AIRFLOW_PORT=8081 make up</code>, потом <code>AIRFLOW_PORT=8081 make check</code></td>
+</tr>
+<tr>
+<td>Контейнер <code>airflow</code> перезапускается</td>
+<td>Не хватает памяти</td>
+<td>Docker Desktop → Settings → Resources; посмотреть расход: <code>make stats</code></td>
+</tr>
+<tr>
+<td><code>s3://raw/articles.parquet not found</code></td>
+<td>Нет данных</td>
+<td><code>make data</code></td>
+</tr>
+<tr>
+<td>Сборка оборвалась на загрузке</td>
+<td>Медленная сеть</td>
+<td>Повторите <code>make up</code>: скачанное сохранилось</td>
+</tr>
+<tr>
+<td>DAG не появился</td>
+<td>Ошибка в файле</td>
+<td><code>make test</code> покажет, в какой строке</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout md warn"><p class="callout-title">Ловушка</p>
+<p><code>make down</code> останавливает контейнеры и сохраняет данные. <code>make clean</code> удаляет их вместе с моделями и историей запусков, без вопроса.</p>
+</div>
+<div class="callout md warn"><p class="callout-title">Не открывайте порты в интернет</p>
+<p>В Airflow песочницы нет входа по паролю, а тот, кто до него добрался, может выполнить на машине любой код. Поэтому порты слушают только <code>127.0.0.1</code>. Если поднимаете стек на сервере, заходите через SSH-туннель: <code>ssh -L 8080:localhost:8080 user@server</code>.</p>
+</div>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Писать вычисления прямо в файле DAG: Airflow перечитывает его каждые несколько секунд и каждый раз выполняет всё, что снаружи функций.</li>
+<li>Дописывать результат в общую таблицу: после повтора шага строки задвоятся.</li>
+<li>Делить товары на обучение и тест случайно: чёрная и белая версия одной футболки попадут по разные стороны, и метрика завысится. Здесь делят по <code>product_code</code>.</li>
+<li>Перемешивать покупки: в рекомендациях тест — это будущее, поэтому делят по времени.</li>
+<li>Показывать одну метрику без бейзлайна.</li>
+<li>На собеседовании: чем оркестратор отличается от cron; что такое идемпотентность; зачем реестр моделей, если есть папка с файлами; как откатить модель.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Зачем нужен Airflow, если есть cron?</summary>
+<p>Cron запускает команду по времени и на этом заканчивает. Airflow знает зависимости между шагами, повторяет упавшие, хранит логи и историю каждого запуска и умеет пересчитать прошлый день.</p>
+</details>
+<details class="callout md details"><summary>Шаг `prepare` упал на середине и перезапустился. Почему данные не задвоятся?</summary>
+<p>Он пишет один файл в папку своего запуска и при повторе перезаписывает его. Если бы шаг дописывал строки в общую таблицу, повтор добавил бы их второй раз.</p>
+</details>
+<details class="callout md details"><summary>Что хранит MLflow, а что S3?</summary>
+<p>MLflow хранит параметры, метрики и версии в Postgres. Файлы моделей он кладёт в S3, а у себя держит ссылку на них.</p>
+</details>
+<details class="callout md details"><summary>Зачем метка `champion`, если у модели есть номер версии?</summary>
+<p>Сервис загружает «модель с меткой champion» и не знает её номер. Чтобы выкатить или откатить модель, переставляют метку, а код сервиса не меняют.</p>
+</details>
+<details class="callout md details"><summary>Почему задания живут в отдельном окружении, а не вместе с Airflow?</summary>
+<p>Airflow фиксирует версии своих зависимостей. Библиотека для обучения может потребовать другую версию того же пакета, и тогда сломается либо задание, либо сам Airflow.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html" rel="noopener noreferrer nofollow">Airflow: основные понятия</a></li>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" rel="noopener noreferrer nofollow">Airflow: лучшие практики</a></li>
+<li><a href="https://mlflow.org/docs/latest/ml/model-registry/" rel="noopener noreferrer nofollow">MLflow: реестр моделей</a></li>
+<li><a href="https://github.com/seaweedfs/seaweedfs/wiki/Quick-Start-with-weed-mini" rel="noopener noreferrer nofollow">SeaweedFS: быстрый старт</a></li>
+<li><a href="https://duckdb.org/docs/stable/data/parquet/overview" rel="noopener noreferrer nofollow">DuckDB: чтение Parquet</a></li>
+<li><a href="https://github.com/DataTalksClub/mlops-zoomcamp" rel="noopener noreferrer nofollow">MLOps Zoomcamp</a> — бесплатный курс, если захочется глубже</li>
+</ul>
+</div>
+      
+
+      
+
+      
+      <nav class="pager" aria-label="Соседние статьи">
+        <a href="/openfamcs-demo/handbook/engineering/monitoring-modelej/"><span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg>Назад</span>Мониторинг ML-модели: дрейф, качество, деградация</a>
+        <a href="/openfamcs-demo/handbook/engineering/s3-i-parquet/"><span>Дальше<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></span>S3 и Parquet: где лежат данные</a>
+      </nav>
+      
+    </article>
+
+    <aside class="hb-toc" aria-label="На этой странице">
+      <a class="l2" href="#что-внутри">Что внутри</a><a class="l2" href="#поднимаем">Поднимаем</a><a class="l2" href="#что-сейчас-произошло">Что сейчас произошло</a><a class="l2" href="#как-это-устроено">Как это устроено</a><a class="l2" href="#первое-изменение">Первое изменение</a><a class="l2" href="#свой-эксперимент">Свой эксперимент</a><a class="l2" href="#настоящие-данные">Настоящие данные</a><a class="l2" href="#если-не-взлетело">Если не взлетело</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+    </aside>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

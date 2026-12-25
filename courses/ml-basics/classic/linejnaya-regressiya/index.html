@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Линейная регрессия — Основы машинного обучения · OPEN FAMCS</title>
+<meta name="description" content="Линейная регрессия: урок бесплатного курса «Основы машинного обучения» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/ml-basics/classic/linejnaya-regressiya/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/ml-basics/classic/linejnaya-regressiya/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "JZCWNxEsm2OCJGqG2J7tS3PTjotK6rweKnrRscQ1RwqcZVYL7NC1V0FjjyDetGNK"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/classic/linejnaya-regressiya/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/" aria-current="page"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/ml-basics/#m-classic">Классическое машинное обучение</a></div>
+<h1 class="h1">Линейная регрессия</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 24</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/" aria-current="page"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/" aria-current="step" title="1. Линейная регрессия" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Линейная регрессия</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Классическое машинное обучение</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>12&nbsp;мин</span></div>
+    <h3 class="h3">Линейная регрессия</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/classic/linejnaya-regressiya/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Линейная регрессия — самая старая и самая используемая модель: метод наименьших квадратов опубликовал Лежандр (1805), обосновал вероятностно Гаусс (1809, при предположении о нормальном шуме). Она быстро обучается, интерпретируема и служит бейзлайном для регрессии; а её идеи — функция потерь, регуляризация, градиентный спуск — лежат в основе логистической регрессии, SVM и нейросетей.</p>
+<h2 id="модель-и-функция-потерь">Модель и функция потерь</h2>
+<p>Предсказание — линейная комбинация признаков:</p>
+<div class="tex tex-block">a(x)=w^\top x+b=\sum_{j=1}^d w_jx_j+b .</div>
+<p>Свободный член обычно убирают, добавляя к <span class="tex">X</span> столбец из единиц. Обучение — минимизация среднеквадратичной ошибки:</p>
+<div class="tex tex-block">\mathrm{MSE}(w)=\frac1n\|Xw-y\|_2^2\to\min_w .</div>
+<p>Интуиция: мы ищем гиперплоскость, минимизирующую сумму квадратов вертикальных отклонений точек. Квадрат сильно штрафует крупные ошибки; квадрат линейной функции от <span class="tex">w</span> — выпуклая гладкая квадратичная форма, поэтому любой стационарный минимум глобальный и решение выписывается явно.</p>
+<h2 id="аналитическое-решение">Аналитическое решение</h2>
+<p>Градиент <span class="tex">\nabla_w \frac1n\|Xw-y\|^2=\frac2nX^\top(Xw-y)</span>. Приравнивая нулю, получаем нормальные уравнения:</p>
+<div class="tex tex-block">X^\top Xw=X^\top y\ \Rightarrow\ w^*=(X^\top X)^{-1}X^\top y .</div>
+<p><strong>Геометрия.</strong> Столбцы <span class="tex">X</span> порождают подпространство в <span class="tex">\mathbb R^n</span>. Вектор предсказаний <span class="tex">\hat y=Xw^*</span> — ортогональная проекция <span class="tex">y</span> на это подпространство: <span class="tex">\hat y=Hy</span>, <span class="tex">H=X(X^\top X)^{-1}X^\top</span> (проекционная матрица), остаток <span class="tex">e=y-\hat y</span> ортогонален всем столбцам: <span class="tex">X^\top e=0</span>. Если среди столбцов есть константный, отсюда следует, что остатки имеют нулевое среднее и, значит, выборочно некоррелированы с каждым признаком; без свободного члена верна только ортогональность.</p>
+<p><strong>Вычисление.</strong> Формировать и обращать <span class="tex">X^\top X</span> в лоб — плохая идея: <span class="tex">\kappa(X^\top X)=\kappa(X)^2</span>, число обусловленности возводится в квадрат. Применяют QR или SVD-разложение (<code>np.linalg.lstsq</code>, <code>LinearRegression</code>). Сложность около <span class="tex">O(nd^2)</span>.</p>
+<p><strong>Градиентный спуск и SGD.</strong> Когда <span class="tex">d</span> или <span class="tex">n</span> велики, пользуются итеративным обновлением</p>
+<div class="tex tex-block">w\leftarrow w-\eta\,\tfrac2nX^\top(Xw-y).</div>
+<p>SGD считает градиент по мини-батчу и масштабируется на потоковые данные (<code>SGDRegressor</code>). Для сходимости признаки нужно масштабировать: при разных шкалах овраги функции потерь вытянуты и спуск зигзагообразен.</p>
+<h2 id="предположения-и-остатки">Предположения и остатки</h2>
+<p>Теорема Гаусса–Маркова: если <span class="tex">y=Xw+\varepsilon</span>, <span class="tex">\mathbb E\varepsilon=0</span>, ошибки некоррелированы и имеют одинаковую дисперсию <span class="tex">\sigma^2</span> (гомоскедастичность), а <span class="tex">X</span> имеет полный ранг, то оценка МНК — наилучшая среди <strong>линейных несмещённых</strong> (BLUE). Нормальность ошибок для этого не нужна, но нужна для точных доверительных интервалов и <span class="tex">t</span>-тестов коэффициентов; при нормальных ошибках МНК совпадает с максимумом правдоподобия.</p>
+<p>Проверять предположения нужно по <strong>остаткам</strong> <span class="tex">e_i=y_i-\hat y_i</span>:</p>
+<ul>
+<li>график остатков против предсказаний: структура (парабола) — нелинейность, расширяющийся «веер» — гетероскедастичность;</li>
+<li>Q–Q-график остатков — нормальность;</li>
+<li>остатки по времени — автокорреляция;</li>
+<li>большие остатки и высокие значения <span class="tex">H_{ii}</span> (leverage) — влиятельные точки.</li>
+</ul>
+<h2 id="мультиколлинеарность">Мультиколлинеарность</h2>
+<p>Если признаки почти линейно зависимы, матрица <span class="tex">X^\top X</span> плохо обусловлена: определитель близок к нулю, обратная матрица содержит огромные числа, и небольшие изменения данных радикально меняют <span class="tex">w</span>. Предсказания при этом могут оставаться хорошими, а вот <strong>интерпретация коэффициентов теряется</strong>: знак может оказаться «неправильным». Диагностика: матрица корреляций, число обусловленности, VIF. Лечение: удалить/объединить признаки, PCA, регуляризация.</p>
+<h2 id="регуляризация">Регуляризация</h2>
+<p>Идея: добавить к потере штраф за большие веса, обменяв небольшое смещение на значительное снижение разброса.</p>
+<p><strong>Ridge</strong> (Hoerl &amp; Kennard, 1970): штраф <span class="tex">\lambda\|w\|_2^2</span>. Формула ниже записана для <strong>центрированных</strong> <span class="tex">X</span> и <span class="tex">y</span> (из столбцов <span class="tex">X</span> и из <span class="tex">y</span> вычтены средние): свободный член не штрафуется и в этой постановке равен <span class="tex">\bar y</span> (в исходных единицах <span class="tex">b=\bar y-w^\top\bar x</span>). Если дописать к <span class="tex">X</span> столбец единиц и применить ту же формулу, штраф затронет и <span class="tex">b</span>.</p>
+<div class="tex tex-block">\min_w\ \|Xw-y\|^2+\lambda\|w\|_2^2\ \Rightarrow\ w^*=(X^\top X+\lambda I)^{-1}X^\top y .</div>
+<p>Добавка <span class="tex">\lambda I</span> делает матрицу положительно определённой при любом <span class="tex">\lambda&gt;0</span> и стабилизирует решение; веса сжимаются к нулю, но не обращаются в нуль точно.</p>
+<p><strong>Lasso</strong> (Tibshirani, 1996): штраф <span class="tex">\lambda\|w\|_1=\lambda\sum|w_j|</span>. Закрытого решения нет (негладкий штраф), но задача выпукла и решается координатным спуском. Особенность — <strong>разреженность</strong>: часть весов становится ровно нулём, то есть Lasso одновременно отбирает признаки. При группе сильно коррелированных признаков выбирает один произвольно.</p>
+<p><strong>Elastic Net</strong> (Zou &amp; Hastie, 2005): <span class="tex">\lambda\big(\rho\|w\|_1+\tfrac{1-\rho}2\|w\|_2^2\big)</span> — разреженность Lasso плюс стабильность Ridge в группах коррелированных признаков.</p>
+<p><strong>Геометрическая картина.</strong> Задачу со штрафом можно записать как минимизацию потерь при ограничении <span class="tex">\|w\|_p\le t</span>. Линии уровня MSE — эллипсы вокруг решения МНК; ограничение <span class="tex">\ell_2</span> — круг, <span class="tex">\ell_1</span> — ромб с вершинами на осях. Эллипс чаще касается ромба в вершине, где часть координат равна нулю — отсюда разреженность. В байесовской трактовке Ridge — априорное нормальное распределение на веса, Lasso — лапласовское.</p>
+<p><strong>Lasso в явном виде.</strong> Для ортонормированных признаков (<span class="tex">X^\top X=I</span>) с целью <span class="tex">\tfrac12\|Xw-y\|^2+\lambda\|w\|_1</span> закрытое решение есть. Пусть <span class="tex">z=X^\top y</span> — решение МНК. Тогда <span class="tex">\tfrac12\|Xw-y\|^2=\text{const}+\tfrac12\|w-z\|^2</span>, и задача распадается на независимые одномерные:</p>
+<div class="tex tex-block">\min_{w_j}\ \tfrac12(w_j-z_j)^2+\lambda|w_j|\ \Rightarrow\ w_j^*=S_\lambda(z_j)=\operatorname{sign}(z_j)\,\max(|z_j|-\lambda,\,0),</div>
+<p>это <strong>мягкое пороговое преобразование</strong> (soft-thresholding): все веса сдвигаются к нулю на <span class="tex">\lambda</span>, а те, что меньше <span class="tex">\lambda</span> по модулю, становятся нулём. Ridge при тех же условиях просто масштабирует: <span class="tex">w_j^*=z_j/(1+\lambda)</span> — в ноль не уходит ничего. Если в цели нет множителя <span class="tex">\tfrac12</span>, как в формуле Ridge выше, порог равен <span class="tex">\lambda/2</span>; в <code>sklearn.linear_model.Lasso</code> цель <span class="tex">\tfrac1{2n}\|Xw-y\|^2+\alpha\|w\|_1</span>, то есть <span class="tex">\lambda=n\alpha</span>.</p>
+<p>Числа: <span class="tex">X</span> — три столбца матрицы Адамара <span class="tex">4\times4</span> (делённой на 2), <span class="tex">y=(3,-2,1,0{,}5)</span>, получаем <span class="tex">z=(2{,}75;\,-0{,}25;\,2{,}25)</span>. При <span class="tex">\lambda=1</span> Lasso даёт <span class="tex">(1{,}75;\,0;\,1{,}25)</span> — малый вес обнулён, остальные сдвинуты на 1; Ridge — <span class="tex">(1{,}375;\,-0{,}125;\,1{,}125)</span> — все веса сжаты вдвое. Оба результата совпадают с <code>Lasso(alpha=0.25, fit_intercept=False)</code> и <code>Ridge(alpha=1, fit_intercept=False)</code>.</p>
+<p>Параметр <span class="tex">\lambda</span> (в sklearn <code>alpha</code>) подбирают кросс-валидацией; признаки перед регуляризацией <strong>обязательно масштабируют</strong>, иначе штраф зависит от единиц измерения. Свободный член не штрафуют.</p>
+<h2 id="признаки">Признаки</h2>
+<ul>
+<li><strong>Масштабирование</strong> — <code>StandardScaler</code>; обязательно для регуляризации и градиентных методов.</li>
+<li><strong>Категории</strong> — one-hot (с удалением одного уровня при отсутствии регуляризации, иначе матрица вырождена).</li>
+<li><strong>Полиномиальные признаки</strong> <span class="tex">x_1x_2, x_1^2,\dots</span> делают модель нелинейной по <span class="tex">x</span>, оставаясь линейной по <span class="tex">w</span>; число признаков растёт как <span class="tex">\binom{d+p}{p}</span>, без регуляризации неизбежно переобучение.</li>
+<li><strong>Логарифм таргета</strong> для положительного скошенного <span class="tex">y</span> (цены): модель становится мультипликативной, а ошибки — относительными. Не забудьте обратное преобразование: при симметричном шуме в логарифмах <span class="tex">\exp(\widehat{\log y})</span> оценивает условную медиану, а не среднее; для лог-нормального шума среднее больше в <span class="tex">e^{\sigma^2/2}</span> раз.</li>
+</ul>
+<h2 id="метрики-регрессии">Метрики регрессии</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Формула</th>
+<th>Свойства</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSE</td>
+<td><span class="tex">\frac1n\sum(y_i-a_i)^2</span></td>
+<td>сильно штрафует выбросы; та же функция, что в обучении</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td><span class="tex">\sqrt{\mathrm{MSE}}</span></td>
+<td>в единицах таргета</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td><span class="tex">\frac1n\sum\lvert y_i-a_i\rvert</span></td>
+<td>устойчива к выбросам, оценивает медиану</td>
+</tr>
+<tr>
+<td>MAPE</td>
+<td><span class="tex">\frac1n\sum\lvert\frac{y_i-a_i}{y_i}\rvert</span></td>
+<td>относительная; нестабильна при <span class="tex">y_i\approx0</span>; асимметрична: ошибка занижения не больше 100%, завышения — не ограничена, поэтому оптимизация MAPE тянет прогноз вниз</td>
+</tr>
+<tr>
+<td><span class="tex">R^2</span></td>
+<td><span class="tex">1-\frac{\sum(y_i-a_i)^2}{\sum(y_i-\bar y)^2}</span></td>
+<td>доля объяснённой дисперсии; 0 — как константа-среднее, может быть отрицательным</td>
+</tr>
+</tbody>
+</table></div>
+<p>Оптимальный прогноз для MSE — условное среднее, для MAE — условная медиана; выбор метрики — выбор того, что вы предсказываете. <strong>Huber loss</strong> — квадратичная при <span class="tex">|r|\le\delta</span> и линейная дальше: сохраняет гладкость, но не даёт выбросам доминировать (<code>HuberRegressor</code>).</p>
+<h2 id="код">Код</h2>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+<span class="tok-k">from</span> sklearn.datasets <span class="tok-k">import</span> make_regression
+<span class="tok-k">from</span> sklearn.linear_model <span class="tok-k">import</span> LinearRegression<span class="tok-p">,</span> Ridge<span class="tok-p">,</span> Lasso<span class="tok-p">,</span> lasso_path
+<span class="tok-k">from</span> sklearn.model_selection <span class="tok-k">import</span> cross_val_score
+<span class="tok-k">from</span> sklearn.pipeline <span class="tok-k">import</span> make_pipeline
+<span class="tok-k">from</span> sklearn.preprocessing <span class="tok-k">import</span> StandardScaler
+
+X<span class="tok-p">,</span> y <span class="tok-p">=</span> make_regression<span class="tok-p">(</span>n_samples<span class="tok-p">=</span><span class="tok-n">300</span><span class="tok-p">,</span> n_features<span class="tok-p">=</span><span class="tok-n">30</span><span class="tok-p">,</span> n_informative<span class="tok-p">=</span><span class="tok-n">5</span><span class="tok-p">,</span> noise<span class="tok-p">=</span><span class="tok-n">10</span><span class="tok-p">,</span> random_state<span class="tok-p">=</span><span class="tok-n">0</span><span class="tok-p">)</span>
+
+<span class="tok-c"># сверка аналитического решения с sklearn</span>
+Xb <span class="tok-p">=</span> np<span class="tok-p">.</span>c_<span class="tok-p">[</span>np<span class="tok-p">.</span>ones<span class="tok-p">(</span><span class="tok-f">len</span><span class="tok-p">(</span>X<span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">,</span> X<span class="tok-p">]</span>
+w_lstsq <span class="tok-p">=</span> np<span class="tok-p">.</span>linalg<span class="tok-p">.</span>lstsq<span class="tok-p">(</span>Xb<span class="tok-p">,</span> y<span class="tok-p">,</span> rcond<span class="tok-p">=</span><span class="tok-k">None</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-n">0</span><span class="tok-p">]</span>
+lr <span class="tok-p">=</span> LinearRegression<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">.</span>fit<span class="tok-p">(</span>X<span class="tok-p">,</span> y<span class="tok-p">)</span>
+<span class="tok-k">assert</span> np<span class="tok-p">.</span>allclose<span class="tok-p">(</span>w_lstsq<span class="tok-p">[</span><span class="tok-n">1</span><span class="tok-p">:</span><span class="tok-p">]</span><span class="tok-p">,</span> lr<span class="tok-p">.</span>coef_<span class="tok-p">)</span> <span class="tok-k">and</span> np<span class="tok-p">.</span>isclose<span class="tok-p">(</span>w_lstsq<span class="tok-p">[</span><span class="tok-n">0</span><span class="tok-p">]</span><span class="tok-p">,</span> lr<span class="tok-p">.</span>intercept_<span class="tok-p">)</span>
+
+<span class="tok-k">for</span> name<span class="tok-p">,</span> model <span class="tok-k">in</span> <span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">ols</span><span class="tok-s">"</span><span class="tok-p">:</span> LinearRegression<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">ridge</span><span class="tok-s">"</span><span class="tok-p">:</span> Ridge<span class="tok-p">(</span>alpha<span class="tok-p">=</span><span class="tok-n">10</span><span class="tok-p">)</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">lasso</span><span class="tok-s">"</span><span class="tok-p">:</span> Lasso<span class="tok-p">(</span>alpha<span class="tok-p">=</span><span class="tok-n">1.0</span><span class="tok-p">)</span><span class="tok-p">}</span><span class="tok-p">.</span>items<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">:</span>
+    pipe <span class="tok-p">=</span> make_pipeline<span class="tok-p">(</span>StandardScaler<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> model<span class="tok-p">)</span>
+    s <span class="tok-p">=</span> <span class="tok-p">-</span>cross_val_score<span class="tok-p">(</span>pipe<span class="tok-p">,</span> X<span class="tok-p">,</span> y<span class="tok-p">,</span> cv<span class="tok-p">=</span><span class="tok-n">5</span><span class="tok-p">,</span> scoring<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">neg_root_mean_squared_error</span><span class="tok-s">"</span><span class="tok-p">)</span>
+    <span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">{</span>name<span class="tok-s">}</span><span class="tok-s">: RMSE </span><span class="tok-s">{</span>s<span class="tok-p">.</span>mean<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-s">:</span><span class="tok-s">.2f</span><span class="tok-s">}</span><span class="tok-s"> ± </span><span class="tok-s">{</span>s<span class="tok-p">.</span>std<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-s">:</span><span class="tok-s">.2f</span><span class="tok-s">}</span><span class="tok-s">"</span><span class="tok-p">)</span>
+
+<span class="tok-c"># путь коэффициентов Lasso от alpha</span>
+Xs <span class="tok-p">=</span> StandardScaler<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">.</span>fit_transform<span class="tok-p">(</span>X<span class="tok-p">)</span>
+alphas<span class="tok-p">,</span> coefs<span class="tok-p">,</span> _ <span class="tok-p">=</span> lasso_path<span class="tok-p">(</span>Xs<span class="tok-p">,</span> y <span class="tok-p">-</span> y<span class="tok-p">.</span>mean<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">)</span>
+<span class="tok-c"># coefs: (n_features, n_alphas); на графике веса по очереди уходят в ноль при росте alpha</span>
+<span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">ненулевых весов при минимальном и максимальном alpha:</span><span class="tok-s">"</span><span class="tok-p">,</span>
+      <span class="tok-p">(</span>coefs<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-p">,</span> <span class="tok-p">-</span><span class="tok-n">1</span><span class="tok-p">]</span> <span class="tok-p">!=</span> <span class="tok-n">0</span><span class="tok-p">)</span><span class="tok-p">.</span>sum<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> <span class="tok-p">(</span>coefs<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-p">,</span> <span class="tok-n">0</span><span class="tok-p">]</span> <span class="tok-p">!=</span> <span class="tok-n">0</span><span class="tok-p">)</span><span class="tok-p">.</span>sum<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<h2 id="практика-и-типичные-ошибки">Практика и типичные ошибки</h2>
+<ul>
+<li><strong>Регуляризация без масштабирования</strong>: штраф бьёт по признакам с малой шкалой несправедливо.</li>
+<li><strong>Интерпретация коэффициентов при коллинеарности.</strong> Веса в линейной модели с коррелированными признаками нестабильны; смотрите на устойчивость по бутстрепу.</li>
+<li><strong>Экстраполяция.</strong> Линейная модель уверенно предсказывает значения вне диапазона обучения, где зависимость уже не линейна.</li>
+<li><strong>Утечка при масштабировании и подборе <span class="tex">\lambda</span></strong> — только внутри пайплайна.</li>
+<li><strong><span class="tex">R^2</span> на train как мера качества</strong>: растёт при добавлении любых признаков, используйте валидацию.</li>
+<li><strong>Метрика, не соответствующая цели</strong>: MAPE для спроса с нулями, MSE при тяжёлых хвостах.</li>
+<li><strong>На собеседовании:</strong> выведите нормальные уравнения и объясните геометрию (проекция <span class="tex">y</span> на столбцы <span class="tex">X</span>).</li>
+<li><strong>На собеседовании:</strong> почему Lasso разрежен, а Ridge нет? Ждут либо картинку «ромб против круга», либо soft-thresholding: Lasso сдвигает и обнуляет, Ridge масштабирует.</li>
+<li><strong>На собеседовании:</strong> когда <span class="tex">X^\top X</span> вырождена и что делать; чем Ridge отличается от регрессии на главных компонентах.</li>
+<li><strong>На собеседовании:</strong> байесовская трактовка Ridge и Lasso — гауссовский и лапласовский приоры на веса.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Почему вектор остатков МНК ортогонален столбцам $X$?</summary>
+<p><span class="tex">\hat y</span> — ортогональная проекция <span class="tex">y</span> на пространство столбцов, поэтому <span class="tex">X^\top(y-\hat y)=0</span>; это и есть нормальные уравнения. При наличии столбца единиц остатки ещё и имеют нулевое среднее.</p>
+</details>
+<details class="callout md details"><summary>Что делает $\lambda I$ с матрицей $X^\top X$?</summary>
+<p>Сдвигает все собственные значения на <span class="tex">\lambda</span>: матрица становится положительно определённой и обратимой, число обусловленности падает. Цена — смещение оценки.</p>
+</details>
+<details class="callout md details"><summary>Какие веса обнулит Lasso при ортонормированных признаках?</summary>
+<p>Все, у которых <span class="tex">|z_j|\le\lambda</span>, где <span class="tex">z_j</span> — коэффициент МНК. Остальные сдвигаются к нулю на <span class="tex">\lambda</span>.</p>
+</details>
+<details class="callout md details"><summary>Почему при коллинеарности коэффициенты нестабильны, а предсказания могут оставаться хорошими?</summary>
+<p>Вдоль почти вырожденного направления данные почти не меняют потерю, и <span class="tex">w</span> там определяется шумом. Предсказания зависят от комбинации коррелированных признаков, а она стабильна.</p>
+</details>
+<details class="callout md details"><summary>MAPE занижает или завышает прогноз и почему?</summary>
+<p>Занижает: ошибка занижения не превосходит 100%, ошибка завышения не ограничена, и оптимизация MAPE тянет прогноз вниз.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li>T. Hastie, R. Tibshirani, J. Friedman, <em>The Elements of Statistical Learning</em>, гл. 3 (Linear Methods for Regression): <a href="https://hastie.su.domains/ElemStatLearn/" rel="noopener noreferrer nofollow">hastie.su.domains/ElemStatLearn</a>.</li>
+<li>A. Hoerl, R. Kennard, <em>Ridge regression: biased estimation for nonorthogonal problems</em>, Technometrics, 12(1), 1970.</li>
+<li>R. Tibshirani, <em>Regression shrinkage and selection via the lasso</em>, JRSS B, 58(1), 1996.</li>
+<li>H. Zou, T. Hastie, <em>Regularization and variable selection via the elastic net</em>, JRSS B, 67(2), 2005.</li>
+<li>Документация scikit-learn, Linear Models: <a href="https://scikit-learn.org/stable/modules/linear_model.html" rel="noopener noreferrer nofollow">scikit-learn.org/stable/modules/linear_model.html</a>.</li>
+<li>Учебник по машинному обучению Яндекса, глава про линейные модели: <a href="https://education.yandex.ru/handbook/ml/article/linear-models" rel="noopener noreferrer nofollow">education.yandex.ru/handbook/ml/article/linear-models</a>.</li>
+<li>Видео первого сезона: лекция <a href="https://youtu.be/nmM98SZzp1E" rel="noopener noreferrer nofollow">youtu.be/nmM98SZzp1E</a>, семинар <a href="https://youtu.be/8RPlzBIwE38" rel="noopener noreferrer nofollow">youtu.be/8RPlzBIwE38</a>.</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/classic/linejnaya-regressiya/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span>Назад</span>Метод ближайших соседей и наивный Байес</a>
+        <a href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span>Дальше</span>Логистическая регрессия и метрики классификации</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

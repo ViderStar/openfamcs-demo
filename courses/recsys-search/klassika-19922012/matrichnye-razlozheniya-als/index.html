@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Матричные разложения и ALS — Рекомендательные системы и поиск · OPEN FAMCS</title>
+<meta name="description" content="Матричные разложения и ALS: урок бесплатного курса «Рекомендательные системы и поиск» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "9xKNX5ezZxmMi0Mu5ynHXc1skH1Beb7oaVzICKq8u1YmyfkzaCSf09RSkRb5BqoU"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-recsys">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a></div>
+  
+  <div class="grp s-recsys"><i></i>Постановка и оценка</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/"><span class="st"></span>Задача рекомендаций и данные</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span class="st"></span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классика: 1992–2012</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/nepersonalnye-i-kontentnye/"><span class="st"></span>Неперсонализированные и контентные рекомендации</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span class="st"></span>Коллаборативная фильтрация по соседям</a>
+  
+  
+  
+  <a class="s-recsys cur" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/" aria-current="page"><span class="st"></span>Матричные разложения и ALS</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span class="st"></span>Неявный фидбэк: BPR, WARP и негативы</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Линейные и нейросетевые модели: 2011–2023</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/slim-i-ease/"><span class="st"></span>Линейные item-item модели: SLIM и EASE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/ctr-modeli/"><span class="st"></span>Модели CTR: от логрегрессии до DCN и DIN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/two-tower-ann/"><span class="st"></span>Нейросетевые рекомендации: two-tower, negative sampling, ANN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/posledovatelnye-modeli/"><span class="st"></span>Последовательные модели: GRU4Rec, SASRec, BERT4Rec</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/grafovye-modeli/"><span class="st"></span>Графовые модели: от случайных блужданий до LightGCN</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/kandidaty-i-ranzhirovanie/"><span class="st"></span>Двухстадийная схема: кандидаты → ранжирование</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/holodnyj-start-i-bandity/"><span class="st"></span>Холодный старт, исследование и бандиты</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/prodakshen-i-ab-testy/"><span class="st"></span>Рекомендации в продакшене: A/B-тесты и эксплуатация</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Генеративная эра: 2023–2026</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/semanticheskie-id-tiger/"><span class="st"></span>Семантические ID и генеративный retrieval: TIGER</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/generativnye-rekomendateli/"><span class="st"></span>Генеративные рекомендатели на масштабе: HSTU, OneRec и наследники</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/llm-v-rekomendaciyah/"><span class="st"></span>Большие языковые модели в рекомендациях</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/multitask-ranzhirovanie/"><span class="st"></span>Многозадачное ранжирование: MMoE, PLE, ESMM</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/priznaki-i-feature-store/"><span class="st"></span>Признаки для рекомендаций и feature store</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/protokol-oflajn-ocenki/"><span class="st"></span>Протокол офлайн-оценки и утечки</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/system-design-rekomendacij/"><span class="st"></span>System design: как спроектировать рекомендательную систему на собеседовании</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классический поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/bm25-invertirovannyj-indeks/"><span class="st"></span>BM25 и инвертированный индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ocenka-kachestva-poiska/"><span class="st"></span>Оценка качества поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/learning-to-rank/"><span class="st"></span>Обучение ранжированию</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ponimanie-zaprosa/"><span class="st"></span>Понимание запроса</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Нейросетевой поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span class="st"></span>Плотный и гибридный поиск</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/"><span class="st"></span>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span class="st"></span>Векторные индексы: HNSW, IVF, PQ</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в эпоху LLM</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/rag/"><span class="st"></span>RAG: поиск для языковых моделей</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/generativnyj-poisk/"><span class="st"></span>Генеративный поиск: модель как индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/agentnyj-poisk/"><span class="st"></span>Рассуждающий и агентный поиск: 2025–2026</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в продакшене</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/obuchenie-embedderov/"><span class="st"></span>Как обучают эмбеддеры для поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/poiskovye-dvizhki/"><span class="st"></span>Поисковые движки: Elasticsearch, OpenSearch, Qdrant, Vespa</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/ecommerce-poisk/"><span class="st"></span>Поиск в e-commerce</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/recsys-search/#m-klassika-19922012">Классика: 1992–2012</a></div>
+<h1 class="h1">Матричные разложения и ALS</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 5</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a></div>
+  
+  <div class="grp s-recsys"><i></i>Постановка и оценка</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/"><span class="st"></span>Задача рекомендаций и данные</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span class="st"></span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классика: 1992–2012</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/nepersonalnye-i-kontentnye/"><span class="st"></span>Неперсонализированные и контентные рекомендации</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span class="st"></span>Коллаборативная фильтрация по соседям</a>
+  
+  
+  
+  <a class="s-recsys cur" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/" aria-current="page"><span class="st"></span>Матричные разложения и ALS</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span class="st"></span>Неявный фидбэк: BPR, WARP и негативы</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Линейные и нейросетевые модели: 2011–2023</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/slim-i-ease/"><span class="st"></span>Линейные item-item модели: SLIM и EASE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/ctr-modeli/"><span class="st"></span>Модели CTR: от логрегрессии до DCN и DIN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/two-tower-ann/"><span class="st"></span>Нейросетевые рекомендации: two-tower, negative sampling, ANN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/posledovatelnye-modeli/"><span class="st"></span>Последовательные модели: GRU4Rec, SASRec, BERT4Rec</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/grafovye-modeli/"><span class="st"></span>Графовые модели: от случайных блужданий до LightGCN</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/kandidaty-i-ranzhirovanie/"><span class="st"></span>Двухстадийная схема: кандидаты → ранжирование</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/holodnyj-start-i-bandity/"><span class="st"></span>Холодный старт, исследование и бандиты</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/prodakshen-i-ab-testy/"><span class="st"></span>Рекомендации в продакшене: A/B-тесты и эксплуатация</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Генеративная эра: 2023–2026</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/semanticheskie-id-tiger/"><span class="st"></span>Семантические ID и генеративный retrieval: TIGER</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/generativnye-rekomendateli/"><span class="st"></span>Генеративные рекомендатели на масштабе: HSTU, OneRec и наследники</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/llm-v-rekomendaciyah/"><span class="st"></span>Большие языковые модели в рекомендациях</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/multitask-ranzhirovanie/"><span class="st"></span>Многозадачное ранжирование: MMoE, PLE, ESMM</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/priznaki-i-feature-store/"><span class="st"></span>Признаки для рекомендаций и feature store</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/protokol-oflajn-ocenki/"><span class="st"></span>Протокол офлайн-оценки и утечки</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/system-design-rekomendacij/"><span class="st"></span>System design: как спроектировать рекомендательную систему на собеседовании</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классический поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/bm25-invertirovannyj-indeks/"><span class="st"></span>BM25 и инвертированный индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ocenka-kachestva-poiska/"><span class="st"></span>Оценка качества поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/learning-to-rank/"><span class="st"></span>Обучение ранжированию</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ponimanie-zaprosa/"><span class="st"></span>Понимание запроса</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Нейросетевой поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span class="st"></span>Плотный и гибридный поиск</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/"><span class="st"></span>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span class="st"></span>Векторные индексы: HNSW, IVF, PQ</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в эпоху LLM</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/rag/"><span class="st"></span>RAG: поиск для языковых моделей</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/generativnyj-poisk/"><span class="st"></span>Генеративный поиск: модель как индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/agentnyj-poisk/"><span class="st"></span>Рассуждающий и агентный поиск: 2025–2026</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в продакшене</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/obuchenie-embedderov/"><span class="st"></span>Как обучают эмбеддеры для поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/poiskovye-dvizhki/"><span class="st"></span>Поисковые движки: Elasticsearch, OpenSearch, Qdrant, Vespa</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/ecommerce-poisk/"><span class="st"></span>Поиск в e-commerce</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/" aria-current="step" title="1. Матричные разложения и ALS" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Матричные разложения и ALS</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Рекомендательные системы</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>15&nbsp;мин</span></div>
+    <h3 class="h3">Матричные разложения и ALS</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/recsys/matrichnye-razlozheniya-als/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Идея матричного разложения: найти для каждого пользователя <span class="tex">u</span> и объекта <span class="tex">i</span> короткие векторы <span class="tex">x_u, y_i \in \mathbb{R}^f</span> (обычно <span class="tex">f</span> от 32 до 256) так, чтобы их скалярное произведение объясняло наблюдаемые взаимодействия:</p>
+<div class="tex tex-block">\hat r_{ui} = x_u^\top y_i, \qquad R \approx X Y^\top,</div>
+<p>где <span class="tex">X \in \mathbb{R}^{|U| \times f}</span> и <span class="tex">Y \in \mathbb{R}^{|I| \times f}</span> — матрицы факторов. Компоненты векторов можно понимать как скрытые «вкусы»: насколько пользователь любит жанр и насколько объект к этому жанру относится. Мы их не задаём — модель находит их сама.</p>
+<h2 id="история-netflix-prize-20062009">История: Netflix Prize (2006–2009)</h2>
+<p>Соседские методы (<a href="/openfamcs-demo/handbook/recsys/kollaborativnaya-filtraciya-po-sosedyam/" rel="noopener noreferrer nofollow">предыдущая статья</a>) плохо работают на разреженных данных: два пользователя редко оценили много общих фильмов. Чем ответили матричные разложения:</p>
+<ul>
+<li><strong>Netflix Prize (2006).</strong> Netflix выложил ~100 млн оценок и пообещал миллион долларов за улучшение RMSE на 10% относительно собственной системы Cinematch. Метрика — RMSE на отложенных (по времени) оценках.</li>
+<li><strong>FunkSVD (Simon Funk, блог, декабрь 2006).</strong> Не настоящий SVD: факторы обучаются стохастическим градиентным спуском <strong>только по известным оценкам</strong> с регуляризацией — ровно постановка из раздела ниже. Подробный пост с описанием метода быстро сделал его основой многих сильных решений.</li>
+<li><strong>Смещения.</strong> Модель <span class="tex">\hat r_{ui} = \mu + b_u + b_i + x_u^\top y_i</span> объясняет значительную часть разброса оценок «строгими» пользователями и «хорошими» фильмами, а факторам остаётся взаимодействие вкуса и объекта.</li>
+<li><strong>SVD++ (Koren, 2008).</strong> Добавляет <strong>неявный</strong> фидбэк: сам факт, что пользователь оценивал фильм <span class="tex">j</span>, говорит о вкусе. <span class="tex">\hat r_{ui} = \mu + b_u + b_i + y_i^\top\big(x_u + |N(u)|^{-1/2}\sum_{j\in N(u)} z_j\big)</span>, где <span class="tex">N(u)</span> — все объекты, с которыми было взаимодействие. Работает и для пользователей с малым числом явных оценок.</li>
+<li><strong>timeSVD++ (Koren, 2009).</strong> Смещения и вкусы зависят от времени: <span class="tex">b_u(t)</span>, <span class="tex">x_u(t)</span> — люди и фильмы «дрейфуют».</li>
+<li><strong>ALS для явных оценок.</strong> Zhou et al. (2008, ALS-WR) показали, что ту же задачу можно решать чередованием точных решений гребневой регрессии и параллелить на кластере; регуляризацию они масштабировали на число оценок пользователя и объекта.</li>
+<li><strong>Итог.</strong> В 2009 году команда BellKor's Pragmatic Chaos выиграла приз ансамблем из сотен предикторов. По рассказу инженеров Netflix, в прод попали две модели из промежуточного приза 2007 года (матричное разложение и RBM), а финальный ансамбль — нет: прирост точности не окупал инженерных затрат, а бизнес уже уходил от оценок к стримингу и неявным сигналам. Обзор подхода — Koren, Bell, Volinsky, <em>Matrix Factorization Techniques for Recommender Systems</em> (IEEE Computer, 2009).</li>
+</ul>
+<p>Неявный вариант ALS, описанный ниже, — Hu, Koren, Volinsky, <em>Collaborative Filtering for Implicit Feedback Datasets</em> (ICDM, 2008): та же команда Koren, но уже для ситуации без оценок.</p>
+<h2 id="постановка-для-явных-оценок">Постановка для явных оценок</h2>
+<p>Пусть <span class="tex">\Omega</span> — множество известных пар <span class="tex">(u, i)</span> с оценками <span class="tex">r_{ui}</span>. Минимизируем квадрат ошибки на известных ячейках с L2-регуляризацией:</p>
+<div class="tex tex-block">\mathcal{L}(X, Y) = \sum_{(u,i) \in \Omega} \left(r_{ui} - x_u^\top y_i\right)^2 + \lambda \left( \sum_u \|x_u\|^2 + \sum_i \|y_i\|^2 \right)</div>
+<p>Без регуляризации модель запоминает обучающие оценки и плохо обобщает: у пользователя с двумя оценками вектор из 64 чисел подгоняется под них идеально. На практике к скалярному произведению добавляют ещё и смещения: <span class="tex">\hat r_{ui} = \mu + b_u + b_i + x_u^\top y_i</span> — общий средний уровень, «строгость» пользователя и «качество» объекта.</p>
+<p>Функция <span class="tex">\mathcal{L}</span> не выпукла по <span class="tex">(X, Y)</span> одновременно: прогноз <span class="tex">x_u^\top y_i</span> билинеен, и его квадрат даёт слагаемые четвёртой степени по параметрам. Но если <strong>зафиксировать</strong> <span class="tex">Y</span>, задача по <span class="tex">X</span> становится обычной гребневой регрессией — выпуклой и решаемой в явном виде. На этом и построен ALS.</p>
+<h2 id="шаг-als-вывод-формулы">Шаг ALS: вывод формулы</h2>
+<p>Зафиксируем <span class="tex">Y</span> и найдём оптимальный <span class="tex">x_u</span> для одного пользователя. Слагаемые, зависящие от <span class="tex">x_u</span>:</p>
+<div class="tex tex-block">\mathcal{L}_u(x_u) = \sum_{i \in \Omega_u} \left(r_{ui} - x_u^\top y_i\right)^2 + \lambda \|x_u\|^2,</div>
+<p>где <span class="tex">\Omega_u</span> — объекты, оценённые пользователем. Соберём их векторы в матрицу <span class="tex">Y_u \in \mathbb{R}^{|\Omega_u| \times f}</span>, а оценки — в вектор <span class="tex">r_u</span>. Тогда</p>
+<div class="tex tex-block">\mathcal{L}_u = \|r_u - Y_u x_u\|^2 + \lambda \|x_u\|^2 .</div>
+<p>Градиент по <span class="tex">x_u</span>:</p>
+<div class="tex tex-block">\nabla_{x_u} \mathcal{L}_u = -2\, Y_u^\top (r_u - Y_u x_u) + 2 \lambda x_u .</div>
+<p>Приравниваем к нулю:</p>
+<div class="tex tex-block">Y_u^\top Y_u\, x_u + \lambda x_u = Y_u^\top r_u
+\quad\Longrightarrow\quad
+x_u = \left(Y_u^\top Y_u + \lambda I\right)^{-1} Y_u^\top r_u .</div>
+<p>Матрица <span class="tex">Y_u^\top Y_u + \lambda I</span> размера <span class="tex">f \times f</span> положительно определена при <span class="tex">\lambda &gt; 0</span>, поэтому решение существует и единственно. Симметрично, при фиксированном <span class="tex">X</span>:</p>
+<div class="tex tex-block">y_i = \left(X_i^\top X_i + \lambda I\right)^{-1} X_i^\top r_i ,</div>
+<p>где <span class="tex">X_i</span> — векторы пользователей, оценивших объект <span class="tex">i</span>.</p>
+<p>Алгоритм чередует два шага: обновить всех пользователей при фиксированных объектах, затем всех объектов при фиксированных пользователях. Это блочный координатный спуск: каждый шаг точно минимизирует <span class="tex">\mathcal{L}</span> по своему блоку, поэтому <span class="tex">\mathcal{L}</span> монотонно не возрастает; она ограничена снизу нулём, так что её значения сходятся. Предельные точки последовательности факторов (при <span class="tex">\lambda&gt;0</span>) — стационарные точки <span class="tex">\mathcal{L}</span>; глобальный минимум не гарантирован. Обычно хватает 10–20 итераций. Главное практическое преимущество — <strong>независимость</strong>: векторы разных пользователей на одном шаге считаются параллельно, что хорошо ложится на многоядерные CPU, GPU и кластеры.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+
+<span class="tok-k">def</span> <span class="tok-f">als_step</span><span class="tok-p">(</span>R<span class="tok-p">,</span> Y<span class="tok-p">,</span> lam<span class="tok-p">)</span><span class="tok-p">:</span>
+    <span class="tok-s">"""Обновляет факторы пользователей. R — csr-матрица оценок, Y — факторы объектов."""</span>
+    f <span class="tok-p">=</span> Y<span class="tok-p">.</span>shape<span class="tok-p">[</span><span class="tok-n">1</span><span class="tok-p">]</span>
+    X <span class="tok-p">=</span> np<span class="tok-p">.</span>zeros<span class="tok-p">(</span><span class="tok-p">(</span>R<span class="tok-p">.</span>shape<span class="tok-p">[</span><span class="tok-n">0</span><span class="tok-p">]</span><span class="tok-p">,</span> f<span class="tok-p">)</span><span class="tok-p">)</span>
+    <span class="tok-k">for</span> u <span class="tok-k">in</span> <span class="tok-f">range</span><span class="tok-p">(</span>R<span class="tok-p">.</span>shape<span class="tok-p">[</span><span class="tok-n">0</span><span class="tok-p">]</span><span class="tok-p">)</span><span class="tok-p">:</span>
+        idx <span class="tok-p">=</span> R<span class="tok-p">.</span>indices<span class="tok-p">[</span>R<span class="tok-p">.</span>indptr<span class="tok-p">[</span>u<span class="tok-p">]</span><span class="tok-p">:</span>R<span class="tok-p">.</span>indptr<span class="tok-p">[</span>u <span class="tok-p">+</span> <span class="tok-n">1</span><span class="tok-p">]</span><span class="tok-p">]</span>
+        r_u <span class="tok-p">=</span> R<span class="tok-p">.</span>data<span class="tok-p">[</span>R<span class="tok-p">.</span>indptr<span class="tok-p">[</span>u<span class="tok-p">]</span><span class="tok-p">:</span>R<span class="tok-p">.</span>indptr<span class="tok-p">[</span>u <span class="tok-p">+</span> <span class="tok-n">1</span><span class="tok-p">]</span><span class="tok-p">]</span>
+        Y_u <span class="tok-p">=</span> Y<span class="tok-p">[</span>idx<span class="tok-p">]</span>
+        X<span class="tok-p">[</span>u<span class="tok-p">]</span> <span class="tok-p">=</span> np<span class="tok-p">.</span>linalg<span class="tok-p">.</span>solve<span class="tok-p">(</span>Y_u<span class="tok-p">.</span>T <span class="tok-p">@</span> Y_u <span class="tok-p">+</span> lam <span class="tok-p">*</span> np<span class="tok-p">.</span>eye<span class="tok-p">(</span>f<span class="tok-p">)</span><span class="tok-p">,</span> Y_u<span class="tok-p">.</span>T <span class="tok-p">@</span> r_u<span class="tok-p">)</span>
+    <span class="tok-k">return</span> X
+</code></pre></div>
+<h3 id="числовой-пример-одного-шага">Числовой пример одного шага</h3>
+<p>Пусть <span class="tex">f=2</span>, у пользователя две оценки, <span class="tex">\lambda=1</span>:</p>
+<div class="tex tex-block">Y_u=\begin{pmatrix}1&amp;2\\3&amp;1\end{pmatrix},\quad r_u=\begin{pmatrix}4\\2\end{pmatrix}
+\;\Rightarrow\;
+Y_u^\top Y_u=\begin{pmatrix}10&amp;5\\5&amp;5\end{pmatrix},\quad Y_u^\top r_u=\begin{pmatrix}10\\10\end{pmatrix}.</div>
+<p>Тогда <span class="tex">Y_u^\top Y_u+\lambda I=\begin{pmatrix}11&amp;5\\5&amp;6\end{pmatrix}</span> с определителем <span class="tex">41</span>, обратная — <span class="tex">\frac1{41}\begin{pmatrix}6&amp;-5\\-5&amp;11\end{pmatrix}</span>, и</p>
+<div class="tex tex-block">x_u=\frac1{41}\begin{pmatrix}6&amp;-5\\-5&amp;11\end{pmatrix}\begin{pmatrix}10\\10\end{pmatrix}=\begin{pmatrix}10/41\\60/41\end{pmatrix}\approx\begin{pmatrix}0{,}244\\1{,}463\end{pmatrix}.</div>
+<p>Прогнозы <span class="tex">Y_u x_u\approx(3{,}17;\,2{,}20)</span> против <span class="tex">(4;\,2)</span>: регуляризация чуть сжимает ответ. При <span class="tex">\lambda=0</span> получилось бы <span class="tex">x_u=(0;\,2)</span> с нулевой ошибкой: двух оценок хватает, чтобы подогнать два числа, — это и есть переобучение, от которого защищает <span class="tex">\lambda</span>.</p>
+<h2 id="неявный-фидбэк-als-с-весами-уверенности">Неявный фидбэк: ALS с весами уверенности</h2>
+<p>С кликами и покупками постановка меняется (Hu, Koren, Volinsky, 2008). Неизвестные ячейки нельзя просто выбросить — тогда модель увидит только «единицы» и научится предсказывать единицу везде. Вместо этого вводят предпочтение <span class="tex">p_{ui} = [r_{ui} &gt; 0]</span> и уверенность <span class="tex">c_{ui} = 1 + \alpha r_{ui}</span> и суммируют по <strong>всем</strong> парам:</p>
+<div class="tex tex-block">\mathcal{L} = \sum_{u, i} c_{ui} \left(p_{ui} - x_u^\top y_i\right)^2 + \lambda \left( \sum_u \|x_u\|^2 + \sum_i \|y_i\|^2 \right)</div>
+<p>Нули участвуют в обучении с маленьким весом <span class="tex">1</span>, наблюдаемые взаимодействия — с весом, растущим вместе с силой сигнала. Тот же вывод с диагональной матрицей весов <span class="tex">C^u = \mathrm{diag}(c_{u1}, \dots, c_{u|I|})</span> даёт</p>
+<div class="tex tex-block">x_u = \left(Y^\top C^u Y + \lambda I\right)^{-1} Y^\top C^u p_u .</div>
+<p>Наивно считать <span class="tex">Y^\top C^u Y</span> для каждого пользователя дорого — это проход по всему каталогу. Трюк: <span class="tex">Y^\top C^u Y = Y^\top Y + Y^\top (C^u - I) Y</span>. Первое слагаемое общее для всех пользователей и считается один раз за шаг, а в <span class="tex">C^u - I</span> ненулевые только <span class="tex">n_u</span> диагональных элементов — по объектам, с которыми пользователь взаимодействовал. Итоговая сложность шага — <span class="tex">O(f^2 \cdot \mathrm{nnz}(R) + f^3 |U|)</span>, линейная по числу наблюдений.</p>
+<h2 id="folding-in-вектор-нового-или-обновлённого-пользователя">Folding-in: вектор нового или обновлённого пользователя</h2>
+<p>Пользователь пришёл после обучения или совершил новые действия, а переобучать всю модель ради него нельзя. Решение — <strong>folding-in</strong>: одна половина шага ALS при зафиксированных факторах объектов <span class="tex">Y</span>. Для неявной модели</p>
+<div class="tex tex-block">x_u = \bigl(Y^\top Y + Y^\top (C^u - I)\,Y + \lambda I\bigr)^{-1} Y^\top C^u p_u ,</div>
+<p>где <span class="tex">Y^\top Y</span> посчитана заранее и лежит в памяти сервиса, а остальное зависит только от <span class="tex">n_u</span> объектов истории: стоимость <span class="tex">O(n_u f^2 + f^3)</span>, миллисекунды. Тот же приём годится для обновления вектора существующего пользователя по свежим событиям — без ожидания ночного переобучения. В <code>implicit</code> это <code>model.recommend(user_id, user_items, recalculate_user=True)</code>.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">def</span> <span class="tok-f">fold_in</span><span class="tok-p">(</span>Y<span class="tok-p">,</span> YtY<span class="tok-p">,</span> idx<span class="tok-p">,</span> conf<span class="tok-p">,</span> lam<span class="tok-p">)</span><span class="tok-p">:</span>
+    <span class="tok-s">"""idx — объекты истории, conf — c_ui = 1 + alpha * r_ui для них, p_ui = 1."""</span>
+    Yu <span class="tok-p">=</span> Y<span class="tok-p">[</span>idx<span class="tok-p">]</span>
+    A <span class="tok-p">=</span> YtY <span class="tok-p">+</span> <span class="tok-p">(</span>Yu<span class="tok-p">.</span>T <span class="tok-p">*</span> <span class="tok-p">(</span>conf <span class="tok-p">-</span> <span class="tok-n">1</span><span class="tok-p">)</span><span class="tok-p">)</span> <span class="tok-p">@</span> Yu <span class="tok-p">+</span> lam <span class="tok-p">*</span> np<span class="tok-p">.</span>eye<span class="tok-p">(</span>Y<span class="tok-p">.</span>shape<span class="tok-p">[</span><span class="tok-n">1</span><span class="tok-p">]</span><span class="tok-p">)</span>
+    <span class="tok-k">return</span> np<span class="tok-p">.</span>linalg<span class="tok-p">.</span>solve<span class="tok-p">(</span>A<span class="tok-p">,</span> <span class="tok-p">(</span>Yu<span class="tok-p">.</span>T <span class="tok-p">*</span> conf<span class="tok-p">)</span><span class="tok-p">.</span>sum<span class="tok-p">(</span>axis<span class="tok-p">=</span><span class="tok-n">1</span><span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>На игрушечных <span class="tex">Y</span> из четырёх объектов с <span class="tex">f=2</span>, <span class="tex">\alpha=10</span> и <span class="tex">\lambda=1</span> пользователь с двумя кликами получает <span class="tex">x_u\approx(0{,}196;\,0{,}390)</span>. Ограничения: вектор согласован с текущими <span class="tex">Y</span>, но не равен тому, что дало бы полное переобучение (там сдвинулись бы и <span class="tex">Y</span>); у пользователя с одним событием вектор шумный и в основном определяется <span class="tex">\lambda</span>; для нового <strong>объекта</strong> такая же операция требует взаимодействий с ним, поэтому холодный объект без истории так не обслужить.</p>
+<h2 id="как-подбирать-гиперпараметры">Как подбирать гиперпараметры</h2>
+<ul>
+<li><strong><span class="tex">f</span>, число факторов.</strong> Больше — выразительнее, но медленнее и легче переобучиться. Начните с 64.</li>
+<li><strong><span class="tex">\lambda</span>, регуляризация.</strong> Чем больше шума и меньше данных, тем больше. Перебирайте по логарифмической сетке.</li>
+<li><strong><span class="tex">\alpha</span>, масштаб уверенности.</strong> Типичные значения от 1 до 40; часто полезно перед этим сжать счётчики, например <span class="tex">r \to \log(1 + r)</span>.</li>
+<li><strong>Число итераций.</strong> 10–20, дальше прирост обычно незаметен.</li>
+</ul>
+<p>Подбирать всё это нужно на <strong>валидации по времени</strong>, а не по случайному сплиту: иначе выигрывает модель, которая лучше подглядывает в будущее.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">from</span> implicit.als <span class="tok-k">import</span> AlternatingLeastSquares
+
+model <span class="tok-p">=</span> AlternatingLeastSquares<span class="tok-p">(</span>factors<span class="tok-p">=</span><span class="tok-n">64</span><span class="tok-p">,</span> regularization<span class="tok-p">=</span><span class="tok-n">0.05</span><span class="tok-p">,</span> alpha<span class="tok-p">=</span><span class="tok-n">10.0</span><span class="tok-p">,</span> iterations<span class="tok-p">=</span><span class="tok-n">15</span><span class="tok-p">)</span>
+model<span class="tok-p">.</span>fit<span class="tok-p">(</span>user_items<span class="tok-p">)</span>                       <span class="tok-c"># csr: пользователи × объекты, значения — веса событий</span>
+ids<span class="tok-p">,</span> scores <span class="tok-p">=</span> model<span class="tok-p">.</span>recommend<span class="tok-p">(</span>user_id<span class="tok-p">,</span> user_items<span class="tok-p">[</span>user_id<span class="tok-p">]</span><span class="tok-p">,</span> N<span class="tok-p">=</span><span class="tok-n">10</span><span class="tok-p">,</span> filter_already_liked_items<span class="tok-p">=</span><span class="tok-k">True</span><span class="tok-p">)</span>
+</code></pre></div>
+<h2 id="als-или-sgd">ALS или SGD</h2>
+<p>Ту же функцию потерь можно минимизировать стохастическим градиентным спуском, обходя наблюдаемые пары. SGD проще расширять (произвольные признаки, другие функции потерь), но для неявного фидбэка он неудобен: суммирование идёт по всем парам, включая нули, и их приходится сэмплировать. ALS же учитывает все нули точно благодаря трюку с <span class="tex">Y^\top Y</span>, не требует подбора шага обучения и хорошо параллелится. Поэтому для implicit-данных ALS — сильный и быстрый бейзлайн, который полезно иметь в любом проекте, даже если в итоге победит нейросеть.</p>
+<h2 id="ограничения">Ограничения</h2>
+<p>Модель знает только ID: для нового пользователя или объекта вектора нет (холодный старт), признаки и контекст не учитываются, а порядок событий во времени теряется. Эти ограничения закрывают <a href="/openfamcs-demo/handbook/recsys/two-tower-ann/" rel="noopener noreferrer nofollow">двухбашенные модели</a>, <a href="/openfamcs-demo/handbook/recsys/posledovatelnye-modeli/" rel="noopener noreferrer nofollow">последовательные модели</a> и <a href="/openfamcs-demo/handbook/recsys/kandidaty-i-ranzhirovanie/" rel="noopener noreferrer nofollow">двухстадийная схема</a> с ранжированием по признакам.</p>
+<p>Что дальше по истории. Квадратичная потеря на нулях — не лучший способ оптимизировать порядок: это исправляют ранжирующие функции потерь в <a href="/openfamcs-demo/handbook/recsys/neyavnyj-fidbek-bpr/" rel="noopener noreferrer nofollow">BPR и WARP</a>, там же — эмпирическая проверка того, что iALS при хорошей настройке остаётся сильным. Альтернативный путь вообще без факторов — линейные модели <a href="/openfamcs-demo/handbook/recsys/slim-i-ease/" rel="noopener noreferrer nofollow">SLIM и EASE</a>.</p>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Не маскировать просмотренное при выдаче: модель с высокой вероятностью вернёт то, что пользователь уже видел.</li>
+<li>Подбирать <span class="tex">\lambda</span>, <span class="tex">\alpha</span>, <span class="tex">f</span> по случайному сплиту: выигрывает модель, лучше подглядывающая в будущее.</li>
+<li>Давать сырые счётчики в качестве <span class="tex">r_{ui}</span> с большим <span class="tex">\alpha</span>: одно «залипшее» событие перетягивает вектор; сначала сжимайте, например <span class="tex">\log(1+r)</span>.</li>
+<li>Считать, что ALS сходится к глобальному минимуму: гарантия только стационарной точки, результат зависит от инициализации.</li>
+<li>Забыть, что новому пользователю и объекту нужен folding-in или контент: вектора для них нет.</li>
+<li>На собеседовании: выведите шаг ALS для одного пользователя и объясните, почему матрица <span class="tex">Y_u^\top Y_u+\lambda I</span> обратима.</li>
+<li>На собеседовании: как ALS с весами уверенности учитывает все нули за линейное время (трюк с <span class="tex">Y^\top Y</span>)?</li>
+<li>На собеседовании: как получить вектор для пользователя, пришедшего после обучения?</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Почему шаг ALS при фиксированных $Y$ имеет решение в замкнутой форме?</summary>
+<p>Тогда <span class="tex">\mathcal{L}_u</span> — квадратичная выпуклая функция от <span class="tex">x_u</span> (гребневая регрессия), и приравнивание градиента нулю даёт <span class="tex">x_u=(Y_u^\top Y_u+\lambda I)^{-1}Y_u^\top r_u</span>. Совместно по <span class="tex">(X,Y)</span> задача не выпукла.</p>
+</details>
+<details class="callout md details"><summary>Зачем нужен $\lambda&gt;0$, если у пользователя оценок меньше, чем $f$?</summary>
+<p>Без него <span class="tex">Y_u^\top Y_u</span> вырождена (ранг не больше <span class="tex">|\Omega_u|&lt;f</span>) и решение не единственно. Добавка <span class="tex">\lambda I</span> делает матрицу положительно определённой и не даёт подогнать две оценки идеально.</p>
+</details>
+<details class="callout md details"><summary>Почему в неявном ALS нельзя просто считать $Y^\top C^u Y$ для каждого пользователя?</summary>
+<p>Это проход по всему каталогу на каждого пользователя. Разложение <span class="tex">Y^\top Y + Y^\top(C^u-I)Y</span> выносит общую часть, а <span class="tex">C^u-I</span> ненулевая лишь на <span class="tex">n_u</span> объектах, поэтому шаг линеен по числу наблюдений.</p>
+</details>
+<details class="callout md details"><summary>Что такое folding-in и чем он отличается от переобучения модели?</summary>
+<p>Это одна половина шага ALS с зафиксированными факторами объектов: вектор пользователя пересчитывается по его истории за <span class="tex">O(n_u f^2+f^3)</span>. Факторы <span class="tex">Y</span> не обновляются, поэтому вектор согласован с текущей моделью, но не идентичен результату полного обучения.</p>
+</details>
+<details class="callout md details"><summary>Гарантирует ли ALS глобальный минимум?</summary>
+<p>Нет. Блочный координатный спуск монотонно не увеличивает <span class="tex">\mathcal{L}</span>, а предельные точки факторов при <span class="tex">\lambda&gt;0</span> — стационарные точки; глобальный минимум не гарантирован, задача не выпукла по <span class="tex">(X,Y)</span> совместно.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li>Koren Y., Bell R., Volinsky C. <em>Matrix Factorization Techniques for Recommender Systems</em>, IEEE Computer, 2009 — https://doi.org/10.1109/MC.2009.263</li>
+<li>Hu Y., Koren Y., Volinsky C. <em>Collaborative Filtering for Implicit Feedback Datasets</em>, ICDM 2008 — https://doi.org/10.1109/ICDM.2008.22</li>
+<li>Koren Y. <em>Factorization Meets the Neighborhood</em> (SVD++), KDD 2008 — https://doi.org/10.1145/1401890.1401944</li>
+<li>Koren Y. <em>Collaborative Filtering with Temporal Dynamics</em>, KDD 2009 — https://doi.org/10.1145/1557019.1557072</li>
+<li>Zhou Y., Wilkinson D., Schreiber R., Pan R. <em>Large-Scale Parallel Collaborative Filtering for the Netflix Prize</em>, AAIM 2008 — https://doi.org/10.1007/978-3-540-68880-8_32</li>
+<li>Учебник по ML от ШАД Яндекса, 9.2 «Рекомендации на основе матричных разложений» — https://contest.yandex.ru/tracks/ml/recommender-systems/matrix-factorization-recommendations</li>
+<li>DeepRecSys, семинар 2 — https://youtu.be/q55mPzvw-AM; лекция Волохова по нейросетевой матричной факторизации и DSSM — https://youtu.be/IznR42dGH-c</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span>Назад</span>Коллаборативная фильтрация по соседям</a>
+        <a href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span>Дальше</span>Неявный фидбэк: BPR, WARP и негативы</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* EDU FAMCS platform — global behaviour (no inline scripts anywhere: CSP).
+/* OPEN FAMCS platform — global behaviour (no inline scripts anywhere: CSP).
    - mobile menu (.menu-btn), user menu (<details class="user-menu">)
    - toasts auto-dismiss, copy buttons for .code blocks
    - KaTeX: lazy-loads vendor/katex and renders every .tex / .tex-block (also after htmx swaps)

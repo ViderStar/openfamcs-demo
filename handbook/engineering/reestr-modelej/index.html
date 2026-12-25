@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Реестр моделей: выкатить, откатить и найти, откуда взялась · OPEN FAMCS</title>
+<meta name="description" content="В папке лежат model.pkl, modelnew.pkl и modelfinalv3.pkl. Какая из них сейчас отвечает пользователям? На каких данных её обучили? Как вернуть вчерашнюю, если новая хуже? Пока моделью занимается один …">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/engineering/reestr-modelej/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/engineering/reestr-modelej/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Реестр моделей: выкатить, откатить и найти, откуда взялась","description":"В папке лежат model.pkl, modelnew.pkl и modelfinalv3.pkl. Какая из них сейчас отвечает пользователям? На каких данных её обучили? Как вернуть вчерашнюю, если новая хуже? Пока моделью занимается один человек, ответы держатся у него в голове. Реестр моделей хранит их отдельно от людей и папок. В этой","url":"https://openfamcs.by/handbook/engineering/reestr-modelej/","inLanguage":"ru","dateModified":"2026-12-25T07:51:33.110789+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"Инженерия: от ноутбука до сервиса","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/handbook/handbook.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "qSsuZaBgSWAO1jvOnvWicUHuSVFCbT2xrghpEPNPnqcohy3TszrQfRxUS5P6y8j3"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" aria-current="page">Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/handbook/engineering/reestr-modelej/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container hb-page hb-tone">
+  <div class="hb-readbar" aria-hidden="true"><i></i></div>
+  <div class="hb">
+    <aside class="hb-nav" aria-label="Статьи раздела">
+      
+<form class="hb-search" action="/openfamcs-demo/handbook/search/" method="get" role="search">
+  <svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-search"/></svg>
+  <input class="input" type="search" name="q" value="" placeholder="Поиск по конспектам" aria-label="Поиск по конспектам" autocomplete="off" maxlength="120"
+    hx-get="/openfamcs-demo/handbook/search/" hx-trigger="input changed delay:250ms, search" hx-target="#hb-nav-results" hx-sync="this:replace">
+</form>
+
+      <div id="hb-nav-results" class="hb-nav-results" aria-live="polite"></div>
+      <a class="grp" href="/openfamcs-demo/handbook/engineering/">ML-платформа</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/ml-sandbox/">ML Sandbox: своя ML-платформа за вечер</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/s3-i-parquet/">S3 и Parquet: где лежат данные</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/airflow/">Airflow: расписание, повторы и пересчёт прошлого</a>
+      
+      <a class="cur" href="/openfamcs-demo/handbook/engineering/reestr-modelej/" aria-current="page">Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+      
+    </aside>
+
+    <article class="hb-main">
+      <nav class="crumbs" aria-label="Навигация"><a href="/openfamcs-demo/handbook/">Конспекты</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/handbook/engineering/">Инженерия: от ноутбука до сервиса</a></nav>
+      <h1 class="h1">Реестр моделей: выкатить, откатить и найти, откуда взялась</h1>
+      <div class="hb-meta">
+        
+        
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>9&nbsp;мин</span>
+        <span class="hb-authors"><span class="avatar sm" title="Артем Лебедевич">АЛ</span>Артем Лебедевич</span>
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-edit"/></svg>25 декабря 2026</span>
+        
+        
+      </div>
+
+      
+      <details class="hb-mtoc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-list"/></svg>Содержание<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+        <a class="l2" href="#четыре-слова">Четыре слова</a><a class="l2" href="#положить-модель">Положить модель</a><a class="l2" href="#выкатить-и-откатить">Выкатить и откатить</a><a class="l2" href="#когда-ставить-метку">Когда ставить метку</a><a class="l2" href="#откуда-взялась-версия">Откуда взялась версия</a><a class="l2" href="#dev-и-prod">Dev и prod</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+      </details>
+      
+
+      <div class="prose"><p>В папке лежат <code>model.pkl</code>, <code>model_new.pkl</code> и <code>model_final_v3.pkl</code>. Какая из них сейчас отвечает пользователям? На каких данных её обучили? Как вернуть вчерашнюю, если новая хуже? Пока моделью занимается один человек, ответы держатся у него в голове. <strong>Реестр моделей</strong> хранит их отдельно от людей и папок. В этой главе — реестр MLflow из <a href="/openfamcs-demo/handbook/engineering/ml-sandbox/" rel="noopener noreferrer nofollow">ML Sandbox</a>.</p>
+<h2 id="четыре-слова">Четыре слова</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Слово</th>
+<th>Что это</th>
+<th>Меняется?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Запуск</strong> (run)</td>
+<td>одно обучение: параметры, метрики, файлы</td>
+<td>нет</td>
+</tr>
+<tr>
+<td><strong>Модель</strong> в реестре</td>
+<td>имя, под которым её ищут: <code>clothes</code></td>
+<td>нет</td>
+</tr>
+<tr>
+<td><strong>Версия</strong></td>
+<td>конкретные веса, номер ставит MLflow: 1, 2, 3</td>
+<td>веса нет, теги да</td>
+</tr>
+<tr>
+<td><strong>Метка</strong> (alias)</td>
+<td>подпись вроде <code>champion</code> на одной из версий</td>
+<td>да, её переставляют</td>
+</tr>
+</tbody>
+</table></div>
+<p>Главное здесь — разделение. Версия навсегда связана со своими весами, а метка переезжает. Сервис просит «модель <code>clothes</code> с меткой <code>champion</code>» и не знает номер.</p>
+<div class="callout md note"><p class="callout-title">Staging и Production</p>
+<p>В старых статьях вместо меток встречаются стадии <code>Staging</code>, <code>Production</code>, <code>Archived</code>. Они устарели, MLflow советует метки.</p>
+</div>
+<h2 id="положить-модель">Положить модель</h2>
+<p>Запустите Python в контейнере, как в <a href="/openfamcs-demo/handbook/engineering/s3-i-parquet/" rel="noopener noreferrer nofollow">главе про S3</a>. Обучим две модели: нормальную и нарочно испорченную.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> mlflow
+<span class="tok-k">from</span> mlflow.tracking <span class="tok-k">import</span> MlflowClient
+<span class="tok-k">from</span> sklearn.datasets <span class="tok-k">import</span> make_classification
+<span class="tok-k">from</span> sklearn.linear_model <span class="tok-k">import</span> LogisticRegression
+<span class="tok-k">from</span> sklearn.metrics <span class="tok-k">import</span> f1_score
+
+NAME <span class="tok-p">=</span> <span class="tok-s">"</span><span class="tok-s">clothes</span><span class="tok-s">"</span>
+client <span class="tok-p">=</span> MlflowClient<span class="tok-p">(</span><span class="tok-p">)</span>
+mlflow<span class="tok-p">.</span>set_experiment<span class="tok-p">(</span>NAME<span class="tok-p">)</span>
+
+X<span class="tok-p">,</span> y <span class="tok-p">=</span> make_classification<span class="tok-p">(</span><span class="tok-n">3000</span><span class="tok-p">,</span> <span class="tok-n">20</span><span class="tok-p">,</span> random_state<span class="tok-p">=</span><span class="tok-n">0</span><span class="tok-p">)</span>
+X_train<span class="tok-p">,</span> y_train<span class="tok-p">,</span> X_test<span class="tok-p">,</span> y_test <span class="tok-p">=</span> X<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">2000</span><span class="tok-p">]</span><span class="tok-p">,</span> y<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">2000</span><span class="tok-p">]</span><span class="tok-p">,</span> X<span class="tok-p">[</span><span class="tok-n">2000</span><span class="tok-p">:</span><span class="tok-p">]</span><span class="tok-p">,</span> y<span class="tok-p">[</span><span class="tok-n">2000</span><span class="tok-p">:</span><span class="tok-p">]</span>
+
+
+<span class="tok-k">def</span> <span class="tok-f">train</span><span class="tok-p">(</span>alpha<span class="tok-p">,</span> rows<span class="tok-p">)</span><span class="tok-p">:</span>
+    model <span class="tok-p">=</span> LogisticRegression<span class="tok-p">(</span>alpha<span class="tok-p">=</span>alpha<span class="tok-p">,</span> max_iter<span class="tok-p">=</span><span class="tok-n">500</span><span class="tok-p">)</span><span class="tok-p">.</span>fit<span class="tok-p">(</span>X_train<span class="tok-p">[</span><span class="tok-p">:</span>rows<span class="tok-p">]</span><span class="tok-p">,</span> y_train<span class="tok-p">[</span><span class="tok-p">:</span>rows<span class="tok-p">]</span><span class="tok-p">)</span>
+    <span class="tok-k">with</span> mlflow<span class="tok-p">.</span>start_run<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">:</span>
+        mlflow<span class="tok-p">.</span>log_params<span class="tok-p">(</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">alpha</span><span class="tok-s">"</span><span class="tok-p">:</span> alpha<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">rows</span><span class="tok-s">"</span><span class="tok-p">:</span> rows<span class="tok-p">}</span><span class="tok-p">)</span>
+        mlflow<span class="tok-p">.</span>log_metric<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">f1</span><span class="tok-s">"</span><span class="tok-p">,</span> f1_score<span class="tok-p">(</span>y_test<span class="tok-p">,</span> model<span class="tok-p">.</span>predict<span class="tok-p">(</span>X_test<span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">)</span>
+        info <span class="tok-p">=</span> mlflow<span class="tok-p">.</span>sklearn<span class="tok-p">.</span>log_model<span class="tok-p">(</span>model<span class="tok-p">,</span> name<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">model</span><span class="tok-s">"</span><span class="tok-p">,</span> input_example<span class="tok-p">=</span>X_train<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">2</span><span class="tok-p">]</span><span class="tok-p">)</span>
+    <span class="tok-k">return</span> mlflow<span class="tok-p">.</span>register_model<span class="tok-p">(</span>info<span class="tok-p">.</span>model_uri<span class="tok-p">,</span> NAME<span class="tok-p">,</span> tags<span class="tok-p">=</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">data</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-s">"</span><span class="tok-s">2020-09-22</span><span class="tok-s">"</span><span class="tok-p">}</span><span class="tok-p">)</span>
+
+
+good <span class="tok-p">=</span> train<span class="tok-p">(</span>alpha<span class="tok-p">=</span><span class="tok-n">1.0</span><span class="tok-p">,</span> rows<span class="tok-p">=</span><span class="tok-n">2000</span><span class="tok-p">)</span>
+bad <span class="tok-p">=</span> train<span class="tok-p">(</span>alpha<span class="tok-p">=</span><span class="tok-n">1000.0</span><span class="tok-p">,</span> rows<span class="tok-p">=</span><span class="tok-n">40</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>По <code>input_example</code> MLflow записывает <strong>сигнатуру</strong>: сколько признаков и каких типов ждёт модель. Она хранится рядом с моделью, поэтому видно, что ей подавать, даже не загружая веса, а <code>mlflow.pyfunc</code> проверяет вход до предсказания. Перепутанный порядок безымянных столбцов сигнатура не поймает, так что таблицы лучше передавать с именами колонок.</p>
+<p>Рядом с весами MLflow сохраняет <code>requirements.txt</code> с точными версиями библиотек. Через полгода это избавит от гадания, на какой версии scikit-learn всё работало.</p>
+<h2 id="выкатить-и-откатить">Выкатить и откатить</h2>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>client<span class="tok-p">.</span>set_registered_model_alias<span class="tok-p">(</span>NAME<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">champion</span><span class="tok-s">"</span><span class="tok-p">,</span> good<span class="tok-p">.</span>version<span class="tok-p">)</span>   <span class="tok-c"># выкатили</span>
+client<span class="tok-p">.</span>set_registered_model_alias<span class="tok-p">(</span>NAME<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">champion</span><span class="tok-s">"</span><span class="tok-p">,</span> bad<span class="tok-p">.</span>version<span class="tok-p">)</span>    <span class="tok-c"># выкатили новую, стало хуже</span>
+client<span class="tok-p">.</span>set_registered_model_alias<span class="tok-p">(</span>NAME<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">champion</span><span class="tok-s">"</span><span class="tok-p">,</span> good<span class="tok-p">.</span>version<span class="tok-p">)</span>   <span class="tok-c"># откатили</span>
+</code></pre></div>
+<p>Откат — одна команда, потому что старая версия никуда не делась. Ничего не переобучают и не пересобирают.</p>
+<p>Но сам сервис об этом не узнает. Он загрузил веса в память при старте и продолжит отвечать прежней моделью, пока его не перезапустят или пока он не проверит метку сам:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> time
+
+
+<span class="tok-k">class</span> <span class="tok-f">Champion</span><span class="tok-p">:</span>
+    <span class="tok-s">"""Keeps the model in memory and swaps it when the alias moves."""</span>
+    <span class="tok-k">def</span> <span class="tok-f">__init__</span><span class="tok-p">(</span><span class="tok-f">self</span><span class="tok-p">,</span> name<span class="tok-p">,</span> every<span class="tok-p">=</span><span class="tok-n">30</span><span class="tok-p">)</span><span class="tok-p">:</span>
+        <span class="tok-f">self</span><span class="tok-p">.</span>name<span class="tok-p">,</span> <span class="tok-f">self</span><span class="tok-p">.</span>every <span class="tok-p">=</span> name<span class="tok-p">,</span> every
+        <span class="tok-f">self</span><span class="tok-p">.</span>version<span class="tok-p">,</span> <span class="tok-f">self</span><span class="tok-p">.</span>model<span class="tok-p">,</span> <span class="tok-f">self</span><span class="tok-p">.</span>checked <span class="tok-p">=</span> <span class="tok-k">None</span><span class="tok-p">,</span> <span class="tok-k">None</span><span class="tok-p">,</span> <span class="tok-f">float</span><span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">-inf</span><span class="tok-s">"</span><span class="tok-p">)</span>
+    <span class="tok-k">def</span> <span class="tok-f">get</span><span class="tok-p">(</span><span class="tok-f">self</span><span class="tok-p">)</span><span class="tok-p">:</span>
+        <span class="tok-k">if</span> time<span class="tok-p">.</span>monotonic<span class="tok-p">(</span><span class="tok-p">)</span> <span class="tok-p">-</span> <span class="tok-f">self</span><span class="tok-p">.</span>checked <span class="tok-p">&gt;</span> <span class="tok-f">self</span><span class="tok-p">.</span>every<span class="tok-p">:</span>
+            <span class="tok-f">self</span><span class="tok-p">.</span>checked <span class="tok-p">=</span> time<span class="tok-p">.</span>monotonic<span class="tok-p">(</span><span class="tok-p">)</span>
+            version <span class="tok-p">=</span> client<span class="tok-p">.</span>get_model_version_by_alias<span class="tok-p">(</span><span class="tok-f">self</span><span class="tok-p">.</span>name<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">champion</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">.</span>version
+            <span class="tok-k">if</span> version <span class="tok-p">!=</span> <span class="tok-f">self</span><span class="tok-p">.</span>version<span class="tok-p">:</span>
+                <span class="tok-f">self</span><span class="tok-p">.</span>model <span class="tok-p">=</span> mlflow<span class="tok-p">.</span>pyfunc<span class="tok-p">.</span>load_model<span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">models:/</span><span class="tok-s">{</span><span class="tok-f">self</span><span class="tok-p">.</span>name<span class="tok-s">}</span><span class="tok-s">/</span><span class="tok-s">{</span>version<span class="tok-s">}</span><span class="tok-s">"</span><span class="tok-p">)</span>
+                <span class="tok-f">self</span><span class="tok-p">.</span>version <span class="tok-p">=</span> version
+        <span class="tok-k">return</span> <span class="tok-f">self</span><span class="tok-p">.</span>model<span class="tok-p">,</span> <span class="tok-f">self</span><span class="tok-p">.</span>version
+
+
+service <span class="tok-p">=</span> Champion<span class="tok-p">(</span>NAME<span class="tok-p">)</span>
+model<span class="tok-p">,</span> version <span class="tok-p">=</span> service<span class="tok-p">.</span>get<span class="tok-p">(</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>version<span class="tok-p">,</span> f1_score<span class="tok-p">(</span>y_test<span class="tok-p">,</span> model<span class="tok-p">.</span>predict<span class="tok-p">(</span>X_test<span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Три решения в этом коде сделаны намеренно.</p>
+<ul>
+<li>Метку проверяют раз в 30 секунд, а не на каждый запрос. В песочнице проверка занимает около 10 мс, загрузка модели — около 200 мс.</li>
+<li>Веса загружают по номеру версии, а не по метке. Иначе метка может переехать между проверкой и загрузкой, и сервис запомнит неверный номер.</li>
+<li><code>get</code> возвращает и версию. Её пишут в журнал с каждым предсказанием, без этого <a href="/openfamcs-demo/handbook/engineering/monitoring-modelej/" rel="noopener noreferrer nofollow">мониторинг</a> не отличит старую модель от новой.</li>
+</ul>
+<p>В настоящем сервисе ещё ловят ошибку проверки: если реестр недоступен, модель в памяти должна работать дальше.</p>
+<h2 id="когда-ставить-метку">Когда ставить метку</h2>
+<p>«Обучилась без ошибок» — не повод выкатывать. Перед перестановкой метки пайплайн проверяет условия, и в песочнице это делает шаг <code>train</code>:</p>
+<ol>
+<li>Берёт текущий <code>champion</code> и считает его метрику <strong>на том же тесте</strong>, что и у новой модели. Число из прошлого месяца посчитано на других данных, сравнивать с ним нельзя.</li>
+<li>Переставляет метку, только если новая версия лучше.</li>
+</ol>
+<p>Для учебного проекта этого хватит. В проде добавляют ещё три проверки: выигрыш больше случайного разброса метрики; ни одна важная группа пользователей не просела; модель укладывается во время ответа. Окончательное решение даёт <a href="/openfamcs-demo/handbook/recsys/prodakshen-i-ab-testy/" rel="noopener noreferrer nofollow">A/B-тест</a>, потому что офлайн-метрика и деньги растут не всегда вместе.</p>
+<p>Кандидату удобно дать вторую метку, <code>challenger</code>. Сервис считает обе модели, пользователю отвечает <code>champion</code>, а ответы <code>challenger</code> складывают в журнал и сравнивают.</p>
+<h2 id="откуда-взялась-версия">Откуда взялась версия</h2>
+<p>Через месяц приходит вопрос: почему модель отказала этому человеку? От метки можно дойти до данных:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>version <span class="tok-p">=</span> client<span class="tok-p">.</span>get_model_version_by_alias<span class="tok-p">(</span>NAME<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">champion</span><span class="tok-s">"</span><span class="tok-p">)</span>
+run <span class="tok-p">=</span> client<span class="tok-p">.</span>get_run<span class="tok-p">(</span>version<span class="tok-p">.</span>run_id<span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>version<span class="tok-p">.</span>version<span class="tok-p">,</span> version<span class="tok-p">.</span>tags<span class="tok-p">,</span> run<span class="tok-p">.</span>data<span class="tok-p">.</span>params<span class="tok-p">,</span> run<span class="tok-p">.</span>data<span class="tok-p">.</span>metrics<span class="tok-p">)</span>
+</code></pre></div>
+<p>Параметры и метрики мы записали сами через <code>log_params</code> и <code>log_metric</code>, версии библиотек MLflow сохранил вместе с моделью. Остальное записывают тегами при регистрации. Минимум, без которого версию не повторить:</p>
+<ul>
+<li>на каких данных обучали: дата или путь к снимку в S3;</li>
+<li>каким кодом: хэш коммита;</li>
+<li>каким прогоном: в песочнице это тег <code>dag_run</code>, по нему находят прогон Airflow и его логи.</li>
+</ul>
+<h2 id="dev-и-prod">Dev и prod</h2>
+<p>Когда моделью занимается команда, реестры разделяют: в одном экспериментируют, во второй попадает только проверенное. Готовую версию копируют, а не обучают заново:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>client<span class="tok-p">.</span>copy_model_version<span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">models:/</span><span class="tok-s">{</span>NAME<span class="tok-s">}</span><span class="tok-s">@champion</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">clothes-prod</span><span class="tok-s">"</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>В прод уезжают те же веса, на которых считали метрики. Права при этом разные: писать в <code>clothes-prod</code> может только пайплайн, а не ноутбук.</p>
+<div class="callout md warn"><p class="callout-title">Ловушка</p>
+<p>Удалите версию, на которой стоит метка, и метка исчезнет вместе с ней. Сервис, который читает метку только при старте, этого не заметит и упадёт при следующем перезапуске, возможно, ночью через неделю. Наш <code>Champion</code> начнёт выдавать ошибку при каждой проверке метки: <code>Registered model alias champion not found</code>. Перед уборкой старых версий проверяйте, что на них нет меток.</p>
+</div>
+<div class="callout md warn"><p class="callout-title">Чужая модель — это чужой код</p>
+<p>Файл <code>pickle</code> при загрузке может выполнить любую команду. MLflow сохраняет модели scikit-learn в формате <code>skops</code>, который такого не допускает, но другие библиотеки и старые модели могут лежать в <code>pickle</code>. Загружайте модели только из реестра, куда посторонние не пишут.</p>
+</div>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Загружать «последнюю версию» вместо метки. Последняя — это та, что обучилась позже, а не та, что лучше.</li>
+<li>Сравнивать новую модель с числом из прошлого запуска, а не с моделью на том же тесте.</li>
+<li>Хранить веса отдельно от препроцессинга. Регистрируйте весь <code>Pipeline</code>, иначе сервис посчитает признаки по-своему.</li>
+<li>Писать номер версии в коде сервиса: каждая выкатка превратится в релиз.</li>
+<li>Не записать версию рядом с предсказанием. Потом не выяснить, какая модель ошиблась.</li>
+<li>На собеседовании: чем реестр отличается от папки в S3; как откатить модель за минуту; чем shadow-режим отличается от A/B-теста.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Метку переставили, а сервис отвечает по-старому. Почему?</summary>
+<p>Модель загружена в память при старте. Метка — это запись в реестре, сама она в сервис не придёт. Нужен перезапуск или периодическая проверка метки.</p>
+</details>
+<details class="callout md details"><summary>Зачем загружать по номеру версии, если есть метка?</summary>
+<p>Метку проверяют, чтобы узнать номер, а загружают именно этот номер. Тогда версия в журнале точно совпадает с весами в памяти, даже если метку переставили секунду назад.</p>
+</details>
+<details class="callout md details"><summary>Новая модель дала F1 0,91, а у champion записано 0,90. Выкатываем?</summary>
+<p>Пока неизвестно. Сначала посчитайте обе на одном тесте. Потом оцените разброс: на тысяче примеров разница в одну сотую легко бывает случайной.</p>
+</details>
+<details class="callout md details"><summary>Почему в прод копируют версию, а не обучают модель там заново?</summary>
+<p>Новое обучение даст другие веса: другие данные, порядок, версии библиотек. Проверенной была бы одна модель, а отвечала бы другая.</p>
+</details>
+<details class="callout md details"><summary>Что записать, чтобы повторить обучение через полгода?</summary>
+<p>Снимок данных, хэш коммита, параметры, seed и версии библиотек. Версии библиотек MLflow сохранит вместе с моделью, параметры и seed запишите через <code>log_params</code>, остальное — теги.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://mlflow.org/docs/latest/ml/model-registry/" rel="noopener noreferrer nofollow">MLflow: реестр моделей</a></li>
+<li><a href="https://mlflow.org/docs/latest/ml/model-registry/workflow/" rel="noopener noreferrer nofollow">MLflow: метки, теги и переход со стадий</a></li>
+<li><a href="https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" rel="noopener noreferrer nofollow">Google: зрелость MLOps по уровням</a></li>
+<li><a href="https://docs.python.org/3/library/pickle.html" rel="noopener noreferrer nofollow">Python: почему pickle небезопасен</a></li>
+</ul>
+</div>
+      
+
+      
+
+      
+      <nav class="pager" aria-label="Соседние статьи">
+        <a href="/openfamcs-demo/handbook/engineering/airflow/"><span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg>Назад</span>Airflow: расписание, повторы и пересчёт прошлого</a>
+        
+      </nav>
+      
+    </article>
+
+    <aside class="hb-toc" aria-label="На этой странице">
+      <a class="l2" href="#четыре-слова">Четыре слова</a><a class="l2" href="#положить-модель">Положить модель</a><a class="l2" href="#выкатить-и-откатить">Выкатить и откатить</a><a class="l2" href="#когда-ставить-метку">Когда ставить метку</a><a class="l2" href="#откуда-взялась-версия">Откуда взялась версия</a><a class="l2" href="#dev-и-prod">Dev и prod</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+    </aside>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airflow: расписание, повторы и пересчёт прошлого · OPEN FAMCS</title>
+<meta name="description" content="Скрипт, который каждую ночь считает витрину, легко запустить через cron. Вопросы начинаются позже. Ночью упала сеть, и данных за вторник нет. В формуле нашли ошибку, и нужно пересчитать прошлый месяц…">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/engineering/airflow/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/engineering/airflow/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Airflow: расписание, повторы и пересчёт прошлого","description":"Скрипт, который каждую ночь считает витрину, легко запустить через cron. Вопросы начинаются позже. Ночью упала сеть, и данных за вторник нет. В формуле нашли ошибку, и нужно пересчитать прошлый месяц. Обучение стартовало раньше, чем доехали данные. Airflow — программа, которая отвечает на эти","url":"https://openfamcs.by/handbook/engineering/airflow/","inLanguage":"ru","dateModified":"2026-12-25T07:51:33.109581+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"Инженерия: от ноутбука до сервиса","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/handbook/handbook.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "T19gQmiN6LuGLGl4J6FR63I8c8yjwbwfUpYbv1umBf6g1VT9Oaap90yyciINTqNL"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" aria-current="page">Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/handbook/engineering/airflow/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container hb-page hb-tone">
+  <div class="hb-readbar" aria-hidden="true"><i></i></div>
+  <div class="hb">
+    <aside class="hb-nav" aria-label="Статьи раздела">
+      
+<form class="hb-search" action="/openfamcs-demo/handbook/search/" method="get" role="search">
+  <svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-search"/></svg>
+  <input class="input" type="search" name="q" value="" placeholder="Поиск по конспектам" aria-label="Поиск по конспектам" autocomplete="off" maxlength="120"
+    hx-get="/openfamcs-demo/handbook/search/" hx-trigger="input changed delay:250ms, search" hx-target="#hb-nav-results" hx-sync="this:replace">
+</form>
+
+      <div id="hb-nav-results" class="hb-nav-results" aria-live="polite"></div>
+      <a class="grp" href="/openfamcs-demo/handbook/engineering/">ML-платформа</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/ml-sandbox/">ML Sandbox: своя ML-платформа за вечер</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/s3-i-parquet/">S3 и Parquet: где лежат данные</a>
+      
+      <a class="cur" href="/openfamcs-demo/handbook/engineering/airflow/" aria-current="page">Airflow: расписание, повторы и пересчёт прошлого</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/reestr-modelej/">Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+      
+    </aside>
+
+    <article class="hb-main">
+      <nav class="crumbs" aria-label="Навигация"><a href="/openfamcs-demo/handbook/">Конспекты</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/handbook/engineering/">Инженерия: от ноутбука до сервиса</a></nav>
+      <h1 class="h1">Airflow: расписание, повторы и пересчёт прошлого</h1>
+      <div class="hb-meta">
+        
+        
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>10&nbsp;мин</span>
+        <span class="hb-authors"><span class="avatar sm" title="Артем Лебедевич">АЛ</span>Артем Лебедевич</span>
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-edit"/></svg>25 декабря 2026</span>
+        
+        
+      </div>
+
+      
+      <details class="hb-mtoc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-list"/></svg>Содержание<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+        <a class="l2" href="#из-чего-он-состоит">Из чего он состоит</a><a class="l2" href="#задание-за-один-день">Задание за один день</a><a class="l2" href="#какой-день-считает-прогон">Какой день считает прогон</a><a class="l2" href="#пересчитать-прошлое">Пересчитать прошлое</a><a class="l2" href="#повторы">Повторы</a><a class="l2" href="#когда-упало">Когда упало</a><a class="l2" href="#что-нельзя-писать-в-файле-dag">Что нельзя писать в файле DAG</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+      </details>
+      
+
+      <div class="prose"><p>Скрипт, который каждую ночь считает витрину, легко запустить через cron. Вопросы начинаются позже. Ночью упала сеть, и данных за вторник нет. В формуле нашли ошибку, и нужно пересчитать прошлый месяц. Обучение стартовало раньше, чем доехали данные. <strong>Airflow</strong> — программа, которая отвечает на эти вопросы: она запускает шаги по порядку и по расписанию, повторяет упавшие и помнит каждый прогон.</p>
+<p>Что такое DAG и как его запустить кнопкой, разобрано в главе про <a href="/openfamcs-demo/handbook/engineering/ml-sandbox/" rel="noopener noreferrer nofollow">ML Sandbox</a>. Здесь сделаем то, ради чего Airflow и ставят: ежедневный расчёт, который можно безопасно повторить и пересчитать за любой день. Версия Airflow — 3.4, во второй версии часть поведения другая.</p>
+<h2 id="из-чего-он-состоит">Из чего он состоит</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DAG processor</strong></td>
+<td>читает файлы из <code>dags/</code> и узнаёт, какие есть графы</td>
+</tr>
+<tr>
+<td><strong>Scheduler</strong></td>
+<td>решает, какой прогон пора создать и какую задачу запустить</td>
+</tr>
+<tr>
+<td><strong>Executor</strong></td>
+<td>запускает задачу: на этой же машине, в Celery или в Kubernetes</td>
+</tr>
+<tr>
+<td><strong>База метаданных</strong></td>
+<td>помнит прогоны, состояния и попытки</td>
+</tr>
+<tr>
+<td><strong>API server</strong></td>
+<td>показывает интерфейс и принимает команды</td>
+</tr>
+</tbody>
+</table></div>
+<p>В песочнице база метаданных живёт в контейнере <code>postgres</code>, всё остальное — в контейнере <code>airflow</code>. В компании части разнесены по разным машинам, но файл DAG от этого не меняется.</p>
+<h2 id="задание-за-один-день">Задание за один день</h2>
+<p>Посчитаем продажи по типам одежды. Сначала обычный модуль, который ничего не знает про Airflow. День он получает снаружи, а не берёт «сегодня» из часов:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-c"># jobs/daily_sales.py</span>
+<span class="tok-k">import</span> datetime
+
+<span class="tok-k">import</span> pandas <span class="tok-k">as</span> pd
+
+<span class="tok-k">from</span> jobs <span class="tok-k">import</span> io
+
+
+<span class="tok-k">def</span> <span class="tok-f">main</span><span class="tok-p">(</span><span class="tok-p">)</span> <span class="tok-p">-</span><span class="tok-p">&gt;</span> <span class="tok-k">None</span><span class="tok-p">:</span>
+    day <span class="tok-p">=</span> datetime<span class="tok-p">.</span>date<span class="tok-p">.</span>fromisoformat<span class="tok-p">(</span>io<span class="tok-p">.</span>args<span class="tok-p">(</span>day<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">day</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">)</span>
+    items <span class="tok-p">=</span> io<span class="tok-p">.</span>read<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">raw/articles.parquet</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">article_id</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">product_type_name</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">]</span>
+    sales <span class="tok-p">=</span> io<span class="tok-p">.</span>read<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">raw/transactions.parquet</span><span class="tok-s">"</span><span class="tok-p">)</span>
+    sales <span class="tok-p">=</span> sales<span class="tok-p">[</span>pd<span class="tok-p">.</span>to_datetime<span class="tok-p">(</span>sales<span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">t_dat</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">)</span><span class="tok-p">.</span>dt<span class="tok-p">.</span>date <span class="tok-p">==</span> day<span class="tok-p">]</span>
+    <span class="tok-k">if</span> sales<span class="tok-p">.</span>empty<span class="tok-p">:</span>
+        <span class="tok-k">raise</span> SystemExit<span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">no sales on </span><span class="tok-s">{</span>day<span class="tok-s">}</span><span class="tok-s">"</span><span class="tok-p">)</span>
+    result <span class="tok-p">=</span> <span class="tok-p">(</span>
+        sales<span class="tok-p">.</span>merge<span class="tok-p">(</span>items<span class="tok-p">,</span> on<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">article_id</span><span class="tok-s">"</span><span class="tok-p">)</span>
+        <span class="tok-p">.</span>groupby<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">product_type_name</span><span class="tok-s">"</span><span class="tok-p">,</span> as_index<span class="tok-p">=</span><span class="tok-k">False</span><span class="tok-p">)</span>
+        <span class="tok-p">.</span>agg<span class="tok-p">(</span>orders<span class="tok-p">=</span><span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">price</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">size</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">,</span> revenue<span class="tok-p">=</span><span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">price</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">sum</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">)</span>
+    <span class="tok-p">)</span>
+    io<span class="tok-p">.</span>write<span class="tok-p">(</span>result<span class="tok-p">,</span> <span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">runs/daily_sales/day=</span><span class="tok-s">{</span>day<span class="tok-s">}</span><span class="tok-s">/part.parquet</span><span class="tok-s">"</span><span class="tok-p">)</span>
+
+
+<span class="tok-k">if</span> __name__ <span class="tok-p">==</span> <span class="tok-s">"</span><span class="tok-s">__main__</span><span class="tok-s">"</span><span class="tok-p">:</span>
+    main<span class="tok-p">(</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Каждый день пишется в свой <a href="/openfamcs-demo/handbook/engineering/s3-i-parquet/" rel="noopener noreferrer nofollow">раздел</a>. Запустите расчёт дважды — получится тот же файл. На этом свойстве, <strong>идемпотентности</strong>, держится всё остальное: повторы, пересчёт, ручной запуск.</p>
+<p>Теперь расписание:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-c"># dags/daily_sales.py</span>
+<span class="tok-s">"""Sales by type of clothes, one partition per day."""</span>
+<span class="tok-k">from</span> datetime <span class="tok-k">import</span> timedelta
+
+<span class="tok-k">import</span> pendulum
+<span class="tok-k">from</span> airflow.sdk <span class="tok-k">import</span> DAG<span class="tok-p">,</span> CronDataIntervalTimetable
+
+<span class="tok-k">from</span> ml_sandbox <span class="tok-k">import</span> JobOperator
+
+<span class="tok-k">with</span> DAG<span class="tok-p">(</span>
+    dag_id<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">daily_sales</span><span class="tok-s">"</span><span class="tok-p">,</span>
+    schedule<span class="tok-p">=</span>CronDataIntervalTimetable<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">@daily</span><span class="tok-s">"</span><span class="tok-p">,</span> timezone<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">UTC</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">,</span>
+    start_date<span class="tok-p">=</span>pendulum<span class="tok-p">.</span>datetime<span class="tok-p">(</span><span class="tok-n">2020</span><span class="tok-p">,</span> <span class="tok-n">7</span><span class="tok-p">,</span> <span class="tok-n">1</span><span class="tok-p">)</span><span class="tok-p">,</span>
+    end_date<span class="tok-p">=</span>pendulum<span class="tok-p">.</span>datetime<span class="tok-p">(</span><span class="tok-n">2020</span><span class="tok-p">,</span> <span class="tok-n">9</span><span class="tok-p">,</span> <span class="tok-n">22</span><span class="tok-p">)</span><span class="tok-p">,</span>
+    catchup<span class="tok-p">=</span><span class="tok-k">False</span><span class="tok-p">,</span>
+    max_active_runs<span class="tok-p">=</span><span class="tok-n">3</span><span class="tok-p">,</span>
+    default_args<span class="tok-p">=</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">retries</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-n">2</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">retry_delay</span><span class="tok-s">"</span><span class="tok-p">:</span> timedelta<span class="tok-p">(</span>seconds<span class="tok-p">=</span><span class="tok-n">30</span><span class="tok-p">)</span><span class="tok-p">}</span><span class="tok-p">,</span>
+    doc_md<span class="tok-p">=</span>__doc__<span class="tok-p">,</span>
+<span class="tok-p">)</span><span class="tok-p">:</span>
+    JobOperator<span class="tok-p">(</span>task_id<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">sales</span><span class="tok-s">"</span><span class="tok-p">,</span> job<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">jobs.daily_sales</span><span class="tok-s">"</span><span class="tok-p">,</span> args<span class="tok-p">=</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">day</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-s">"</span><span class="tok-s">{{</span><span class="tok-s"> ds }}</span><span class="tok-s">"</span><span class="tok-p">}</span><span class="tok-p">)</span>
+</code></pre></div>
+<p><code>{{ ds }}</code> — это шаблон: перед запуском Airflow подставит туда дату прогона.</p>
+<p>Учебные данные заканчиваются 22 сентября 2020 года, поэтому сам по расписанию этот DAG не запустится. Прогоны создадим вручную и пересчётом прошлого, ниже.</p>
+<h2 id="какой-день-считает-прогон">Какой день считает прогон</h2>
+<p>Прогон за 1 июля не может начаться 1 июля: день ещё не кончился. Поэтому у прогона есть <strong>интервал данных</strong>, а стартует он, когда интервал закрылся. Как связаны дата и старт, зависит от расписания, и здесь ошибаются чаще всего.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>schedule="@daily"</code></th>
+<th><code>CronDataIntervalTimetable("@daily", …)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прогон стартует</td>
+<td>2 июля, 00:00</td>
+<td>2 июля, 00:00</td>
+</tr>
+<tr>
+<td>Интервал данных</td>
+<td>точка: 2 июля, 00:00</td>
+<td>с 1 июля, 00:00 по 2 июля, 00:00</td>
+</tr>
+<tr>
+<td><code>{{ ds }}</code></td>
+<td><code>2020-07-02</code></td>
+<td><code>2020-07-01</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>В Airflow 2 строка <code>"@daily"</code> означала правый столбец, в Airflow 3 — левый. DAG из старой статьи запустится без ошибок и посчитает не тот день. Если задание обрабатывает «вчера», указывайте расписание с интервалом явно, как в примере.</p>
+<div class="callout md warn"><p class="callout-title">Ловушка с часовым поясом</p>
+<p><code>ds</code> — дата по UTC. Полночь 2 июля в Минске — это 21:00 первого июля по UTC. Мы поставили тому же DAG пояс <code>Europe/Minsk</code>, и прогон за 2 июля записал раздел <code>day=2020-07-01</code>. Ошибки не было, просто все данные съехали на день. Держите расписание в UTC. Если нужны местные сутки, переводите дату явно: <code>{{ logical_date.in_timezone('Europe/Minsk').strftime('%Y-%m-%d') }}</code>. Кавычки внутри шаблона — одинарные: <code>args</code> превращается в JSON, и двойные его ломают.</p>
+</div>
+<p>У ручного запуска по кнопке в Airflow 3 даты может не быть совсем. Тогда <code>{{ ds }}</code> не определён, и задача упадёт ещё до вашего кода. Передайте дату сами:</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>docker compose <span class="tok-f">exec</span> airflow airflow dags trigger daily_sales --logical-date <span class="tok-n">2020</span>-08-15
+</code></pre></div>
+<h2 id="пересчитать-прошлое">Пересчитать прошлое</h2>
+<p>DAG появился сегодня, а данные есть с июля. Или в формуле нашли ошибку. Для этого есть <strong>backfill</strong> — прогоны за промежуток дат:</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>docker compose <span class="tok-f">exec</span> airflow airflow backfill create --dag-id daily_sales <span class="tok-s">\
+</span>    --from-date <span class="tok-n">2020</span>-07-01 --to-date <span class="tok-n">2020</span>-07-07 --max-active-runs <span class="tok-n">3</span>
+</code></pre></div>
+<p>Семь дней считаются меньше чем за минуту. Открыто до трёх прогонов сразу, но задач одновременно идёт не больше двух: так ограничена песочница. То же самое есть в интерфейсе: Trigger → Backfill. Сначала добавьте <code>--dry-run</code>: команда покажет даты и ничего не запустит.</p>
+<p>Что делать с днями, которые уже считали, решает <code>--reprocess-behavior</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Значение</th>
+<th>Что пересчитает</th>
+<th>Когда нужно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>none</code> (по умолчанию)</td>
+<td>только дни без прогона</td>
+<td>закрыть дыры</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>дни без прогона и упавшие</td>
+<td>после сбоя</td>
+</tr>
+<tr>
+<td><code>completed</code></td>
+<td>все дни</td>
+<td>исправили формулу</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>max_active_runs</code> защищает источник: без предела год истории придёт в базу одновременно.</p>
+<div class="callout md note"><p class="callout-title">catchup и backfill</p>
+<p>С <code>catchup=True</code> Airflow сам создаст прогоны за всё время от <code>start_date</code>, как только DAG включат. По умолчанию это выключено. Прошлое удобнее считать командой backfill: видно, что и за какие дни запустили.</p>
+</div>
+<h2 id="повторы">Повторы</h2>
+<p><code>retries=2</code> означает до трёх попыток. Повтор помогает, когда причина пройдёт сама: сеть, занятая база, перезапуск соседнего сервиса. Ошибку в коде или в данных он не вылечит, только отложит письмо о ней.</p>
+<ul>
+<li>Между попытками нужна пауза <code>retry_delay</code>. С <code>retry_exponential_backoff=True</code> она растёт с каждой попыткой.</li>
+<li>У долгой задачи должен быть предел: <code>execution_timeout=timedelta(hours=1)</code>. Зависшая задача иначе держит место до утра.</li>
+<li>Проверку входных данных ставят первой и без повторов: <code>retries=0</code>. Таблица без нужной колонки через минуту не появится.</li>
+</ul>
+<h2 id="когда-упало">Когда упало</h2>
+<ol>
+<li>Откройте красный квадрат, вкладку Logs и прочитайте последнюю попытку. Причина обычно в последних строках.</li>
+<li>Повторите одну задачу без планировщика, вывод пойдёт прямо в терминал:</li>
+</ol>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>docker compose <span class="tok-f">exec</span> airflow airflow tasks <span class="tok-f">test</span> daily_sales sales <span class="tok-n">2020</span>-08-01
+</code></pre></div>
+<ol start="3">
+<li>Исправили — нажмите Clear на упавшей задаче. Прогон продолжится с неё, готовые шаги заново не запустятся.</li>
+</ol>
+<p>DAG не появился в списке совсем? Значит, файл не импортируется:</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>docker compose <span class="tok-f">exec</span> airflow airflow dags list-import-errors
+</code></pre></div>
+<h2 id="что-нельзя-писать-в-файле-dag">Что нельзя писать в файле DAG</h2>
+<p>Файл из <code>dags/</code> выполняется не раз в сутки, а постоянно: в песочнице его перечитывают каждые 10 секунд. Всё, что написано снаружи задач, выполняется при каждом чтении.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>df <span class="tok-p">=</span> pd<span class="tok-p">.</span>read_parquet<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">s3://raw/transactions.parquet</span><span class="tok-s">"</span><span class="tok-p">)</span>   <span class="tok-c"># плохо: читаем таблицу каждые 10 секунд</span>
+</code></pre></div>
+<p>В файле DAG остаются граф, расписание и параметры. Данные читает задача. По той же причине тяжёлые библиотеки вроде <code>torch</code> импортируют в модуле задания, а не здесь.</p>
+<p>Таблицы между задачами передают через S3. Встроенный обмен Airflow (XCom) складывает значения в базу метаданных и годится для мелочи: пути к файлу, числа, даты.</p>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Брать дату из <code>datetime.now()</code>. Пересчёт за июль посчитает сегодняшний день и запишет его как июль.</li>
+<li>Дописывать в общую таблицу: повтор и backfill задвоят строки.</li>
+<li>Копировать <code>schedule="@daily"</code> из статьи про Airflow 2 и не проверить, какой день попал в <code>ds</code>.</li>
+<li>Ставить <code>retries=5</code> на ошибку в коде: узнаете о ней через полчаса вместо минуты.</li>
+<li>Делать одну задачу на весь пайплайн. Упала запись в конце — придётся заново обучать модель.</li>
+<li>Дробить на сотню задач по секунде: запуск каждой стоит дороже работы.</li>
+<li>На собеседовании: что такое идемпотентность и как её добиться; чем интервал данных отличается от времени запуска; как пересчитать месяц и не положить базу.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Прогон за 1 июля стартовал 2 июля. Это задержка?</summary>
+<p>Нет. Он обрабатывает сутки 1 июля, а они заканчиваются в полночь. Раньше полных данных просто нет.</p>
+</details>
+<details class="callout md details"><summary>Как пересчитать июль после исправления формулы?</summary>
+<p>Backfill с датами июля и <code>--reprocess-behavior completed</code>, иначе готовые дни пропустятся. Это безопасно, потому что каждый день перезаписывает свой раздел.</p>
+</details>
+<details class="callout md details"><summary>Почему задание получает день параметром, а не смотрит на часы?</summary>
+<p>Чтобы один и тот же прогон в любой момент давал один результат. Тогда его можно повторить завтра, пересчитать через год и проверить тестом.</p>
+</details>
+<details class="callout md details"><summary>Задача падает три раза подряд с одной ошибкой. Добавить повторов?</summary>
+<p>Нет. Одинаковая ошибка значит, что причина не пройдёт сама. Нужно прочитать лог, исправить код или данные и нажать Clear.</p>
+</details>
+<details class="callout md details"><summary>DAG пропал из интерфейса после правки. Где искать?</summary>
+<p>В ошибках импорта: <code>airflow dags list-import-errors</code>. Чаще всего это опечатка, пакет, которого нет в окружении Airflow, или обращение к сети прямо в файле.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html" rel="noopener noreferrer nofollow">Airflow: расписания и интервалы данных</a></li>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html" rel="noopener noreferrer nofollow">Airflow: backfill</a></li>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" rel="noopener noreferrer nofollow">Airflow: лучшие практики</a></li>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html" rel="noopener noreferrer nofollow">Переход с Airflow 2 на 3</a></li>
+</ul>
+</div>
+      
+
+      
+
+      
+      <nav class="pager" aria-label="Соседние статьи">
+        <a href="/openfamcs-demo/handbook/engineering/s3-i-parquet/"><span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg>Назад</span>S3 и Parquet: где лежат данные</a>
+        <a href="/openfamcs-demo/handbook/engineering/reestr-modelej/"><span>Дальше<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></span>Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+      </nav>
+      
+    </article>
+
+    <aside class="hb-toc" aria-label="На этой странице">
+      <a class="l2" href="#из-чего-он-состоит">Из чего он состоит</a><a class="l2" href="#задание-за-один-день">Задание за один день</a><a class="l2" href="#какой-день-считает-прогон">Какой день считает прогон</a><a class="l2" href="#пересчитать-прошлое">Пересчитать прошлое</a><a class="l2" href="#повторы">Повторы</a><a class="l2" href="#когда-упало">Когда упало</a><a class="l2" href="#что-нельзя-писать-в-файле-dag">Что нельзя писать в файле DAG</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+    </aside>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Логистическая регрессия и оценки качества классификации: теория — Сезон 2 · Классический ML · OPEN FAMCS</title>
+<meta name="description" content="Сигмоида, логлосс и метрики классификации.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/season-2/linear/06-logreg-theory/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/season-2/linear/06-logreg-theory/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "dNzksLIcBWvneIBjzHEaxLI7hceANjokebof7qUL6q7XuX9oEL9IAIyxhmo4ayFQ"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/season-2/linear/06-logreg-theory/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/season-2/">Сезон 2 · Классический ML</a></div>
+  
+  <div class="grp s-classic"><i></i>Введение и данные</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/basics/01-intro/"><span class="st"></span>История, инструменты и основные задачи</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/basics/02-eda/"><span class="st"></span>Разведочный анализ данных (EDA)</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/basics/03-knn/"><span class="st"></span>Метод ближайших соседей (KNN)</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Линейные и вероятностные модели</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/04-linreg-theory/"><span class="st"></span>Линейная регрессия: теория</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/05-linreg-practice/"><span class="st"></span>Линейная регрессия: практика</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/season-2/linear/06-logreg-theory/" aria-current="page"><span class="st"></span>Логистическая регрессия и оценки качества классификации: теория</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/07-logreg-practice/"><span class="st"></span>Логистическая регрессия: практика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/08-naive-bayes/"><span class="st"></span>Наивный Байес: лекция и практика</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Деревья, SVM и ансамбли</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/09-trees/"><span class="st"></span>Деревья решений: лекция и практика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/10-svm/"><span class="st"></span>Метод опорных векторов (SVM)</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/11-ensembles/"><span class="st"></span>Ансамбли: лекция</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/12-boosting-theory/"><span class="st"></span>Градиентный бустинг: лекция</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/13-boosting-practice/"><span class="st"></span>Градиентный бустинг: практика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/14-tuning-interpretability/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость моделей</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Без учителя и нейросети</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/15-modern-ml/"><span class="st"></span>Современный ML: что, куда и зачем</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/16-clustering/"><span class="st"></span>Кластеризация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/17-dbscan/"><span class="st"></span>Кластеризация II: DBSCAN и плотностной подход</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/18-dim-reduction/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/19-neural-nets/"><span class="st"></span>Введение в нейронные сети</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/season-2/">Сезон 2 · Классический ML</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/season-2/#m-linear">Линейные и вероятностные модели</a></div>
+<h1 class="h1">Логистическая регрессия и оценки качества классификации: теория</h1>
+
+<div class="hb-meta">
+  <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-cal"/></svg>Пн, 23 марта · 18:30</span>
+  
+  <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>90&nbsp;мин</span>
+  
+</div>
+
+<details class="pl-mnav">
+  <summary><span>Урок 6</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/season-2/">Сезон 2 · Классический ML</a></div>
+  
+  <div class="grp s-classic"><i></i>Введение и данные</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/basics/01-intro/"><span class="st"></span>История, инструменты и основные задачи</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/basics/02-eda/"><span class="st"></span>Разведочный анализ данных (EDA)</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/basics/03-knn/"><span class="st"></span>Метод ближайших соседей (KNN)</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Линейные и вероятностные модели</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/04-linreg-theory/"><span class="st"></span>Линейная регрессия: теория</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/05-linreg-practice/"><span class="st"></span>Линейная регрессия: практика</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/season-2/linear/06-logreg-theory/" aria-current="page"><span class="st"></span>Логистическая регрессия и оценки качества классификации: теория</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/07-logreg-practice/"><span class="st"></span>Логистическая регрессия: практика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/linear/08-naive-bayes/"><span class="st"></span>Наивный Байес: лекция и практика</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Деревья, SVM и ансамбли</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/09-trees/"><span class="st"></span>Деревья решений: лекция и практика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/10-svm/"><span class="st"></span>Метод опорных векторов (SVM)</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/11-ensembles/"><span class="st"></span>Ансамбли: лекция</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/12-boosting-theory/"><span class="st"></span>Градиентный бустинг: лекция</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/13-boosting-practice/"><span class="st"></span>Градиентный бустинг: практика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/trees/14-tuning-interpretability/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость моделей</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Без учителя и нейросети</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/15-modern-ml/"><span class="st"></span>Современный ML: что, куда и зачем</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/16-clustering/"><span class="st"></span>Кластеризация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/17-dbscan/"><span class="st"></span>Кластеризация II: DBSCAN и плотностной подход</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/18-dim-reduction/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/season-2/unsupervised/19-neural-nets/"><span class="st"></span>Введение в нейронные сети</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/season-2/linear/06-logreg-theory/" title="1. Коротко" aria-label="Шаг 1: теория"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/season-2/linear/06-logreg-theory/step-2/" title="2. Материалы занятия" aria-label="Шаг 2: материалы занятия"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-layers"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/season-2/linear/06-logreg-theory/step-3/" aria-current="step" title="3. Проверь себя" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Проверь себя</h2>
+        <form id="qz-45" class="quiz qz" method="post" action="/openfamcs-demo/steps/45/answer/" hx-post="/openfamcs-demo/steps/45/answer/" hx-target="this" hx-swap="outerHTML">
+  <input type="hidden" name="csrfmiddlewaretoken" value="dNzksLIcBWvneIBjzHEaxLI7hceANjokebof7qUL6q7XuX9oEL9IAIyxhmo4ayFQ">
+  <div class="qz-q">Положительных объектов 1%. Модель всегда говорит «0». Какая у неё accuracy?</div>
+  <fieldset>
+    <legend class="visually-hidden">Один верный ответ</legend>
+    
+    <label class="opt "><input type="radio" name="option" value="0"><span class="k">A</span><span>50%</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="1"><span class="k">B</span><span>99%</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="2"><span class="k">C</span><span>1%</span></label>
+    
+  </fieldset>
+  
+  <div class="qz-f"><a class="btn btn-primary" href="/openfamcs-demo/accounts/login/?next=/courses/season-2/linear/06-logreg-theory/%3Fstep%3D3">Войти и&nbsp;ответить</a></div>
+  
+</form>
+
+
+        <div class="stage-f" id="stage-f">
+  <a class="btn btn-ghost" href="/openfamcs-demo/courses/season-2/linear/06-logreg-theory/step-2/" data-step-prev aria-label="Предыдущий шаг"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg></a>
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/season-2/linear/06-logreg-theory/%3Fstep%3D3">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/season-2/linear/07-logreg-practice/" data-step-next>Следующий урок<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/season-2/linear/05-linreg-practice/"><span>Назад</span>Линейная регрессия: практика</a>
+        <a href="/openfamcs-demo/courses/season-2/linear/07-logreg-practice/"><span>Дальше</span>Логистическая регрессия: практика</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

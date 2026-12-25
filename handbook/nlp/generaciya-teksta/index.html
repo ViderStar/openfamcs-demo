@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Генерация: декодирование и сэмплирование · EDU FAMCS</title>
-<meta name="description" content="Генерация: декодирование и сэмплирование — NLP и большие языковые модели. Хендбук ML-курса ФПМИ.">
+<title>Генерация: декодирование и сэмплирование · OPEN FAMCS</title>
+<meta name="description" content="Языковая модель выдаёт не текст, а распределение вероятностей следующего токена. Как из него получить строку — отдельное инженерное решение, и оно сильно влияет на результат: одна и та же модель при …">
 <meta name="theme-color" content="#060A16">
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/nlp/generaciya-teksta/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/nlp/generaciya-teksta/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Генерация: декодирование и сэмплирование","description":"Языковая модель выдаёт не текст, а распределение вероятностей следующего токена. Как из него получить строку — отдельное инженерное решение, и оно сильно влияет на результат: одна и та же модель при разных настройках декодирования то повторяет себя по кругу, то несёт чепуху, то выдаёт валидный","url":"https://openfamcs.by/handbook/nlp/generaciya-teksta/","inLanguage":"ru","dateModified":"2026-11-10T11:19:57.111508+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"NLP и большие языковые модели","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
 <meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
 <meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
 <meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
@@ -27,15 +34,15 @@
 <script src="/openfamcs-demo/static/js/site.js" defer></script>
 <script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
 </head>
-<body class="" hx-headers='{"X-CSRFToken": "ZSW1hUMRUUOwuwzI4zm4zgOQ4ub5ZnPd8q5pTo7mwFMgblYg9ndp5S7fKNQ4olZc"}'>
+<body class="" hx-headers='{"X-CSRFToken": "eF8GkV1iyOTQuNR5WE6hw5yeT2VMJT79f3XBZAdR3ivqK2pa1IBPz2oETc5g68oF"}'>
 <a class="skip" href="#main">К содержанию</a>
 <div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
 
 <header class="hdr">
   <div class="container">
-    <a class="brand" href="/openfamcs-demo/" aria-label="EDU FAMCS — главная">
-      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-edu-light.svg" alt="EDU FAMCS" width="196" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" width="196" height="40"></span>
-      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-edu-light.svg" alt="EDU FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" height="30"></span>
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Основная навигация">
       <a href="/openfamcs-demo/#courses">Курсы</a>
@@ -249,7 +256,7 @@ token <span class="tok-p">=</span> rng<span class="tok-p">.</span>choice<span cl
   <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
   <div class="container">
     <div class="ftr-row">
-      <a href="/openfamcs-demo/" aria-label="EDU FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" width="196" height="40"></a>
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
       <ul class="ftr-links">
         <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
         <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
@@ -261,8 +268,8 @@ token <span class="tok-p">=</span> rng<span class="tok-p">.</span>choice<span cl
         <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
       </ul>
     </div>
-    <div class="ftr-big" aria-hidden="true">EDU<span class="d">·</span>FAMCS</div>
-    <p class="ftr-copy">© 2026 EDU FAMCS · Минск</p>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
   </div>
 </footer>
 

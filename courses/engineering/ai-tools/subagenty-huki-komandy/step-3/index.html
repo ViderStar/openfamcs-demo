@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Субагенты, хуки и слэш-команды — Инженерия и ИИ-ассистенты · OPEN FAMCS</title>
+<meta name="description" content="Субагенты, хуки и слэш-команды: урок бесплатного курса «Инженерия и ИИ-ассистенты» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/engineering/ai-tools/subagenty-huki-komandy/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/engineering/ai-tools/subagenty-huki-komandy/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "ML5ryGPENgN9ObZHfRTLUuP6pwJA6qPEN9Umdl1diKpJ4qxMkVojXrFwpGT4tF6a"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/engineering/ai-tools/subagenty-huki-komandy/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-agents">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/engineering/">Инженерия и ИИ-ассистенты</a></div>
+  
+  <div class="grp s-agents"><i></i>Инженерия: от ноутбука до сервиса</div>
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/iz-noutbuka-v-proekt/"><span class="st"></span>Из ноутбука в проект: модули, конфиги, тесты</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/http-i-fastapi/"><span class="st"></span>HTTP и API: сервис с моделью на FastAPI</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/sql-i-postgres/"><span class="st"></span>SQL и Postgres: минимум для ML-инженера</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/docker/"><span class="st"></span>Docker: образы, контейнеры, Dockerfile для Python</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/docker-compose/"><span class="st"></span>Docker Compose: сервис, база и секреты</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/gde-zapuskat-proekt/"><span class="st"></span>Где запускать свой проект: ноутбук дома, VPS, облака</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/ci-github-actions/"><span class="st"></span>CI: тесты и линтер на каждый коммит</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/logi-i-metriki/"><span class="st"></span>Логи и метрики: Prometheus</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/grafana/"><span class="st"></span>Grafana: дашборды и алерты</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/monitoring-modelej/"><span class="st"></span>Мониторинг ML-модели: дрейф, качество, деградация</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/ml-sandbox/"><span class="st"></span>ML Sandbox: своя ML-платформа за вечер</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/s3-i-parquet/"><span class="st"></span>S3 и Parquet: где лежат данные</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/airflow/"><span class="st"></span>Airflow: расписание, повторы и пересчёт прошлого</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/reestr-modelej/"><span class="st"></span>Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+  
+  
+  
+  <div class="grp s-agents"><i></i>ИИ-ассистенты для кода</div>
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/kak-ustroen-kodovyj-agent/"><span class="st"></span>Как устроен кодовый агент: модель, инструменты, контекст</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/claude-code/"><span class="st"></span>Claude Code: установка, режимы, CLAUDE.md</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/codex/"><span class="st"></span>Codex CLI: AGENTS.md, песочница, согласования</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/postanovka-zadach-agentu/"><span class="st"></span>Как ставить задачу агенту</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/skills/"><span class="st"></span>Скиллы: SKILL.md и как написать свой</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/mcp/"><span class="st"></span>MCP: подключаем инструменты и данные</a>
+  
+  
+  
+  <a class="s-agents cur" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/" aria-current="page"><span class="st"></span>Субагенты, хуки и слэш-команды</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/agent-v-ml-proekte/"><span class="st"></span>Агент в ML-проекте: ноутбуки, эксперименты, ревью</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/bezopasnost-agentov/"><span class="st"></span>Безопасность: секреты, права, prompt injection</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/vajb-koding-i-zashchita/"><span class="st"></span>Вайб-кодинг и защита проекта: как понимать код, который писали не вы</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/engineering/">Инженерия и ИИ-ассистенты</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/engineering/#m-ai-tools">ИИ-ассистенты для кода</a></div>
+<h1 class="h1">Субагенты, хуки и слэш-команды</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 21</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/engineering/">Инженерия и ИИ-ассистенты</a></div>
+  
+  <div class="grp s-agents"><i></i>Инженерия: от ноутбука до сервиса</div>
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/iz-noutbuka-v-proekt/"><span class="st"></span>Из ноутбука в проект: модули, конфиги, тесты</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/http-i-fastapi/"><span class="st"></span>HTTP и API: сервис с моделью на FastAPI</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/sql-i-postgres/"><span class="st"></span>SQL и Postgres: минимум для ML-инженера</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/docker/"><span class="st"></span>Docker: образы, контейнеры, Dockerfile для Python</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/docker-compose/"><span class="st"></span>Docker Compose: сервис, база и секреты</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/gde-zapuskat-proekt/"><span class="st"></span>Где запускать свой проект: ноутбук дома, VPS, облака</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/ci-github-actions/"><span class="st"></span>CI: тесты и линтер на каждый коммит</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/logi-i-metriki/"><span class="st"></span>Логи и метрики: Prometheus</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/grafana/"><span class="st"></span>Grafana: дашборды и алерты</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/monitoring-modelej/"><span class="st"></span>Мониторинг ML-модели: дрейф, качество, деградация</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/ml-sandbox/"><span class="st"></span>ML Sandbox: своя ML-платформа за вечер</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/s3-i-parquet/"><span class="st"></span>S3 и Parquet: где лежат данные</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/airflow/"><span class="st"></span>Airflow: расписание, повторы и пересчёт прошлого</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/engineering/reestr-modelej/"><span class="st"></span>Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+  
+  
+  
+  <div class="grp s-agents"><i></i>ИИ-ассистенты для кода</div>
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/kak-ustroen-kodovyj-agent/"><span class="st"></span>Как устроен кодовый агент: модель, инструменты, контекст</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/claude-code/"><span class="st"></span>Claude Code: установка, режимы, CLAUDE.md</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/codex/"><span class="st"></span>Codex CLI: AGENTS.md, песочница, согласования</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/postanovka-zadach-agentu/"><span class="st"></span>Как ставить задачу агенту</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/skills/"><span class="st"></span>Скиллы: SKILL.md и как написать свой</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/mcp/"><span class="st"></span>MCP: подключаем инструменты и данные</a>
+  
+  
+  
+  <a class="s-agents cur" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/" aria-current="page"><span class="st"></span>Субагенты, хуки и слэш-команды</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/agent-v-ml-proekte/"><span class="st"></span>Агент в ML-проекте: ноутбуки, эксперименты, ревью</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/bezopasnost-agentov/"><span class="st"></span>Безопасность: секреты, права, prompt injection</a>
+  
+  
+  
+  <a class="s-agents" href="/openfamcs-demo/courses/engineering/ai-tools/vajb-koding-i-zashchita/"><span class="st"></span>Вайб-кодинг и защита проекта: как понимать код, который писали не вы</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/" title="1. Субагенты, хуки и слэш-команды" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/step-3/" aria-current="step" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Проверка 2</h2>
+        <form id="qz-507" class="quiz qz" method="post" action="/openfamcs-demo/steps/507/answer/" hx-post="/openfamcs-demo/steps/507/answer/" hx-target="this" hx-swap="outerHTML">
+  <input type="hidden" name="csrfmiddlewaretoken" value="ML5ryGPENgN9ObZHfRTLUuP6pwJA6qPEN9Umdl1diKpJ4qxMkVojXrFwpGT4tF6a">
+  <div class="qz-q">Что означает код выхода <code>2</code> у хука <code>PreToolUse</code> в Claude Code?</div>
+  <fieldset>
+    <legend class="visually-hidden">Один верный ответ</legend>
+    
+    <label class="opt "><input type="radio" name="option" value="0"><span class="k">A</span><span>Предупреждение: действие продолжается, текст из stderr только показывается пользователю</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="1"><span class="k">B</span><span>Блокировка: вызов инструмента отменяется, а stderr возвращается агенту</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="2"><span class="k">C</span><span>Успех: хук решил, что действие разрешено, и проверку разрешений пропускают</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="3"><span class="k">D</span><span>Повтор: инструмент вызывается ещё раз с теми же параметрами</span></label>
+    
+  </fieldset>
+  
+  <div class="qz-f"><a class="btn btn-primary" href="/openfamcs-demo/accounts/login/?next=/courses/engineering/ai-tools/subagenty-huki-komandy/%3Fstep%3D3">Войти и&nbsp;ответить</a></div>
+  
+</form>
+
+
+        <div class="stage-f" id="stage-f">
+  <a class="btn btn-ghost" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/step-2/" data-step-prev aria-label="Предыдущий шаг"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg></a>
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/engineering/ai-tools/subagenty-huki-komandy/%3Fstep%3D3">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/engineering/ai-tools/subagenty-huki-komandy/step-4/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/engineering/ai-tools/mcp/"><span>Назад</span>MCP: подключаем инструменты и данные</a>
+        <a href="/openfamcs-demo/courses/engineering/ai-tools/agent-v-ml-proekte/"><span>Дальше</span>Агент в ML-проекте: ноутбуки, эксперименты, ревью</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

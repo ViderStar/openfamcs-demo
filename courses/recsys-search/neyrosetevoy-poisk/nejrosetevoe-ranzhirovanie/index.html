@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE — Рекомендательные системы и поиск · OPEN FAMCS</title>
+<meta name="description" content="Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE: урок бесплатного курса «Рекомендательные системы и поиск» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "TKzwCk4vKlznOT0yABEyNFJO18PvlyEoU8orhZg4fPbX48yDFF96QCze1iZZINVU"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-recsys">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a></div>
+  
+  <div class="grp s-recsys"><i></i>Постановка и оценка</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/"><span class="st"></span>Задача рекомендаций и данные</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span class="st"></span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классика: 1992–2012</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/nepersonalnye-i-kontentnye/"><span class="st"></span>Неперсонализированные и контентные рекомендации</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span class="st"></span>Коллаборативная фильтрация по соседям</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/"><span class="st"></span>Матричные разложения и ALS</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span class="st"></span>Неявный фидбэк: BPR, WARP и негативы</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Линейные и нейросетевые модели: 2011–2023</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/slim-i-ease/"><span class="st"></span>Линейные item-item модели: SLIM и EASE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/ctr-modeli/"><span class="st"></span>Модели CTR: от логрегрессии до DCN и DIN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/two-tower-ann/"><span class="st"></span>Нейросетевые рекомендации: two-tower, negative sampling, ANN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/posledovatelnye-modeli/"><span class="st"></span>Последовательные модели: GRU4Rec, SASRec, BERT4Rec</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/grafovye-modeli/"><span class="st"></span>Графовые модели: от случайных блужданий до LightGCN</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/kandidaty-i-ranzhirovanie/"><span class="st"></span>Двухстадийная схема: кандидаты → ранжирование</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/holodnyj-start-i-bandity/"><span class="st"></span>Холодный старт, исследование и бандиты</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/prodakshen-i-ab-testy/"><span class="st"></span>Рекомендации в продакшене: A/B-тесты и эксплуатация</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Генеративная эра: 2023–2026</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/semanticheskie-id-tiger/"><span class="st"></span>Семантические ID и генеративный retrieval: TIGER</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/generativnye-rekomendateli/"><span class="st"></span>Генеративные рекомендатели на масштабе: HSTU, OneRec и наследники</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/llm-v-rekomendaciyah/"><span class="st"></span>Большие языковые модели в рекомендациях</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/multitask-ranzhirovanie/"><span class="st"></span>Многозадачное ранжирование: MMoE, PLE, ESMM</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/priznaki-i-feature-store/"><span class="st"></span>Признаки для рекомендаций и feature store</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/protokol-oflajn-ocenki/"><span class="st"></span>Протокол офлайн-оценки и утечки</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/system-design-rekomendacij/"><span class="st"></span>System design: как спроектировать рекомендательную систему на собеседовании</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классический поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/bm25-invertirovannyj-indeks/"><span class="st"></span>BM25 и инвертированный индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ocenka-kachestva-poiska/"><span class="st"></span>Оценка качества поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/learning-to-rank/"><span class="st"></span>Обучение ранжированию</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ponimanie-zaprosa/"><span class="st"></span>Понимание запроса</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Нейросетевой поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span class="st"></span>Плотный и гибридный поиск</a>
+  
+  
+  
+  <a class="s-recsys cur" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/" aria-current="page"><span class="st"></span>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span class="st"></span>Векторные индексы: HNSW, IVF, PQ</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в эпоху LLM</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/rag/"><span class="st"></span>RAG: поиск для языковых моделей</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/generativnyj-poisk/"><span class="st"></span>Генеративный поиск: модель как индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/agentnyj-poisk/"><span class="st"></span>Рассуждающий и агентный поиск: 2025–2026</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в продакшене</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/obuchenie-embedderov/"><span class="st"></span>Как обучают эмбеддеры для поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/poiskovye-dvizhki/"><span class="st"></span>Поисковые движки: Elasticsearch, OpenSearch, Qdrant, Vespa</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/ecommerce-poisk/"><span class="st"></span>Поиск в e-commerce</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/recsys-search/#m-neyrosetevoy-poisk">Нейросетевой поиск</a></div>
+<h1 class="h1">Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 27</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a></div>
+  
+  <div class="grp s-recsys"><i></i>Постановка и оценка</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/"><span class="st"></span>Задача рекомендаций и данные</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span class="st"></span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классика: 1992–2012</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/nepersonalnye-i-kontentnye/"><span class="st"></span>Неперсонализированные и контентные рекомендации</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span class="st"></span>Коллаборативная фильтрация по соседям</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/"><span class="st"></span>Матричные разложения и ALS</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span class="st"></span>Неявный фидбэк: BPR, WARP и негативы</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Линейные и нейросетевые модели: 2011–2023</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/slim-i-ease/"><span class="st"></span>Линейные item-item модели: SLIM и EASE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/ctr-modeli/"><span class="st"></span>Модели CTR: от логрегрессии до DCN и DIN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/two-tower-ann/"><span class="st"></span>Нейросетевые рекомендации: two-tower, negative sampling, ANN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/posledovatelnye-modeli/"><span class="st"></span>Последовательные модели: GRU4Rec, SASRec, BERT4Rec</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/grafovye-modeli/"><span class="st"></span>Графовые модели: от случайных блужданий до LightGCN</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/kandidaty-i-ranzhirovanie/"><span class="st"></span>Двухстадийная схема: кандидаты → ранжирование</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/holodnyj-start-i-bandity/"><span class="st"></span>Холодный старт, исследование и бандиты</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/prodakshen-i-ab-testy/"><span class="st"></span>Рекомендации в продакшене: A/B-тесты и эксплуатация</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Генеративная эра: 2023–2026</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/semanticheskie-id-tiger/"><span class="st"></span>Семантические ID и генеративный retrieval: TIGER</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/generativnye-rekomendateli/"><span class="st"></span>Генеративные рекомендатели на масштабе: HSTU, OneRec и наследники</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/llm-v-rekomendaciyah/"><span class="st"></span>Большие языковые модели в рекомендациях</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/multitask-ranzhirovanie/"><span class="st"></span>Многозадачное ранжирование: MMoE, PLE, ESMM</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/priznaki-i-feature-store/"><span class="st"></span>Признаки для рекомендаций и feature store</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/protokol-oflajn-ocenki/"><span class="st"></span>Протокол офлайн-оценки и утечки</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/system-design-rekomendacij/"><span class="st"></span>System design: как спроектировать рекомендательную систему на собеседовании</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классический поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/bm25-invertirovannyj-indeks/"><span class="st"></span>BM25 и инвертированный индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ocenka-kachestva-poiska/"><span class="st"></span>Оценка качества поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/learning-to-rank/"><span class="st"></span>Обучение ранжированию</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ponimanie-zaprosa/"><span class="st"></span>Понимание запроса</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Нейросетевой поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span class="st"></span>Плотный и гибридный поиск</a>
+  
+  
+  
+  <a class="s-recsys cur" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/" aria-current="page"><span class="st"></span>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span class="st"></span>Векторные индексы: HNSW, IVF, PQ</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в эпоху LLM</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/rag/"><span class="st"></span>RAG: поиск для языковых моделей</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/generativnyj-poisk/"><span class="st"></span>Генеративный поиск: модель как индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/agentnyj-poisk/"><span class="st"></span>Рассуждающий и агентный поиск: 2025–2026</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в продакшене</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/obuchenie-embedderov/"><span class="st"></span>Как обучают эмбеддеры для поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/poiskovye-dvizhki/"><span class="st"></span>Поисковые движки: Elasticsearch, OpenSearch, Qdrant, Vespa</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/ecommerce-poisk/"><span class="st"></span>Поиск в e-commerce</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/" aria-current="step" title="1. Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Поиск</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>18&nbsp;мин</span></div>
+    <h3 class="h3">Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/retrieval/nejrosetevoe-ranzhirovanie/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Классический поиск сопоставляет слова; обучение ранжированию (<a href="/openfamcs-demo/handbook/retrieval/learning-to-rank/" rel="noopener noreferrer nofollow">LTR</a>) комбинирует готовые признаки. Нейросетевой поиск пробует научиться понимать пару «запрос–документ» напрямую по тексту. История этой линии — это череда компромиссов между тремя величинами: <strong>качество</strong>, <strong>задержка</strong> и <strong>память/стоимость индекса</strong>. Bi-encoder и cross-encoder как базовые понятия разобраны в <a href="/openfamcs-demo/handbook/retrieval/plotnyj-i-gibridnyj-poisk/" rel="noopener noreferrer nofollow">плотном и гибридном поиске</a>; здесь — что было до них и что появилось между ними.</p>
+<h2 id="до-bert-нейро-ir-20132018">До BERT: нейро-IR 2013–2018</h2>
+<ul>
+<li><strong>DSSM</strong> (Huang et al., 2013, Microsoft): две башни, каждая переводит текст (хеширование триграмм символов, затем MLP) в вектор; релевантность — косинус; обучение на кликах из Bing. Фактически первый bi-encoder. Ограничение: представление запроса и документа сжимается в один вектор, точные совпадения терминов теряются.</li>
+<li><strong>DRMM</strong> (Guo et al., 2016) отказался от сжатия: строится матрица косинусов между словами запроса и документа, по каждому слову запроса — гистограмма сходств с словами документа, затем сеть с весами важности слов запроса. Идея: релевантность — это <strong>паттерн взаимодействия</strong>, а не расстояние между векторами.</li>
+<li><strong>KNRM</strong> (Xiong et al., 2017) сделал гистограммы дифференцируемыми: ядра <span class="tex">K_k(x)=\exp\bigl(-\tfrac{(x-\mu_k)^2}{2\sigma_k^2}\bigr)</span> мягко «считают» слова документа, чьё сходство со словом запроса <span class="tex">q_i</span> около <span class="tex">\mu_k</span>:</li>
+</ul>
+<div class="tex tex-block">\phi(q, d) = \sum_{i} \log \sum_{j} K_k\bigl(\cos(\vec q_i, \vec d_j)\bigr), \qquad k = 1..K,</div>
+<p>а выход — линейный слой над <span class="tex">\phi</span>. Это небольшие сети поверх статических эмбеддингов слов; на коротких запросах и больших коллекциях они давали умеренный выигрыш против BM25+LTR и не всегда его превосходили. Lin (2019) показал, что значительная часть заявленных улучшений тех лет получена сравнением со слабо настроенными бейзлайнами: против хорошо настроенного BM25 с RM3 прирост часто исчезал. Перелом случился с предобученными трансформерами.</p>
+<h2 id="2019-monobert-и-cross-encoder">2019: monoBERT и cross-encoder</h2>
+<p><strong>monoBERT</strong> (Nogueira, Cho, 2019): на вход BERT подаётся <code>[CLS] запрос [SEP] документ [SEP]</code>, вектор <code>[CLS]</code> идёт в линейный слой, выход — вероятность релевантности. Обучение — кросс-энтропия на размеченных парах MS MARCO. Все слова запроса и документа видят друг друга через self-attention на каждом слое — <strong>полное взаимодействие</strong>. Результат: MRR@10 на MS MARCO (dev) вырос с 0,187 (BM25) до 0,365 у BERT-large — почти вдвое и заметно выше всех нейросетевых моделей до него. Это и есть <strong>cross-encoder</strong>.</p>
+<p>Цена: скор считается только вместе с документом, ничего не предвычисляется. Каждая пара — отдельный прогон BERT по сотням токенов: на GPU это от единиц до десятков миллисекунд на пару, и переранжирование 1000 кандидатов моделью BERT-base занимает секунды. Прогнать так миллионы документов нереально. Поэтому cross-encoder стоит вторым этапом после дешёвого генератора кандидатов (BM25 или bi-encoder): ранжирование топ-100–1000.</p>
+<p>Развитие линии:</p>
+<ul>
+<li><strong>duoBERT</strong> (Nogueira et al., 2019): pairwise-версия — модель смотрит на запрос и <strong>два</strong> документа и предсказывает, какой лучше; даёт прирост, но стоит <span class="tex">O(k^2)</span> прогонов, поэтому применяется к малому топу (первые 30–50) после monoBERT: конвейер из нескольких стадий.</li>
+<li><strong>monoT5</strong> (Nogueira et al., 2020): seq2seq-модель T5 дообучается генерировать слово «true»/«false» для входа <code>Query: ... Document: ... Relevant:</code>; скор — вероятность «true» среди «true»/«false». Масштабирование модели (T5-3B) давало устойчивый прирост и хорошо переносилось на другие домены (BEIR): большие cross-encoder'ы — самые сильные zero-shot ранжировщики до эпохи LLM.</li>
+</ul>
+<h3 id="трудные-негативы-и-дистилляция">Трудные негативы и дистилляция</h3>
+<p>Как обучать? Положительный пример для запроса один, а отрицательных миллионы. Случайные негативы слишком лёгкие: модель выучит различать тематику, но не нюансы. Стандартное решение — <strong>трудные негативы</strong>: документы, которые BM25 или другая модель ставит высоко, но которые нерелевантны. Но здесь ловушка: в MS MARCO разметка разрежена, и «трудный негатив» часто оказывается неразмеченным позитивом (false negative). Частая практика: брать негативы из рангов 10–200 первой стадии, а не из топ-10, и фильтровать кросс-энкодером.</p>
+<p><strong>Дистилляция</strong> переносит знания «дорогого» учителя в «дешёвого» студента. Hofstätter et al. (2020) предложили <strong>Margin-MSE</strong>: студент (bi-encoder или ColBERT) учится воспроизводить не абсолютные скоры, а <strong>разницу</strong> скоров учителя (cross-encoder) на положительном и отрицательном примерах:</p>
+<div class="tex tex-block">\mathcal{L}_{\mathrm{MarginMSE}} = \bigl(s_S(q,d^+) - s_S(q,d^-) - [s_T(q,d^+) - s_T(q,d^-)]\bigr)^2.</div>
+<p>Абсолютные шкалы скоров учителя и студента не совпадают, а разности — сопоставимы. Дистилляция из ансамбля cross-encoder'ов — теперь стандартный рецепт обучения почти всех сильных retriever'ов.</p>
+<h2 id="позднее-взаимодействие-colbert">Позднее взаимодействие: ColBERT</h2>
+<p>Cross-encoder точен, но не предвычисляем; bi-encoder быстр, но весь документ сжат в один вектор. <strong>ColBERT</strong> (Khattab, Zaharia, 2020) — промежуточный вариант, <strong>late interaction</strong>: запрос и документ кодируются независимо, но получают не один вектор, а по вектору на каждый токен. Релевантность — сумма по токенам запроса лучшего (максимального) совпадения с токенами документа:</p>
+<div class="tex tex-block">s(q, d) = \sum_{i=1}^{|q|} \max_{j=1..|d|} \; E_{q_i}^{\top} E_{d_j},</div>
+<p>где <span class="tex">E</span> — нормированные вектора токенов (размерность 128, обученные линейной проекцией выхода BERT). Это <strong>MaxSim</strong>: каждое слово запроса «ищет» самое похожее слово документа. Свойства:</p>
+<ul>
+<li>Векторы токенов документа считаются <strong>офлайн</strong> и хранятся в индексе — как у bi-encoder; на запросе кодируется только запрос.</li>
+<li>Поиск: либо ANN по токенным векторам запроса (для каждого <span class="tex">q_i</span> находят ближайшие токены документов, из них формируют кандидатов, и для кандидатов точно считают MaxSim), либо переранжирование кандидатов BM25.</li>
+<li>Качество на MS MARCO близко к BERT-cross-encoder'у (MRR@10 ≈ 0,35–0,36), а по оценке авторов модель работает на два порядка быстрее и требует на четыре порядка меньше FLOPs на запрос: десятки миллисекунд против секунд на переранжирование 1000 кандидатов.</li>
+<li>Бонус: интерпретируемость — видно, какое слово документа «ответило» на каждое слово запроса — и лучшая точность по редким терминам, чем у одновекторных.</li>
+</ul>
+<p><strong>Пример MaxSim.</strong> Два токена запроса <span class="tex">q_1 = (1, 0)</span>, <span class="tex">q_2 = (0{,}6, 0{,}8)</span> и три токена документа <span class="tex">d_1 = (0{,}8, 0{,}6)</span>, <span class="tex">d_2 = (0, 1)</span>, <span class="tex">d_3 = (-0{,}6, 0{,}8)</span> (все векторы единичной длины). Матрица скалярных произведений (строки — токены запроса):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><span class="tex">d_1</span></th>
+<th><span class="tex">d_2</span></th>
+<th><span class="tex">d_3</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">q_1</span></td>
+<td>0,80</td>
+<td>0,00</td>
+<td>−0,60</td>
+</tr>
+<tr>
+<td><span class="tex">q_2</span></td>
+<td>0,96</td>
+<td>0,80</td>
+<td>0,28</td>
+</tr>
+</tbody>
+</table></div>
+<p>Максимумы по строкам: <span class="tex">0{,}80</span> (для <span class="tex">q_1</span> лучший токен — <span class="tex">d_1</span>) и <span class="tex">0{,}96</span> (для <span class="tex">q_2</span> тоже <span class="tex">d_1</span>). Скор <span class="tex">s(q, d) = 0{,}80 + 0{,}96 = 1{,}76</span>. Токен <span class="tex">d_3</span> на результат не повлиял: MaxSim берёт только лучшее совпадение, и один токен документа (<span class="tex">d_1</span>) может «ответить» сразу на несколько токенов запроса. По матрице видно, какое слово документа совпало с каким словом запроса.</p>
+<p>Цена — <strong>память</strong>: вместо одного вектора на документ — по вектору на каждый токен, то есть десятки–сотни векторов. Для MS MARCO (8,8 млн абзацев) индекс ColBERT 2020 года занимал 154 ГиБ.</p>
+<p><strong>ColBERTv2</strong> (Santhanam et al., 2022) решает проблему памяти двумя ходами: (1) <strong>остаточное сжатие</strong> — векторы кластеризуются в центроиды (k-means), каждый токен хранится как идентификатор ближайшего центроида плюс остаток <span class="tex">e - c</span>, квантованный до 1–2 бит на координату; индекс сжимается в 6–10 раз (16 или 25 ГиБ на MS MARCO — меньше, чем одновекторный индекс в float32); (2) <strong>дистилляция из cross-encoder</strong> с трудными негативами — качество выше (MRR@10 ≈ 0,397 на MS MARCO) и устойчивее к смене домена. <strong>PLAID</strong> (Santhanam et al., 2022) ускоряет поиск: сначала кандидаты отбираются по центроидам (вместо полных векторов), нерелевантные центроиды отсекаются, и точный MaxSim считается лишь для небольшого набора. По данным авторов, это до 7 раз быстрее исходного ColBERTv2 на GPU и до 45 раз на CPU при том же качестве.</p>
+<p><strong>ColPali</strong> (Faysse et al., 2024) переносит идею на страницы документов как изображения. Вместо OCR и разбиения на текст страница PDF (таблицы, схемы, вёрстка) подаётся vision-language модели (PaliGemma); патчи изображения получают векторы, которые сравниваются с токенами запроса через тот же MaxSim. Бенчмарк ViDoRe показал, что такой подход обходит OCR-конвейеры на визуально насыщенных документах. Минус тот же: около тысячи векторов на страницу (по одному на патч).</p>
+<h2 id="обученный-разреженный-поиск">Обученный разреженный поиск</h2>
+<p>Другая сторона компромисса: сохранить инвертированный индекс (быстрый, дешёвый, понятный инженерам, существующая инфраструктура Lucene/Elasticsearch), но заменить вес терма — вычисленный из статистики — на <strong>обученный</strong>.</p>
+<ul>
+<li><strong>DeepCT</strong> (Dai, Callan, 2019): BERT предсказывает для каждого слова документа его «важность» для запросов, которые на этот документ отвечают; вместо <span class="tex">tf</span> в индекс идёт предсказанный вес. Это улучшает BM25, но словарь остаётся прежним — слов, которых нет в документе, не появится.</li>
+<li><strong>SPLADE</strong> (Formal et al., 2021): модель выдаёт разреженный вектор длиной в <strong>словарь</strong> BERT (~30 тысяч измерений) и <strong>расширяет</strong> документ: добавляет термы, которых в тексте нет, но которые семантически близки. Для токена <span class="tex">i</span> MLM-голова BERT даёт логиты <span class="tex">w_{ij}</span> по словарным термам <span class="tex">j</span>; вес терма <span class="tex">j</span> во всём тексте:</li>
+</ul>
+<div class="tex tex-block">w_j = \sum_{i=1}^{|t|} \log\bigl(1 + \mathrm{ReLU}(w_{ij})\bigr).</div>
+<p><span class="tex">\mathrm{ReLU}</span> обнуляет большинство термов (разреженность), <span class="tex">\log(1+\cdot)</span> подавляет доминирование отдельных термов — это обученный аналог насыщения <span class="tex">k_1</span> в BM25. Релевантность — скалярное произведение разреженных векторов запроса и документа:</p>
+<div class="tex tex-block">s(q,d) = \sum_{j \in V} w_j^{q} \, w_j^{d}.</div>
+<p>Обучение — контрастивная кросс-энтропия по негативам в батче и трудным негативам плюс <strong>регуляризация FLOPS</strong>, чтобы разреженность была достаточной для быстрого индекса:</p>
+<div class="tex tex-block">\ell_{\mathrm{FLOPS}} = \sum_{j \in V} \bar a_j^{\,2}, \qquad \bar a_j = \frac{1}{N}\sum_{k=1}^N w_j^{(d_k)},</div>
+<p>где <span class="tex">\bar a_j</span> — средний вес терма <span class="tex">j</span> по батчу. Сумма квадратов минимальна, когда активность распределена равномерно по словарю: штраф бьёт по термам, которые активируются у всех документов подряд (длинные posting lists), и тем самым напрямую уменьшает ожидаемое число операций на запрос. Коэффициенты регуляризации для запроса и документа разные: запросы делают ещё разреженнее.</p>
+<p><strong>SPLADE-v2</strong> (Formal et al., 2021) заменил сумму по токенам на максимум (<span class="tex">w_j = \max_i \log(1+\mathrm{ReLU}(w_{ij}))</span>) и добавил дистилляцию Margin-MSE из cross-encoder'а; <strong>SPLADE-v3</strong> (Lassance et al., 2024) — переработанное обучение: MRR@10 на MS MARCO dev выше 0,40, качество сравнимо с переранжированием cross-encoder'ом. На BEIR SPLADE-семейство конкурирует с лучшими плотными моделями и хорошо обобщается на новые домены. Расширение терминов («ноутбук» дополняется «лэптоп», «компьютер») решает словарный разрыв без отдельного индекса эмбеддингов, а вес каждого терма можно прочитать глазами. Всё это работает на <strong>обычном инвертированном индексе</strong>: Lucene, Elasticsearch (тип поля <code>sparse_vector</code>), OpenSearch (neural sparse search), Pyserini; специализированный индекс Seismic ускоряет именно такие обученные веса.</p>
+<p>Подвохи: расширенные документы имеют сотни ненулевых термов — posting lists длиннее, чем у BM25, индекс больше и тяжелее на частых термах; запросы тоже расширяются, поэтому задержка выше BM25. Если задержка критична, от нейросетевого кодирования запроса отказываются: запрос — это просто его токены с фиксированными весами, а вся работа остаётся на стороне документа (варианты SPLADE-doc и inference-free модели).</p>
+<h2 id="сравнение-подходов">Сравнение подходов</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Подход</th>
+<th>Качество (в домене MS MARCO)</th>
+<th>Zero-shot (BEIR)</th>
+<th>Задержка</th>
+<th>Память индекса</th>
+<th>Что предвычисляется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BM25</td>
+<td>базовое (MRR@10 ≈ 0,19)</td>
+<td>сильное для простоты</td>
+<td>единицы мс на CPU</td>
+<td>маленький</td>
+<td>статистика термов</td>
+</tr>
+<tr>
+<td>Bi-encoder (один вектор)</td>
+<td>хорошее (≈ 0,33–0,39)</td>
+<td>у ранних моделей часто слабее BM25, у современных (E5, BGE) выше</td>
+<td>единицы–десятки мс (ANN)</td>
+<td>1 вектор × документ</td>
+<td>вектор документа</td>
+</tr>
+<tr>
+<td>Late interaction (ColBERT)</td>
+<td>очень хорошее (≈ 0,36–0,40)</td>
+<td>устойчивое</td>
+<td>десятки мс</td>
+<td>без сжатия на порядок больше bi-encoder, после сжатия ColBERTv2 — того же порядка</td>
+<td>токенные векторы</td>
+</tr>
+<tr>
+<td>Learned sparse (SPLADE)</td>
+<td>хорошее–очень хорошее (≈ 0,36–0,40)</td>
+<td>устойчивое</td>
+<td>единицы–десятки мс на CPU</td>
+<td>умеренный, больше BM25</td>
+<td>веса термов</td>
+</tr>
+<tr>
+<td>Cross-encoder</td>
+<td>лучшее (≈ 0,40+ для крупных)</td>
+<td>лучшее среди небольших моделей</td>
+<td>миллисекунды <strong>на каждый документ</strong>, сотни мс и больше на топ-100</td>
+<td>не нужна</td>
+<td>ничего</td>
+</tr>
+</tbody>
+</table></div>
+<p>Числа ориентировочные: они зависят от размера модели, дистилляции, оборудования и версии бенчмарка; смотрите оригинальные статьи и leaderboards. Практическая каскадная схема: гибридный первый этап (BM25 + dense или SPLADE) → переранжирование cross-encoder'ом → по необходимости LLM-ранжировщик на малом топе. Как объединять сигналы — в <a href="/openfamcs-demo/handbook/retrieval/plotnyj-i-gibridnyj-poisk/" rel="noopener noreferrer nofollow">плотном и гибридном поиске</a>.</p>
+<h2 id="llm-ранжировщики">LLM-ранжировщики</h2>
+<p>С 2023 года cross-encoder'ом становится сама большая языковая модель: она получает запрос и документ(ы) и выдаёт релевантность: pointwise (скор пары, как у дообученной RankLLaMA, или вероятность ответа «Да»), pairwise (PRP: какой из двух документов лучше) или listwise (RankGPT, RankZephyr: модель переставляет окно из 20 документов, окно скользит по списку снизу вверх). Они лучше на трудных запросах, требующих рассуждения, и хорошо работают zero-shot, но на порядки дороже по задержке и деньгам. Им посвящён отдельный разбор — <a href="/openfamcs-demo/handbook/retrieval/agentnyj-poisk/" rel="noopener noreferrer nofollow">рассуждающий и агентный поиск</a>.</p>
+<h2 id="код-переранжирование-топ-100-bm25">Код: переранжирование топ-100 BM25</h2>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">from</span> rank_bm25 <span class="tok-k">import</span> BM25Okapi
+<span class="tok-k">from</span> sentence_transformers <span class="tok-k">import</span> CrossEncoder
+
+<span class="tok-c"># 1. первая стадия: BM25 (токенизация и лемматизация — как в статье про BM25)</span>
+corpus <span class="tok-p">=</span> <span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">ALS раскладывает матрицу взаимодействий</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">BM25 — вероятностная функция ранжирования</span><span class="tok-s">"</span><span class="tok-p">,</span>
+          <span class="tok-s">"</span><span class="tok-s">Cross-encoder кодирует пару запрос и документ вместе</span><span class="tok-s">"</span><span class="tok-p">]</span>
+tok <span class="tok-p">=</span> <span class="tok-k">lambda</span> s<span class="tok-p">:</span> s<span class="tok-p">.</span>lower<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">.</span>split<span class="tok-p">(</span><span class="tok-p">)</span>
+bm25 <span class="tok-p">=</span> BM25Okapi<span class="tok-p">(</span><span class="tok-p">[</span>tok<span class="tok-p">(</span>d<span class="tok-p">)</span> <span class="tok-k">for</span> d <span class="tok-k">in</span> corpus<span class="tok-p">]</span><span class="tok-p">)</span>
+
+query <span class="tok-p">=</span> <span class="tok-s">"</span><span class="tok-s">как работает cross-encoder</span><span class="tok-s">"</span>
+scores <span class="tok-p">=</span> bm25<span class="tok-p">.</span>get_scores<span class="tok-p">(</span>tok<span class="tok-p">(</span>query<span class="tok-p">)</span><span class="tok-p">)</span>
+top <span class="tok-p">=</span> <span class="tok-f">sorted</span><span class="tok-p">(</span><span class="tok-f">range</span><span class="tok-p">(</span><span class="tok-f">len</span><span class="tok-p">(</span>corpus<span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">,</span> key<span class="tok-p">=</span><span class="tok-k">lambda</span> i<span class="tok-p">:</span> <span class="tok-p">-</span>scores<span class="tok-p">[</span>i<span class="tok-p">]</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">100</span><span class="tok-p">]</span>
+
+<span class="tok-c"># 2. вторая стадия: cross-encoder</span>
+model <span class="tok-p">=</span> CrossEncoder<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">cross-encoder/mmarco-mMiniLMv2-L12-H384-v1</span><span class="tok-s">"</span><span class="tok-p">,</span> max_length<span class="tok-p">=</span><span class="tok-n">512</span><span class="tok-p">)</span>
+pairs <span class="tok-p">=</span> <span class="tok-p">[</span><span class="tok-p">(</span>query<span class="tok-p">,</span> corpus<span class="tok-p">[</span>i<span class="tok-p">]</span><span class="tok-p">)</span> <span class="tok-k">for</span> i <span class="tok-k">in</span> top<span class="tok-p">]</span>
+ce_scores <span class="tok-p">=</span> model<span class="tok-p">.</span>predict<span class="tok-p">(</span>pairs<span class="tok-p">,</span> batch_size<span class="tok-p">=</span><span class="tok-n">32</span><span class="tok-p">)</span>      <span class="tok-c"># один скор на пару</span>
+
+reranked <span class="tok-p">=</span> <span class="tok-p">[</span>top<span class="tok-p">[</span>i<span class="tok-p">]</span> <span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-f">sorted</span><span class="tok-p">(</span><span class="tok-f">range</span><span class="tok-p">(</span><span class="tok-f">len</span><span class="tok-p">(</span>top<span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">,</span> key<span class="tok-p">=</span><span class="tok-k">lambda</span> k<span class="tok-p">:</span> <span class="tok-p">-</span>ce_scores<span class="tok-p">[</span>k<span class="tok-p">]</span><span class="tok-p">)</span><span class="tok-p">]</span>
+<span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-p">[</span>corpus<span class="tok-p">[</span>i<span class="tok-p">]</span> <span class="tok-k">for</span> i <span class="tok-k">in</span> reranked<span class="tok-p">]</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Модель <code>mmarco-mMiniLMv2-L12-H384-v1</code> — многоязычная (в том числе русский), обученная на переведённом MS MARCO; для русскоязычных коллекций сверяйтесь с ruMTEB и своей разметкой (см. <a href="/openfamcs-demo/handbook/retrieval/ocenka-kachestva-poiska/" rel="noopener noreferrer nofollow">оценку качества</a>). Для файнтюна своего cross-encoder'а нужны пары с трудными негативами и потери вроде BCE или MarginMSE.</p>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li><strong>Потери на первой стадии.</strong> Если релевантный документ не попал в топ-100 BM25, cross-encoder его не увидит. Мерьте Recall@100 первой стадии отдельно от NDCG@10 всего пайплайна.</li>
+<li><strong>Обрезка по длине.</strong> BERT принимает ~512 токенов. Длинный документ режут на пассажи и берут максимум по пассажам (MaxP); иначе релевантная часть может не поместиться.</li>
+<li><strong>Смещения MS MARCO.</strong> Модель, дообученная на MS MARCO, хорошо отвечает на вопросы-«что/как», хуже — на навигационные и каталожные запросы. Проверяйте на своих логах.</li>
+<li><strong>Задержка хвоста.</strong> Средняя задержка скрывает p99: батчируйте, ограничивайте топ, используйте дистиллированные модели (MiniLM) и квантизацию.</li>
+<li><strong>Ложные негативы</strong> при обучении: дообучение на неразмеченных позитивах как на негативах ухудшает модель.</li>
+<li><strong>На собеседовании</strong> спрашивают: почему cross-encoder нельзя использовать для первичного поиска; как устроен MaxSim и сколько он стоит по памяти; почему в SPLADE используется <span class="tex">\log(1+\mathrm{ReLU})</span> и FLOPS-регуляризация; когда лучше ColBERT, а когда SPLADE.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Почему cross-encoder нельзя использовать для первичного поиска?</summary>
+<p>Он считает скор только для пары «запрос — документ» и ничего не предвычисляет, а каждая пара требует полного прогона BERT по сотням токенов. Для миллионов документов это секунды и больше на запрос, поэтому cross-encoder стоит вторым этапом на топ-100–1000.</p>
+</details>
+<details class="callout md details"><summary>Что выигрывает и что платит ColBERT по сравнению с bi-encoder?</summary>
+<p>Он хранит по вектору на токен документа и считает MaxSim, поэтому видит детали и редкие термы, а токены документа предвычисляются офлайн. Цена — память: десятки–сотни векторов вместо одного, 154 ГиБ на MS MARCO в версии 2020 года; ColBERTv2 сжимает индекс остаточной квантизацией в 6–10 раз.</p>
+</details>
+<details class="callout md details"><summary>Зачем в SPLADE нужны $\log(1+\mathrm{ReLU})$ и регуляризация FLOPS?</summary>
+<p>ReLU обнуляет большинство термов (разреженность), а логарифм подавляет доминирование отдельных термов, как насыщение <span class="tex">k_1</span> в BM25. FLOPS-штраф выравнивает активность термов по батчу и бьёт по тем, что активируются у всех документов, то есть сокращает длину posting lists и стоимость запроса.</p>
+</details>
+<details class="callout md details"><summary>Почему Margin-MSE дистиллирует разность скоров, а не сами скоры?</summary>
+<p>Шкалы скоров учителя (cross-encoder) и студента различаются, а разности скоров положительного и отрицательного документов сопоставимы. Поэтому студент воспроизводит порядок и расстояние между примерами, а не абсолютные значения.</p>
+</details>
+<details class="callout md details"><summary>Почему «трудные» негативы из топ-10 BM25 опасны на MS MARCO?</summary>
+<p>Разметка разрежена, и многие неразмеченные документы на самом деле релевантны. Обучение на них как на негативах ухудшает модель, поэтому негативы берут из рангов 10–200 и фильтруют cross-encoder'ом.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li>Nogueira R., Cho K. Passage Re-ranking with BERT, 2019: https://arxiv.org/abs/1901.04085</li>
+<li>Khattab O., Zaharia M. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT, 2020: https://arxiv.org/abs/2004.12832</li>
+<li>Santhanam K. et al. ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction, 2022: https://arxiv.org/abs/2112.01488</li>
+<li>Formal T., Piwowarski B., Clinchant S. SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking, 2021: https://arxiv.org/abs/2107.05720</li>
+<li>Hofstätter S. et al. Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation, 2020: https://arxiv.org/abs/2010.02666</li>
+<li>Lin J. The Neural Hype and Comparisons Against Weak Baselines, SIGIR Forum, 2019 — полезный скептический взгляд на историю нейро-IR.</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span>Назад</span>Плотный и гибридный поиск</a>
+        <a href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span>Дальше</span>Векторные индексы: HNSW, IVF, PQ</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

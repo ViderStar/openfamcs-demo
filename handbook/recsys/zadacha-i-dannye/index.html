@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Задача рекомендаций и данные · EDU FAMCS</title>
-<meta name="description" content="Задача рекомендаций и данные — Рекомендательные системы. Хендбук ML-курса ФПМИ.">
+<title>Задача рекомендаций и данные · OPEN FAMCS</title>
+<meta name="description" content="Рекомендательная система отвечает на вопрос: какие объекты из каталога показать конкретному человеку прямо сейчас, чтобы он с ними провзаимодействовал — купил, посмотрел, дослушал. Каталог огромный (…">
 <meta name="theme-color" content="#060A16">
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/recsys/zadacha-i-dannye/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/recsys/zadacha-i-dannye/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Задача рекомендаций и данные","description":"Рекомендательная система отвечает на вопрос: какие объекты из каталога показать конкретному человеку прямо сейчас, чтобы он с ними провзаимодействовал — купил, посмотрел, дослушал. Каталог огромный (миллионы товаров, треков, статей), а места на экране — десяток позиций. Поэтому рекомендации — это","url":"https://openfamcs.by/handbook/recsys/zadacha-i-dannye/","inLanguage":"ru","dateModified":"2026-11-10T10:59:12.375515+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"Рекомендательные системы","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
 <meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
 <meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
 <meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
@@ -27,15 +34,15 @@
 <script src="/openfamcs-demo/static/js/site.js" defer></script>
 <script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
 </head>
-<body class="" hx-headers='{"X-CSRFToken": "CClBs37ncyfGWcNeXih8Pil3kRd5glRNLauZ4xsSOjdqD1cM268tlUEs0aS4Fj1M"}'>
+<body class="" hx-headers='{"X-CSRFToken": "vCeRaKjw5OHr226ZFK6aTHet6eqiJh61w03MPpv5Aij1ihE4KOBIWE4T6oAM6wnx"}'>
 <a class="skip" href="#main">К содержанию</a>
 <div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
 
 <header class="hdr">
   <div class="container">
-    <a class="brand" href="/openfamcs-demo/" aria-label="EDU FAMCS — главная">
-      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-edu-light.svg" alt="EDU FAMCS" width="196" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" width="196" height="40"></span>
-      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-edu-light.svg" alt="EDU FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" height="30"></span>
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Основная навигация">
       <a href="/openfamcs-demo/#courses">Курсы</a>
@@ -298,7 +305,7 @@ top <span class="tok-p">=</span> recent<span class="tok-p">.</span>item_id<span 
   <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
   <div class="container">
     <div class="ftr-row">
-      <a href="/openfamcs-demo/" aria-label="EDU FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-edu-dark.svg" alt="EDU FAMCS" width="196" height="40"></a>
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
       <ul class="ftr-links">
         <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
         <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
@@ -310,8 +317,8 @@ top <span class="tok-p">=</span> recent<span class="tok-p">.</span>item_id<span 
         <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
       </ul>
     </div>
-    <div class="ftr-big" aria-hidden="true">EDU<span class="d">·</span>FAMCS</div>
-    <p class="ftr-copy">© 2026 EDU FAMCS · Минск</p>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
   </div>
 </footer>
 

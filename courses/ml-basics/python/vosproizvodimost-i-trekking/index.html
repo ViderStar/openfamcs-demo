@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Воспроизводимость: сиды, данные, MLflow — Основы машинного обучения · OPEN FAMCS</title>
+<meta name="description" content="Воспроизводимость: сиды, данные, MLflow: урок бесплатного курса «Основы машинного обучения» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/ml-basics/python/vosproizvodimost-i-trekking/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/ml-basics/python/vosproizvodimost-i-trekking/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "Jt566eWQczDcOvFWkqEcI8omMqppRRTdKRU1LT8pH3fM4Kd1pu9KL5eMMAzTe6aJ"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/python/vosproizvodimost-i-trekking/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/" aria-current="page"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/ml-basics/#m-python">Python и исследования</a></div>
+<h1 class="h1">Воспроизводимость: сиды, данные, MLflow</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 8</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/" aria-current="page"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/" aria-current="step" title="1. Воспроизводимость: сиды, данные, MLflow" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Воспроизводимость: сиды, данные, MLflow</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Python и исследования</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>9&nbsp;мин</span></div>
+    <h3 class="h3">Воспроизводимость: сиды, данные, MLflow</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/python/vosproizvodimost-i-trekking/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Воспроизводимость — это возможность получить ваше число заново: через неделю, на другом ноутбуке, у ревьюера. Без неё нельзя ни отладить регресс («вчера было 0,83, сегодня 0,81 — что изменилось?»), ни защитить результат. Хорошая новость: она достигается небольшим набором привычек — фиксация случайности, конфиг как один объект, неизменные данные и трекинг запусков.</p>
+<h2 id="откуда-берётся-недетерминизм">Откуда берётся недетерминизм</h2>
+<p>Результат запуска зависит не только от кода:</p>
+<ul>
+<li><strong>Сиды</strong> — у каждой библиотеки свой генератор: <code>random</code>, <code>numpy</code>, <code>torch</code> (отдельно CPU и CUDA), а ещё сплиттеры и бустинги со своим <code>random_state</code>/<code>seed</code>.</li>
+<li><strong>Порядок данных</strong> — перемешивание в <code>DataLoader</code>, порядок строк после <code>groupby</code>/join, порядок файлов в <code>glob</code> (зависит от файловой системы).</li>
+<li><strong>Параллелизм и GPU</strong> — суммирование чисел с плавающей запятой неассоциативно: <code>atomicAdd</code> на GPU или многопоточная редукция даёт разный порядок и разные последние знаки. cuDNN в режиме <code>benchmark</code> выбирает алгоритм по скорости, и выбор может отличаться.</li>
+<li><strong>Версии библиотек</strong> — обновление <code>scikit-learn</code>, <code>lightgbm</code> или <code>torch</code> меняет умолчания и реализации.</li>
+<li><strong>Железо</strong> — другая видеокарта или CPU с другой SIMD-реализацией дают немного другие числа.</li>
+</ul>
+<p>Полной битовой воспроизводимости между разными машинами обычно не бывает, и добиваться её не нужно. Цель практичнее: <strong>результат воспроизводится в пределах шума</strong> (то есть в пределах доверительного интервала по сидам, см. <a href="/openfamcs-demo/handbook/python/kak-vesti-issledovanie/" rel="noopener noreferrer nofollow">«Как вести исследование»</a>), а на той же машине с тем же окружением — точно.</p>
+<h2 id="сиды">Сиды</h2>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> os<span class="tok-p">,</span> random
+<span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+
+<span class="tok-k">def</span> <span class="tok-f">seed_everything</span><span class="tok-p">(</span>seed<span class="tok-p">:</span> <span class="tok-f">int</span><span class="tok-p">)</span> <span class="tok-p">-</span><span class="tok-p">&gt;</span> <span class="tok-k">None</span><span class="tok-p">:</span>
+    random<span class="tok-p">.</span>seed<span class="tok-p">(</span>seed<span class="tok-p">)</span>
+    os<span class="tok-p">.</span>environ<span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">PYTHONHASHSEED</span><span class="tok-s">"</span><span class="tok-p">]</span> <span class="tok-p">=</span> <span class="tok-f">str</span><span class="tok-p">(</span>seed<span class="tok-p">)</span>  <span class="tok-c"># действует на процессы, запущенные после</span>
+    np<span class="tok-p">.</span>random<span class="tok-p">.</span>seed<span class="tok-p">(</span>seed<span class="tok-p">)</span>
+    <span class="tok-k">try</span><span class="tok-p">:</span>
+        <span class="tok-k">import</span> torch
+        torch<span class="tok-p">.</span>manual_seed<span class="tok-p">(</span>seed<span class="tok-p">)</span>
+        torch<span class="tok-p">.</span>cuda<span class="tok-p">.</span>manual_seed_all<span class="tok-p">(</span>seed<span class="tok-p">)</span>
+        torch<span class="tok-p">.</span>backends<span class="tok-p">.</span>cudnn<span class="tok-p">.</span>benchmark <span class="tok-p">=</span> <span class="tok-k">False</span>
+        torch<span class="tok-p">.</span>use_deterministic_algorithms<span class="tok-p">(</span><span class="tok-k">True</span><span class="tok-p">,</span> warn_only<span class="tok-p">=</span><span class="tok-k">True</span><span class="tok-p">)</span>
+    <span class="tok-k">except</span> ImportError<span class="tok-p">:</span>
+        <span class="tok-k">pass</span>
+</code></pre></div>
+<p>Для нового кода лучше локальные генераторы вместо глобального состояния: <code>rng = np.random.default_rng(seed)</code> и передача <code>rng</code> в функции. Для PyTorch ещё нужны <code>generator=torch.Generator().manual_seed(seed)</code> и <code>worker_init_fn</code> в <code>DataLoader</code> при <code>num_workers&gt;0</code>; для <code>use_deterministic_algorithms</code> на GPU — переменная окружения <code>CUBLAS_WORKSPACE_CONFIG=:4096:8</code>. Детерминизм замедляет обучение; в экспериментах включайте его для финальных прогонов и отладки, а для screening не обязательно. Подробности — в <a href="https://docs.pytorch.org/docs/stable/notes/randomness.html" rel="noopener noreferrer nofollow">заметке PyTorch про случайность</a>.</p>
+<div class="callout md note"><p class="callout-title">Сид — не параметр, который подбирают</p>
+<p>Если «хороший» сид выбран по тестовой метрике, вы подогнали результат. Фиксируйте сид один раз и дополнительно считайте метрику по нескольким (например, 0–4), как в статье про <a href="/openfamcs-demo/handbook/python/vizualizaciya/" rel="noopener noreferrer nofollow">визуализацию</a> метрик по сидам.</p>
+</div>
+<h2 id="конфиг-как-один-объект">Конфиг как один объект</h2>
+<p>В ячейках ноутбука «магические числа» (<code>lr=0.05</code>, <code>n=500</code>, путь к файлу) разбросаны по коду. Соберите их в один неизменяемый объект и передавайте его всюду:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">from</span> dataclasses <span class="tok-k">import</span> dataclass<span class="tok-p">,</span> asdict
+
+<span class="tok-f">@dataclass</span><span class="tok-p">(</span>frozen<span class="tok-p">=</span><span class="tok-k">True</span><span class="tok-p">)</span>
+<span class="tok-k">class</span> <span class="tok-f">Config</span><span class="tok-p">:</span>
+    seed<span class="tok-p">:</span> <span class="tok-f">int</span> <span class="tok-p">=</span> <span class="tok-n">42</span>
+    data_path<span class="tok-p">:</span> <span class="tok-f">str</span> <span class="tok-p">=</span> <span class="tok-s">"</span><span class="tok-s">data/interim/train.parquet</span><span class="tok-s">"</span>
+    val_days<span class="tok-p">:</span> <span class="tok-f">int</span> <span class="tok-p">=</span> <span class="tok-n">14</span>
+    lr<span class="tok-p">:</span> <span class="tok-f">float</span> <span class="tok-p">=</span> <span class="tok-n">0.05</span>
+    n_estimators<span class="tok-p">:</span> <span class="tok-f">int</span> <span class="tok-p">=</span> <span class="tok-n">500</span>
+
+cfg <span class="tok-p">=</span> Config<span class="tok-p">(</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>asdict<span class="tok-p">(</span>cfg<span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Для запуска из командной строки конфиг читается из YAML (<code>yaml.safe_load</code> → <code>Config(**d)</code>), переопределения — аргументами. Все, что может повлиять на число, лежит в конфиге; все, что в конфиге, логируется в трекер. Среду ноутбуков и скриптов см. в <a href="/openfamcs-demo/handbook/python/jupyter-noutbuki/" rel="noopener noreferrer nofollow">«Jupyter»</a> и <a href="/openfamcs-demo/handbook/python/okruzhenie-uv/" rel="noopener noreferrer nofollow">«Окружении»</a>: версии фиксируются файлами <code>pyproject.toml</code> и <code>uv.lock</code>, воспроизведение — <code>uv sync --frozen</code>.</p>
+<h2 id="данные">Данные</h2>
+<ul>
+<li><strong>Сырые данные неизменны.</strong> Кладёте в <code>data/raw/</code> и больше не трогаете; все преобразования — кодом, вход → выход в <code>data/interim/</code> и <code>data/processed/</code>. Тогда результат пересобирается из сырья.</li>
+<li><strong>Хеш.</strong> Идентифицируйте набор данных контрольной суммой и пишите её в трекер: если файл изменился, хеш другой.</li>
+<li><strong>Снапшоты в parquet</strong> — компактный формат с типами; имя включает версию или дату (<code>train_2026-11-01.parquet</code>).</li>
+</ul>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> hashlib
+
+<span class="tok-k">def</span> <span class="tok-f">sha256</span><span class="tok-p">(</span>path<span class="tok-p">:</span> <span class="tok-f">str</span><span class="tok-p">,</span> chunk<span class="tok-p">:</span> <span class="tok-f">int</span> <span class="tok-p">=</span> <span class="tok-n">1</span> <span class="tok-p">&lt;&lt;</span> <span class="tok-n">20</span><span class="tok-p">)</span> <span class="tok-p">-</span><span class="tok-p">&gt;</span> <span class="tok-f">str</span><span class="tok-p">:</span>
+    h <span class="tok-p">=</span> hashlib<span class="tok-p">.</span>sha256<span class="tok-p">(</span><span class="tok-p">)</span>
+    <span class="tok-k">with</span> <span class="tok-f">open</span><span class="tok-p">(</span>path<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">rb</span><span class="tok-s">"</span><span class="tok-p">)</span> <span class="tok-k">as</span> f<span class="tok-p">:</span>
+        <span class="tok-k">while</span> block <span class="tok-p">:=</span> f<span class="tok-p">.</span>read<span class="tok-p">(</span>chunk<span class="tok-p">)</span><span class="tok-p">:</span>
+            h<span class="tok-p">.</span>update<span class="tok-p">(</span>block<span class="tok-p">)</span>
+    <span class="tok-k">return</span> h<span class="tok-p">.</span>hexdigest<span class="tok-p">(</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Когда данных много или они меняются, подходит <strong>DVC</strong>: <code>dvc add data/raw.parquet</code> кладёт файл в кэш и создаёт маленький <code>.dvc</code>-файл с хешем, который вы коммитите в git; <code>dvc push</code> отправляет сами данные в удалённое хранилище (S3, диск, Google Drive), а <code>dvc pull</code> на другой машине возвращает версию, соответствующую коммиту. Для учебного проекта часто хватает README с командой загрузки и проверкой хеша.</p>
+<h2 id="трекинг-экспериментов-mlflow">Трекинг экспериментов: MLflow</h2>
+<p><strong>MLflow Tracking</strong> хранит для каждого <strong>запуска</strong> (run): параметры, метрики (по шагам тоже), теги и файлы-артефакты (график, модель, конфиг). Запуски группируются в <strong>эксперименты</strong>, их можно сравнивать в веб-интерфейсе. Минимальный рабочий вариант с локальной SQLite-базой:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> subprocess
+<span class="tok-k">import</span> mlflow
+<span class="tok-k">from</span> dataclasses <span class="tok-k">import</span> asdict
+
+commit <span class="tok-p">=</span> subprocess<span class="tok-p">.</span>check_output<span class="tok-p">(</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">git</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">rev-parse</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">--short</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">HEAD</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">,</span> text<span class="tok-p">=</span><span class="tok-k">True</span><span class="tok-p">)</span><span class="tok-p">.</span>strip<span class="tok-p">(</span><span class="tok-p">)</span>
+
+mlflow<span class="tok-p">.</span>set_tracking_uri<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">sqlite:///mlflow.db</span><span class="tok-s">"</span><span class="tok-p">)</span>
+mlflow<span class="tok-p">.</span>set_experiment<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">ndcg-baselines</span><span class="tok-s">"</span><span class="tok-p">)</span>
+
+<span class="tok-k">with</span> mlflow<span class="tok-p">.</span>start_run<span class="tok-p">(</span>run_name<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">lgbm_v2</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">:</span>
+    mlflow<span class="tok-p">.</span>log_params<span class="tok-p">(</span>asdict<span class="tok-p">(</span>cfg<span class="tok-p">)</span><span class="tok-p">)</span>
+    mlflow<span class="tok-p">.</span>set_tags<span class="tok-p">(</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">git_commit</span><span class="tok-s">"</span><span class="tok-p">:</span> commit<span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">data_sha256</span><span class="tok-s">"</span><span class="tok-p">:</span> sha256<span class="tok-p">(</span>cfg<span class="tok-p">.</span>data_path<span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">12</span><span class="tok-p">]</span><span class="tok-p">}</span><span class="tok-p">)</span>
+    <span class="tok-k">for</span> epoch<span class="tok-p">,</span> v <span class="tok-k">in</span> <span class="tok-f">enumerate</span><span class="tok-p">(</span>val_scores<span class="tok-p">)</span><span class="tok-p">:</span>
+        mlflow<span class="tok-p">.</span>log_metric<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">val_ndcg</span><span class="tok-s">"</span><span class="tok-p">,</span> v<span class="tok-p">,</span> step<span class="tok-p">=</span>epoch<span class="tok-p">)</span>
+    mlflow<span class="tok-p">.</span>log_metric<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">test_ndcg</span><span class="tok-s">"</span><span class="tok-p">,</span> test_score<span class="tok-p">)</span>
+    mlflow<span class="tok-p">.</span>log_dict<span class="tok-p">(</span>asdict<span class="tok-p">(</span>cfg<span class="tok-p">)</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">config.json</span><span class="tok-s">"</span><span class="tok-p">)</span>
+    mlflow<span class="tok-p">.</span>log_artifact<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">reports/figures/curve.png</span><span class="tok-s">"</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Просмотр и сравнение: <code>uv run mlflow ui --backend-store-uri sqlite:///mlflow.db</code> и браузер на <code>http://127.0.0.1:5000</code>; выделяете несколько запусков и жмёте Compare. Из кода: <code>mlflow.search_runs(experiment_names=["ndcg-baselines"], order_by=["metrics.test_ndcg DESC"])</code> вернёт <code>DataFrame</code>. Модель с предобработкой логируйте как один объект: <code>mlflow.sklearn.log_model(pipeline, name="model")</code> (в MLflow 3.x аргумент называется <code>name</code>), затем <code>mlflow.sklearn.load_model(uri)</code>.</p>
+<p>Альтернатива — <strong>Weights &amp; Biases</strong>: <code>wandb.init(project=..., config=asdict(cfg))</code> и <code>wandb.log({...})</code>, облачный интерфейс с красивыми графиками; идея та же. Выбор не принципиален, принципиально — логировать всегда.</p>
+<h2 id="модель-вместе-с-предобработкой">Модель вместе с предобработкой</h2>
+<p>Сохранённая модель, у которой нет кода масштабирования, кодирования категорий и порядка признаков, бесполезна. Упаковывайте всё в один объект: <code>sklearn.pipeline.Pipeline</code> (<code>ColumnTransformer</code> + модель) сохраняется и загружается целиком; для PyTorch — рядом с весами сохраняйте конфиг, словари, статистики нормализации и версию кода. Проверка: загрузить сохранённое в чистом процессе и получить те же предсказания на 100 контрольных объектах.</p>
+<div class="callout md tip"><p class="callout-title">Чек-лист: чужой человек воспроизводит число из README одной командой</p>
+<ol>
+<li><code>git clone</code> и зафиксированное окружение: <code>uv sync --frozen</code>.</li>
+<li>Одна команда получения данных (<code>make data</code> или <code>dvc pull</code>), проверка хеша.</li>
+<li>Одна команда запуска (<code>make train</code> / <code>uv run python -m project.train --config configs/final.yaml</code>) печатает итоговую метрику.</li>
+<li>В README записано ожидаемое число с интервалом и время работы.</li>
+<li>Сиды и конфиг зафиксированы; запуск залогирован (коммит, данные, параметры).</li>
+</ol>
+</div>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Сид задан только в <code>numpy</code>, а <code>torch</code> и сплит остались случайными. <code>random_state</code> забыт в <code>train_test_split</code> или <code>KFold(shuffle=True)</code>.</li>
+<li>Конфиг лежит в голове: в ячейке 17 поменяли <code>lr</code> и не записали. Решение — всё через конфиг и трекер.</li>
+<li>Данные «обновились» на диске (перегенерировали parquet): прошлые числа несравнимы. Защита — хеш и иммутабельность.</li>
+<li><code>pip install</code> без фиксации версий; результат «ломается» после обновления бустинга.</li>
+<li>Хранение моделей и данных в git без LFS (см. <a href="/openfamcs-demo/handbook/python/git-dlya-ml-proekta/" rel="noopener noreferrer nofollow">Git</a>).</li>
+<li>На интервью: «откуда недетерминизм на GPU?», «как воспроизвести эксперимент через полгода?», «зачем хешировать данные?», «что вы логируете для каждого запуска?», «чем MLflow отличается от Git?» (git версионирует код, трекер — запуски и их результаты).</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Назовите четыре источника недетерминизма в обучении нейросети.</summary>
+<p>Сиды генераторов (python, numpy, torch CPU/GPU), порядок данных и воркеры <code>DataLoader</code>, недетерминированные операции на GPU (<code>atomicAdd</code>, cuDNN autotune), версии библиотек и железо.</p>
+</details>
+<details class="callout md details"><summary>Почему не стоит подбирать сид по лучшему результату на тесте?</summary>
+<p>Это подгонка под тест: разница между сидами — шум, и выбор максимума по нему делает оценку оптимистичной. Нужно фиксировать сид заранее и сообщать среднее с интервалом по нескольким сидам.</p>
+</details>
+<details class="callout md details"><summary>Что должно быть записано в каждом запуске, чтобы его можно было повторить?</summary>
+<p>Конфиг и параметры, коммит кода, версию/хеш данных, версии библиотек (lock-файл), сид, итоговые метрики; плюс артефакты (модель, графики).</p>
+</details>
+<details class="callout md details"><summary>Зачем хранить предобработку вместе с моделью?</summary>
+<p>При инференсе признаки должны быть получены ровно так же, как при обучении (масштаб, кодирование, порядок). Если модель отдельно, а предобработка пересоздана вручную, получится train/serve skew, и качество упадёт без ошибок в логах.</p>
+</details>
+<details class="callout md details"><summary>Чем DVC отличается от Git LFS и от трекера экспериментов?</summary>
+<p>DVC связывает версии данных (и пайплайнов) с коммитами, а сами файлы хранит во внешнем хранилище; LFS — расширение git для больших файлов на сервере git-хостинга; MLflow — журнал запусков с метриками и артефактами. Они дополняют друг друга.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://mlflow.org/docs/latest/ml/tracking/" rel="noopener noreferrer nofollow">MLflow Tracking — документация</a> и <a href="https://mlflow.org/docs/latest/ml/tracking/quickstart/" rel="noopener noreferrer nofollow">Quickstart</a>.</li>
+<li><a href="https://docs.pytorch.org/docs/stable/notes/randomness.html" rel="noopener noreferrer nofollow">PyTorch: Reproducibility</a>.</li>
+<li><a href="https://dvc.org/doc/start" rel="noopener noreferrer nofollow">DVC: Get Started</a>.</li>
+<li><a href="https://docs.wandb.ai/" rel="noopener noreferrer nofollow">Weights &amp; Biases: документация</a>.</li>
+<li><a href="https://docs.astral.sh/uv/guides/projects/" rel="noopener noreferrer nofollow">uv: работа с проектами</a>.</li>
+<li><a href="https://cookiecutter-data-science.drivendata.org/" rel="noopener noreferrer nofollow">Cookiecutter Data Science</a> — структура проекта: raw/interim/processed, отчёты, модели.</li>
+<li>Pineau et al., <em>Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)</em>, JMLR, 2021.</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/python/vosproizvodimost-i-trekking/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span>Назад</span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+        <a href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span>Дальше</span>Git и GitHub для ML-проекта</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

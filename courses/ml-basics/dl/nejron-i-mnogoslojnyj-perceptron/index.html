@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нейрон и многослойный перцептрон — Основы машинного обучения · OPEN FAMCS</title>
+<meta name="description" content="Нейрон и многослойный перцептрон: урок бесплатного курса «Основы машинного обучения» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "gf4dZee4JiugNa7oCXPqxB8KnJ52Ht8vhDT8ETqDeM6Q3pFtH1kYAyYanTfw4Ip1"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/" aria-current="page"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/ml-basics/#m-dl">Введение в глубокое обучение</a></div>
+<h1 class="h1">Нейрон и многослойный перцептрон</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 38</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/" aria-current="page"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/" aria-current="step" title="1. Нейрон и многослойный перцептрон" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Нейрон и многослойный перцептрон</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Введение в глубокое обучение</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>13&nbsp;мин</span></div>
+    <h3 class="h3">Нейрон и многослойный перцептрон</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/dl/nejron-i-mnogoslojnyj-perceptron/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Нейронная сеть — это параметрическая функция, собранная из простых блоков «линейное преобразование + нелинейность», у которой все параметры подбираются градиентным спуском. Ничего более загадочного в основе нет. Всё, что отличает глубокое обучение от классического ML, — это способность сети <strong>сама строить признаки</strong> вместо того, чтобы мы руками проектировали их для линейной модели или бустинга.</p>
+<h2 id="нейрон-от-биологии-к-формуле">Нейрон: от биологии к формуле</h2>
+<p>В 1943 году Маккалок и Питтс предложили модель нейрона как логического порогового элемента: вход — набор бинарных сигналов, выход — 1, если взвешенная сумма превысила порог. Это не обучаемая модель, веса заданы вручную, но из таких элементов можно собрать любую булеву функцию.</p>
+<p>В 1958 году Розенблатт добавил <strong>обучение</strong>. Перцептрон считает</p>
+<div class="tex tex-block">\hat y = \mathbb{1}[\,w^\top x + b &gt; 0\,],</div>
+<p>а веса обновляются только на ошибках: если <span class="tex">\hat y \ne y</span>, то <span class="tex">w \leftarrow w + \eta\,(y-\hat y)\,x</span> и <span class="tex">b \leftarrow b + \eta\,(y-\hat y)</span>. Для линейно разделимых данных правило сходится за конечное число шагов. Это ровно тот же класс разделяющих поверхностей, что у линейного SVM и логистической регрессии: гиперплоскость.</p>
+<p>Предел подхода показали Минский и Паперт в 1969 году: одним нейроном нельзя представить <strong>XOR</strong>. Точки <span class="tex">(0,0),(1,1)</span> принадлежат одному классу, <span class="tex">(0,1),(1,0)</span> — другому, и никакая прямая их не разделяет. Решение известно давно — добавить скрытый слой: <span class="tex">\text{XOR}(a,b) = \text{OR}(a,b)\wedge\neg\text{AND}(a,b)</span>, и каждая из частей линейно разделима. Проверим на числах: сеть <span class="tex">2\to2\to1</span> с ReLU и фиксированными весами</p>
+<div class="tex tex-block">h_1=\max(0,\,x_1+x_2),\qquad h_2=\max(0,\,x_1+x_2-1),\qquad \hat y=h_1-2h_2,</div>
+<p>то есть <span class="tex">W_1=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span>, <span class="tex">b_1=(0,-1)^\top</span>, <span class="tex">w_2=(1,-2)^\top</span>, <span class="tex">b_2=0</span>. Прямой проход:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><span class="tex">(x_1,x_2)</span></th>
+<th><span class="tex">z=W_1x+b_1</span></th>
+<th><span class="tex">h=\text{ReLU}(z)</span></th>
+<th><span class="tex">\hat y=h_1-2h_2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tex">(0,0)</span></td>
+<td><span class="tex">(0,-1)</span></td>
+<td><span class="tex">(0,0)</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">(0,1)</span></td>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">(1,1)</span></td>
+<td><span class="tex">(2,1)</span></td>
+<td><span class="tex">(2,1)</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Скрытый слой «разворачивает» плоскость: точка <span class="tex">(1,1)</span> уходит в <span class="tex">h=(2,1)</span>, где линейный выход <span class="tex">h_1-2h_2</span> уже отделяет её от <span class="tex">(0,1)</span> и <span class="tex">(1,0)</span>. Но обучать многослойные сети тогда не умели, и интерес к области угас почти на два десятилетия, пока не вернулось обратное распространение ошибки (следующая статья).</p>
+<h2 id="линейный-слой">Линейный слой</h2>
+<p>Основной блок современных сетей — линейный слой</p>
+<div class="tex tex-block">\text{Linear}(x) = Wx + b,\qquad W\in\mathbb{R}^{d_{out}\times d_{in}},\; b\in\mathbb{R}^{d_{out}}.</div>
+<p>Запись <code>Linear(d_in, d_out)</code> означает именно такие размерности. Параметров в слое <span class="tex">d_{out}\,d_{in} + d_{out}</span>. На батче <span class="tex">X\in\mathbb{R}^{B\times d_{in}}</span> слой считается одним матричным умножением <span class="tex">XW^\top + b</span>, поэтому он так хорошо ложится на GPU.</p>
+<h2 id="зачем-нужны-нелинейности">Зачем нужны нелинейности</h2>
+<p>Уберём из сети активации и оставим только слои:</p>
+<div class="tex tex-block">W_3(W_2(W_1 x)) = (W_3W_2W_1)\,x = W_{new}\,x.</div>
+<p>По ассоциативности произведение матриц снова матрица. Сеть из 100 линейных слоёв эквивалентна одному слою, то есть обычной линейной регрессии (добавление смещений ничего не меняет: композиция аффинных отображений аффинна). Нелинейность между слоями — единственное, что даёт сети выразительность: она «искривляет» пространство признаков, и в новом пространстве классы становятся разделимыми.</p>
+<h2 id="функции-активации">Функции активации</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Активация</th>
+<th>Формула</th>
+<th>Производная</th>
+<th>Заметки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>сигмоида</td>
+<td><span class="tex">\sigma(z)=\frac{1}{1+e^{-z}}</span></td>
+<td><span class="tex">\sigma(z)(1-\sigma(z))\le 0{,}25</span></td>
+<td>выход в <span class="tex">(0,1)</span>; насыщается, градиент затухает</td>
+</tr>
+<tr>
+<td>tanh</td>
+<td><span class="tex">\frac{e^z-e^{-z}}{e^z+e^{-z}}</span></td>
+<td><span class="tex">1-\tanh^2 z\le 1</span></td>
+<td>центрирована в нуле; всё ещё насыщается</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td><span class="tex">\max(0,z)</span></td>
+<td><span class="tex">\mathbb 1[z&gt;0]</span></td>
+<td>дёшево, не насыщается при <span class="tex">z&gt;0</span>; «мёртвые» нейроны при <span class="tex">z&lt;0</span></td>
+</tr>
+<tr>
+<td>GELU</td>
+<td><span class="tex">z\,\Phi(z)</span></td>
+<td><span class="tex">\Phi(z)+z\varphi(z)</span></td>
+<td>гладкая «ReLU»; BERT, GPT-2, ViT</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сигмоида и tanh были стандартом до 2010-х, но у них есть проблема: при <span class="tex">|z|\gg 1</span> производная почти нулевая, и градиент через несколько слоёв затухает. У ReLU для положительных входов производная равна единице. Наир и Хинтон (2010) применили её в ограниченных машинах Больцмана, Глоро, Борд и Бенджио (2011) показали, что глубокие сети с ReLU обучаются без послойного предобучения, а в AlexNet (2012) ReLU ускорила обучение в несколько раз по сравнению с tanh. Недостаток ReLU — если смещение сдвинуло нейрон в область <span class="tex">z&lt;0</span> для всех объектов, градиент в нём всегда ноль и нейрон «умирает». Лечат Leaky ReLU (<span class="tex">\max(\alpha z, z)</span>, <span class="tex">\alpha\approx0{,}01</span>) или гладкими вариантами. GELU (Hendrycks и Gimpel, 2016) взвешивает вход вероятностью <span class="tex">\Phi(z)</span> того, что стандартная нормальная величина не превзойдёт его; на практике считают приближение <span class="tex">0{,}5z\,(1+\tanh(\sqrt{2/\pi}(z+0{,}044715z^3)))</span> или встроенный <code>nn.GELU</code>. Она гладкая и немонотонная при отрицательных <span class="tex">z</span> (минимум около <span class="tex">z\approx-0{,}75</span>). GELU используют BERT, GPT-2 и ViT; в современных больших языковых моделях её чаще заменяет вентильный вариант SwiGLU (Shazeer, 2020).</p>
+<h2 id="mlp-как-композиция">MLP как композиция</h2>
+<p><strong>Многослойный перцептрон</strong> (MLP, полносвязная сеть) — это</p>
+<div class="tex tex-block">h_0 = x,\qquad h_i = \sigma\big(\text{Linear}_i(h_{i-1})\big),\; i=1,\dots,N-1,\qquad f(x)=\text{Linear}_N(h_{N-1}).</div>
+<p>Конфигурация делится на две части. <strong>Параметры задачи</strong> задаются данными: <span class="tex">d_{in}</span> — число признаков, <span class="tex">d_{out}</span> — то, что мы предсказываем. <strong>Гиперпараметры</strong> выбираем сами: глубина (число скрытых слоёв) и ширина <span class="tex">d_{hidden}</span>.</p>
+<p>Подсчёт параметров. Сеть <span class="tex">d_{in}=100 \to 256 \to 256 \to 10</span> имеет</p>
+<div class="tex tex-block">(100\cdot256+256)+(256\cdot256+256)+(256\cdot10+10)=25\,856+65\,792+2\,570=94\,218.</div>
+<p>Умение быстро прикинуть число параметров полезно и на собеседовании, и для оценки памяти: веса в <code>float32</code> занимают 4 байта на параметр, а Adam хранит ещё два буфера такого же размера (см. статью про оптимизаторы).</p>
+<h2 id="универсальная-аппроксимация-и-глубина">Универсальная аппроксимация и глубина</h2>
+<p>Цыбенко (1989) доказал: сеть с одним скрытым слоем <span class="tex">\hat f(x)=w_2^\top\sigma(W_1x+b_1)+b_2</span> с сигмоидной активацией при достаточной ширине равномерно приближает любую непрерывную функцию на единичном кубе (а значит, на любом компакте) с любой точностью <span class="tex">\varepsilon</span>. Хорник (1991) обобщил результат на широкий класс активаций. Это теорема существования, и у неё три оговорки:</p>
+<ul>
+<li>она не говорит, <strong>сколько</strong> нейронов нужно, — оно может расти экспоненциально с размерностью;</li>
+<li>она не гарантирует, что градиентный спуск такие веса найдёт;</li>
+<li>она не говорит про обобщение: приблизить обучающую выборку и предсказывать на новых данных — разные вещи.</li>
+</ul>
+<p>Глубина нужна потому, что многие функции компактно выражаются композицией и экспоненциально дороги в одном слое. Есть классы функций, для которых глубокая сеть требует полиномиального числа нейронов, а мелкая — экспоненциального (Telgarsky, 2016; Eldan и Shamir, 2016). Кроме того, композиция естественно задаёт иерархию признаков: в изображениях это границы, затем текстуры, затем части объектов.</p>
+<h2 id="выходные-головы-и-потери">Выходные головы и потери</h2>
+<p>Последний слой и функция потерь определяются задачей.</p>
+<p><strong>Регрессия.</strong> <span class="tex">d_{out}=1</span> (или <span class="tex">K</span> для нескольких целей), выход без активации, потеря — MSE: <span class="tex">L=\frac1B\sum_i(\hat y_i-y_i)^2</span>. Это максимизация правдоподобия при гауссовом шуме. При выбросах берут Huber или MAE.</p>
+<p><strong>Многоклассовая классификация.</strong> <span class="tex">d_{out}=C</span>, сеть выдаёт <strong>логиты</strong> <span class="tex">z\in\mathbb R^C</span>, а softmax превращает их в распределение:</p>
+<div class="tex tex-block">\text{softmax}(z)_i=\frac{e^{z_i}}{\sum_{j=1}^C e^{z_j}}.</div>
+<p>Потеря — кросс-энтропия <span class="tex">L=-\log p_y = -z_y+\log\sum_j e^{z_j}</span>. Градиент по логитам удивительно прост: <span class="tex">\partial L/\partial z = p - \text{onehot}(y)</span>. В PyTorch <code>nn.CrossEntropyLoss</code> принимает <strong>логиты</strong> и сама делает log-softmax в численно устойчивой форме (через <code>logsumexp</code>). Поэтому softmax перед ней добавлять нельзя — частая ошибка.</p>
+<p><strong>Бинарная классификация</strong> — <span class="tex">d_{out}=1</span>, потеря <code>BCEWithLogitsLoss</code> (сигмоида внутри).</p>
+<p>Отсюда ключевое наблюдение: <strong>логистическая регрессия — это сеть из одного нейрона</strong> с сигмоидой и кросс-энтропией, а softmax-регрессия — один линейный слой с softmax. Градиент <span class="tex">\nabla_w L = \frac1n X^\top(\hat y - y)</span>, который мы выводили в статье про <a href="/openfamcs-demo/handbook/classic/logisticheskaya-regressiya-i-metriki/" rel="noopener noreferrer nofollow">логистическую регрессию и метрики</a>, — частный случай общего правила для головы сети. Всё остальное в MLP — это скрытые слои, превращающие <span class="tex">x</span> в такое представление <span class="tex">h_{N-1}</span>, на котором эта простая линейная модель работает хорошо.</p>
+<h2 id="почему-нейросети-хорошо-работают">Почему нейросети хорошо работают</h2>
+<p>Классический ML на табличных данных зависит от feature engineering: бустингу и линейной модели нужны осмысленные признаки. Нейросеть учит <strong>представление</strong> (representation) вместе с классификатором: скрытые слои — это выученные признаки, настроенные именно на вашу функцию потерь. Поэтому на «сырых» данных — пиксели, текст, звук, последовательности событий — сети давно вне конкуренции, а на небольших табличных данных бустинг по-прежнему часто выигрывает. Эмбеддинги пользователей и товаров в <a href="/openfamcs-demo/handbook/recsys/two-tower-ann/" rel="noopener noreferrer nofollow">двухбашенной модели</a> — тот же принцип: представления учатся из сигнала взаимодействий.</p>
+<p>Добавим к этому дифференцируемость: любые блоки, составленные из дифференцируемых операций, можно стыковать и обучать совместно, а градиент сразу по всем параметрам такой конструкции даёт backprop.</p>
+<h2 id="код-mlp-на-pytorch-и-один-шаг-обучения">Код: MLP на PyTorch и один шаг обучения</h2>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> torch
+<span class="tok-k">from</span> torch <span class="tok-k">import</span> nn
+
+d_in<span class="tok-p">,</span> d_hidden<span class="tok-p">,</span> n_classes <span class="tok-p">=</span> <span class="tok-n">100</span><span class="tok-p">,</span> <span class="tok-n">256</span><span class="tok-p">,</span> <span class="tok-n">10</span>
+model <span class="tok-p">=</span> nn<span class="tok-p">.</span>Sequential<span class="tok-p">(</span>
+    nn<span class="tok-p">.</span>Linear<span class="tok-p">(</span>d_in<span class="tok-p">,</span> d_hidden<span class="tok-p">)</span><span class="tok-p">,</span> nn<span class="tok-p">.</span>ReLU<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span>
+    nn<span class="tok-p">.</span>Linear<span class="tok-p">(</span>d_hidden<span class="tok-p">,</span> d_hidden<span class="tok-p">)</span><span class="tok-p">,</span> nn<span class="tok-p">.</span>ReLU<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span>
+    nn<span class="tok-p">.</span>Linear<span class="tok-p">(</span>d_hidden<span class="tok-p">,</span> n_classes<span class="tok-p">)</span><span class="tok-p">,</span>          <span class="tok-c"># логиты, без softmax</span>
+<span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-f">sum</span><span class="tok-p">(</span>p<span class="tok-p">.</span>numel<span class="tok-p">(</span><span class="tok-p">)</span> <span class="tok-k">for</span> p <span class="tok-k">in</span> model<span class="tok-p">.</span>parameters<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">)</span>   <span class="tok-c"># 94218</span>
+
+loss_fn <span class="tok-p">=</span> nn<span class="tok-p">.</span>CrossEntropyLoss<span class="tok-p">(</span><span class="tok-p">)</span>
+opt <span class="tok-p">=</span> torch<span class="tok-p">.</span>optim<span class="tok-p">.</span>SGD<span class="tok-p">(</span>model<span class="tok-p">.</span>parameters<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> lr<span class="tok-p">=</span><span class="tok-n">1e-2</span><span class="tok-p">)</span>
+
+x <span class="tok-p">=</span> torch<span class="tok-p">.</span>randn<span class="tok-p">(</span><span class="tok-n">32</span><span class="tok-p">,</span> d_in<span class="tok-p">)</span>                    <span class="tok-c"># батч признаков</span>
+y <span class="tok-p">=</span> torch<span class="tok-p">.</span>randint<span class="tok-p">(</span><span class="tok-n">0</span><span class="tok-p">,</span> n_classes<span class="tok-p">,</span> <span class="tok-p">(</span><span class="tok-n">32</span><span class="tok-p">,</span><span class="tok-p">)</span><span class="tok-p">)</span>       <span class="tok-c"># метки классов (int64)</span>
+
+opt<span class="tok-p">.</span>zero_grad<span class="tok-p">(</span><span class="tok-p">)</span>                              <span class="tok-c"># обнулить накопленные градиенты</span>
+loss <span class="tok-p">=</span> loss_fn<span class="tok-p">(</span>model<span class="tok-p">(</span>x<span class="tok-p">)</span><span class="tok-p">,</span> y<span class="tok-p">)</span>                  <span class="tok-c"># прямой проход</span>
+loss<span class="tok-p">.</span>backward<span class="tok-p">(</span><span class="tok-p">)</span>                              <span class="tok-c"># обратный проход</span>
+opt<span class="tok-p">.</span>step<span class="tok-p">(</span><span class="tok-p">)</span>                                   <span class="tok-c"># w &lt;- w - lr * grad</span>
+</code></pre></div>
+<p>Четыре строки в конце — весь цикл обучения любой сети; меняются только модель, потеря и оптимизатор.</p>
+<h2 id="практика-и-подводные-камни">Практика и подводные камни</h2>
+<ul>
+<li><strong>Масштабируйте признаки.</strong> Сеть чувствительна к масштабу входов: стандартизуйте числовые признаки, иначе градиентный спуск плохо обусловлен, а схемы инициализации (следующая статья) рассчитаны на входы с единичной дисперсией.</li>
+<li><strong>Категориальные признаки</strong> подавайте через <code>nn.Embedding</code>, а не one-hot с тысячами столбцов.</li>
+<li><strong>Ширина против глубины.</strong> Начинайте с 2–3 скрытых слоёв и расширяйте, пока на валидации растёт качество; потом добавляйте регуляризацию.</li>
+<li><strong>Инициализация.</strong> Нулевая (и вообще одинаковая) инициализация весов не нарушает симметрию: все нейроны слоя получают одинаковый градиент и так и остаются копиями друг друга. Веса инициализируют случайно — подробности в <a href="/openfamcs-demo/handbook/dl/obratnoe-rasprostranenie-oshibki/" rel="noopener noreferrer nofollow">статье про backprop</a>.</li>
+</ul>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li><strong>Softmax перед <code>CrossEntropyLoss</code></strong> — потеря сама применяет log-softmax; двойной softmax сжимает вероятности и ослабляет градиент.</li>
+<li><strong>Нулевая инициализация весов</strong>: нейроны слоя симметричны, получают одинаковый градиент и остаются копиями. Нулевые смещения — нормально.</li>
+<li><strong>Нелинейность забыта между слоями</strong> — глубокая сеть вырождается в линейную модель; на интервью просят это показать на <span class="tex">W_3W_2W_1</span>.</li>
+<li><strong>Теорема об универсальной аппроксимации не говорит</strong>, сколько нейронов нужно, найдёт ли их градиентный спуск и как сеть обобщит. Типичный вопрос: «зачем глубина, если хватает одного слоя?»</li>
+<li><strong>Немасштабированные признаки</strong> и one-hot с тысячами столбцов вместо <code>nn.Embedding</code>.</li>
+<li>Спрашивают: что будет без нелинейностей, сколько параметров в <code>Linear(100, 256)</code> (25 856), почему XOR не решает один нейрон, чем ReLU лучше сигмоиды, когда ReLU «умирает».</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Почему сеть из 100 линейных слоёв без активаций не лучше одного слоя?</summary>
+<p>Произведение матриц <span class="tex">W_{100}\cdots W_1</span> — снова матрица, поэтому композиция линейных (и аффинных) отображений остаётся аффинным отображением. Выразительности не прибавляется, нужны нелинейности между слоями.</p>
+</details>
+<details class="callout md details"><summary>Что произойдёт, если инициализировать все веса сети нулём?</summary>
+<p>Все нейроны слоя считают одно и то же и получают одинаковые градиенты, поэтому симметрия никогда не нарушается и слой работает как один нейрон. Веса надо инициализировать случайно.</p>
+</details>
+<details class="callout md details"><summary>Чем градиент по логитам для softmax с кросс-энтропией удобен и почему не нужен softmax перед `CrossEntropyLoss`?</summary>
+<p><span class="tex">\partial L/\partial z=p-\text{onehot}(y)</span> — разность предсказания и цели. <code>CrossEntropyLoss</code> уже включает log-softmax в устойчивой форме, второй softmax исказил бы вероятности и ослабил градиенты.</p>
+</details>
+<details class="callout md details"><summary>В чём разница между перцептроном и логистической регрессией?</summary>
+<p>Модель та же — гиперплоскость, но перцептрон выдаёт жёсткий класс и обновляется только на ошибках, а логистическая регрессия даёт вероятность и минимизирует кросс-энтропию на всех объектах плавным градиентом.</p>
+</details>
+<details class="callout md details"><summary>Что гарантирует теорема Цыбенко и чего не гарантирует?</summary>
+<p>Гарантирует, что один скрытый слой достаточной ширины приближает любую непрерывную функцию на компакте. Не гарантирует ни малого числа нейронов, ни того, что градиентный спуск найдёт такие веса, ни хорошего обобщения.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li>Cybenko, <em>Approximation by superpositions of a sigmoidal function</em>, 1989: <a href="https://doi.org/10.1007/BF02551274" rel="noopener noreferrer nofollow">doi.org/10.1007/BF02551274</a>.</li>
+<li>Hornik, <em>Approximation capabilities of multilayer feedforward networks</em>, 1991: <a href="https://doi.org/10.1016/0893-6080(91)90009-T" rel="noopener noreferrer nofollow">doi.org/10.1016/0893-6080(91)90009-T</a>.</li>
+<li>Nair, Hinton, <em>Rectified Linear Units Improve Restricted Boltzmann Machines</em>, ICML 2010: <a href="https://icml.cc/Conferences/2010/papers/432.pdf" rel="noopener noreferrer nofollow">icml.cc/Conferences/2010/papers/432.pdf</a>.</li>
+<li>Glorot, Bordes, Bengio, <em>Deep Sparse Rectifier Neural Networks</em>, AISTATS 2011: <a href="https://proceedings.mlr.press/v15/glorot11a.html" rel="noopener noreferrer nofollow">proceedings.mlr.press/v15/glorot11a.html</a>.</li>
+<li>Hendrycks, Gimpel, <em>Gaussian Error Linear Units (GELUs)</em>, 2016: <a href="https://arxiv.org/abs/1606.08415" rel="noopener noreferrer nofollow">arxiv.org/abs/1606.08415</a>; Shazeer, <em>GLU Variants Improve Transformer</em>, 2020: <a href="https://arxiv.org/abs/2002.05202" rel="noopener noreferrer nofollow">arxiv.org/abs/2002.05202</a>.</li>
+<li>Яндекс Образование, «Первое знакомство с полносвязными нейросетями»: <a href="https://contest.yandex.ru/tracks/ml/deep-learning-introduction/fully-connected-neural-networks" rel="noopener noreferrer nofollow">contest.yandex.ru/tracks/ml/deep-learning-introduction/fully-connected-neural-networks</a>.</li>
+<li>Zhang et al., <em>Dive into Deep Learning</em>, глава про MLP: <a href="https://d2l.ai/chapter_multilayer-perceptrons/index.html" rel="noopener noreferrer nofollow">d2l.ai</a>.</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span>Назад</span>Поиск аномалий</a>
+        <a href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span>Дальше</span>Обратное распространение ошибки</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

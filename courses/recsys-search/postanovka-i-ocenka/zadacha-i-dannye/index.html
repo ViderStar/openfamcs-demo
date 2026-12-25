@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Задача рекомендаций и данные — Рекомендательные системы и поиск · OPEN FAMCS</title>
+<meta name="description" content="Задача рекомендаций и данные: урок бесплатного курса «Рекомендательные системы и поиск» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "YioLOOeg6iQxu0d7tjWs2EfP0lEUQfuVZGdGttqPBMs7KfLcynr05B5f0vOoduLr"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-recsys">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a></div>
+  
+  <div class="grp s-recsys"><i></i>Постановка и оценка</div>
+  
+  
+  <a class="s-recsys cur" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/" aria-current="page"><span class="st"></span>Задача рекомендаций и данные</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span class="st"></span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классика: 1992–2012</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/nepersonalnye-i-kontentnye/"><span class="st"></span>Неперсонализированные и контентные рекомендации</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span class="st"></span>Коллаборативная фильтрация по соседям</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/"><span class="st"></span>Матричные разложения и ALS</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span class="st"></span>Неявный фидбэк: BPR, WARP и негативы</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Линейные и нейросетевые модели: 2011–2023</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/slim-i-ease/"><span class="st"></span>Линейные item-item модели: SLIM и EASE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/ctr-modeli/"><span class="st"></span>Модели CTR: от логрегрессии до DCN и DIN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/two-tower-ann/"><span class="st"></span>Нейросетевые рекомендации: two-tower, negative sampling, ANN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/posledovatelnye-modeli/"><span class="st"></span>Последовательные модели: GRU4Rec, SASRec, BERT4Rec</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/grafovye-modeli/"><span class="st"></span>Графовые модели: от случайных блужданий до LightGCN</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/kandidaty-i-ranzhirovanie/"><span class="st"></span>Двухстадийная схема: кандидаты → ранжирование</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/holodnyj-start-i-bandity/"><span class="st"></span>Холодный старт, исследование и бандиты</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/prodakshen-i-ab-testy/"><span class="st"></span>Рекомендации в продакшене: A/B-тесты и эксплуатация</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Генеративная эра: 2023–2026</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/semanticheskie-id-tiger/"><span class="st"></span>Семантические ID и генеративный retrieval: TIGER</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/generativnye-rekomendateli/"><span class="st"></span>Генеративные рекомендатели на масштабе: HSTU, OneRec и наследники</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/llm-v-rekomendaciyah/"><span class="st"></span>Большие языковые модели в рекомендациях</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/multitask-ranzhirovanie/"><span class="st"></span>Многозадачное ранжирование: MMoE, PLE, ESMM</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/priznaki-i-feature-store/"><span class="st"></span>Признаки для рекомендаций и feature store</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/protokol-oflajn-ocenki/"><span class="st"></span>Протокол офлайн-оценки и утечки</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/system-design-rekomendacij/"><span class="st"></span>System design: как спроектировать рекомендательную систему на собеседовании</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классический поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/bm25-invertirovannyj-indeks/"><span class="st"></span>BM25 и инвертированный индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ocenka-kachestva-poiska/"><span class="st"></span>Оценка качества поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/learning-to-rank/"><span class="st"></span>Обучение ранжированию</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ponimanie-zaprosa/"><span class="st"></span>Понимание запроса</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Нейросетевой поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span class="st"></span>Плотный и гибридный поиск</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/"><span class="st"></span>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span class="st"></span>Векторные индексы: HNSW, IVF, PQ</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в эпоху LLM</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/rag/"><span class="st"></span>RAG: поиск для языковых моделей</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/generativnyj-poisk/"><span class="st"></span>Генеративный поиск: модель как индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/agentnyj-poisk/"><span class="st"></span>Рассуждающий и агентный поиск: 2025–2026</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в продакшене</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/obuchenie-embedderov/"><span class="st"></span>Как обучают эмбеддеры для поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/poiskovye-dvizhki/"><span class="st"></span>Поисковые движки: Elasticsearch, OpenSearch, Qdrant, Vespa</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/ecommerce-poisk/"><span class="st"></span>Поиск в e-commerce</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/recsys-search/#m-postanovka-i-ocenka">Постановка и оценка</a></div>
+<h1 class="h1">Задача рекомендаций и данные</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 1</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/recsys-search/">Рекомендательные системы и поиск</a></div>
+  
+  <div class="grp s-recsys"><i></i>Постановка и оценка</div>
+  
+  
+  <a class="s-recsys cur" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/" aria-current="page"><span class="st"></span>Задача рекомендаций и данные</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span class="st"></span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классика: 1992–2012</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/nepersonalnye-i-kontentnye/"><span class="st"></span>Неперсонализированные и контентные рекомендации</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/kollaborativnaya-filtraciya-po-sosedyam/"><span class="st"></span>Коллаборативная фильтрация по соседям</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/matrichnye-razlozheniya-als/"><span class="st"></span>Матричные разложения и ALS</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassika-19922012/neyavnyj-fidbek-bpr/"><span class="st"></span>Неявный фидбэк: BPR, WARP и негативы</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Линейные и нейросетевые модели: 2011–2023</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/slim-i-ease/"><span class="st"></span>Линейные item-item модели: SLIM и EASE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/ctr-modeli/"><span class="st"></span>Модели CTR: от логрегрессии до DCN и DIN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/two-tower-ann/"><span class="st"></span>Нейросетевые рекомендации: two-tower, negative sampling, ANN</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/posledovatelnye-modeli/"><span class="st"></span>Последовательные модели: GRU4Rec, SASRec, BERT4Rec</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/lineynye-i-neyrosetevye-modeli-20112023/grafovye-modeli/"><span class="st"></span>Графовые модели: от случайных блужданий до LightGCN</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/kandidaty-i-ranzhirovanie/"><span class="st"></span>Двухстадийная схема: кандидаты → ранжирование</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/holodnyj-start-i-bandity/"><span class="st"></span>Холодный старт, исследование и бандиты</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom/prodakshen-i-ab-testy/"><span class="st"></span>Рекомендации в продакшене: A/B-тесты и эксплуатация</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Генеративная эра: 2023–2026</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/semanticheskie-id-tiger/"><span class="st"></span>Семантические ID и генеративный retrieval: TIGER</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/generativnye-rekomendateli/"><span class="st"></span>Генеративные рекомендатели на масштабе: HSTU, OneRec и наследники</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/generativnaya-era-20232026/llm-v-rekomendaciyah/"><span class="st"></span>Большие языковые модели в рекомендациях</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Рекомендательная система целиком</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/multitask-ranzhirovanie/"><span class="st"></span>Многозадачное ранжирование: MMoE, PLE, ESMM</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/priznaki-i-feature-store/"><span class="st"></span>Признаки для рекомендаций и feature store</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/protokol-oflajn-ocenki/"><span class="st"></span>Протокол офлайн-оценки и утечки</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/rekomendatelnaya-sistema-celikom-2/system-design-rekomendacij/"><span class="st"></span>System design: как спроектировать рекомендательную систему на собеседовании</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Классический поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/bm25-invertirovannyj-indeks/"><span class="st"></span>BM25 и инвертированный индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ocenka-kachestva-poiska/"><span class="st"></span>Оценка качества поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/learning-to-rank/"><span class="st"></span>Обучение ранжированию</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/klassicheskiy-poisk/ponimanie-zaprosa/"><span class="st"></span>Понимание запроса</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Нейросетевой поиск</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/plotnyj-i-gibridnyj-poisk/"><span class="st"></span>Плотный и гибридный поиск</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/nejrosetevoe-ranzhirovanie/"><span class="st"></span>Нейросетевое ранжирование: cross-encoder, ColBERT, SPLADE</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/neyrosetevoy-poisk/vektornye-indeksy/"><span class="st"></span>Векторные индексы: HNSW, IVF, PQ</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в эпоху LLM</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/rag/"><span class="st"></span>RAG: поиск для языковых моделей</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/generativnyj-poisk/"><span class="st"></span>Генеративный поиск: модель как индекс</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-epohu-llm/agentnyj-poisk/"><span class="st"></span>Рассуждающий и агентный поиск: 2025–2026</a>
+  
+  
+  
+  <div class="grp s-recsys"><i></i>Поиск в продакшене</div>
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/obuchenie-embedderov/"><span class="st"></span>Как обучают эмбеддеры для поиска</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/poiskovye-dvizhki/"><span class="st"></span>Поисковые движки: Elasticsearch, OpenSearch, Qdrant, Vespa</a>
+  
+  
+  
+  <a class="s-recsys" href="/openfamcs-demo/courses/recsys-search/poisk-v-prodakshene/ecommerce-poisk/"><span class="st"></span>Поиск в e-commerce</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/" aria-current="step" title="1. Задача рекомендаций и данные" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Задача рекомендаций и данные</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Рекомендательные системы</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>15&nbsp;мин</span></div>
+    <h3 class="h3">Задача рекомендаций и данные</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/recsys/zadacha-i-dannye/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Рекомендательная система отвечает на вопрос: какие объекты из каталога показать конкретному человеку прямо сейчас, чтобы он с ними провзаимодействовал — купил, посмотрел, дослушал. Каталог огромный (миллионы товаров, треков, статей), а места на экране — десяток позиций. Поэтому рекомендации — это всегда задача <strong>ранжирования</strong>: из множества объектов <span class="tex">I</span> для пользователя <span class="tex">u</span> выбрать упорядоченный список длины <span class="tex">k</span>.</p>
+<h2 id="карта-раздела-от-tapestry-до-генеративных-моделей">Карта раздела: от Tapestry до генеративных моделей</h2>
+<p>Раздел устроен как история, в которой каждый метод чинит слабое место предыдущего.</p>
+<ul>
+<li><strong>1992–1994.</strong> Система Tapestry (Goldberg et al., Xerox PARC, 1992) ввела термин <em>collaborative filtering</em>: письма фильтруются по аннотациям коллег. GroupLens (Resnick et al., 1994) автоматизировала идею для новостей Usenet — «похожие пользователи» считались по оценкам. Об этом — в статье про <a href="/openfamcs-demo/handbook/recsys/kollaborativnaya-filtraciya-po-sosedyam/" rel="noopener noreferrer nofollow">соседские методы</a>. Ступенью ниже стоят <a href="/openfamcs-demo/handbook/recsys/nepersonalnye-i-kontentnye/" rel="noopener noreferrer nofollow">неперсонализированные и контентные</a> рекомендации — бейзлайн для всего остального.</li>
+<li><strong>2001–2003.</strong> Item-based CF (Sarwar et al., 2001) и item-to-item Amazon (Linden, Smith, York, 2003) сделали соседей масштабируемыми: сходства считаются офлайн между товарами, а не онлайн между миллионами людей.</li>
+<li><strong>2006–2009. Netflix Prize.</strong> Конкурс на улучшение RMSE на 10% разогнал матричные разложения: FunkSVD, смещения, SVD++, timeSVD++ — см. <a href="/openfamcs-demo/handbook/recsys/matrichnye-razlozheniya-als/" rel="noopener noreferrer nofollow">матричные разложения и ALS</a>. Победивший ансамбль в прод так и не пошёл: Netflix внедрил две модели из промежуточного приза 2007 года, а к финалу уже переходил на стриминг, где вместо оценок — неявные сигналы.</li>
+<li><strong>2008–2016.</strong> Неявный фидбэк становится основным: iALS (2008), BPR (2009), WARP (2011), эмбеддинги из сессий (prod2vec, item2vec) — <a href="/openfamcs-demo/handbook/recsys/neyavnyj-fidbek-bpr/" rel="noopener noreferrer nofollow">статья про неявный фидбэк</a>. Линейные модели <a href="/openfamcs-demo/handbook/recsys/slim-i-ease/" rel="noopener noreferrer nofollow">SLIM и EASE</a> (2011, 2019) остаются сильными бейзлайнами до сих пор.</li>
+<li><strong>2016–2020.</strong> Нейросети: <a href="/openfamcs-demo/handbook/recsys/ctr-modeli/" rel="noopener noreferrer nofollow">CTR-модели</a> для ранжирования, <a href="/openfamcs-demo/handbook/recsys/two-tower-ann/" rel="noopener noreferrer nofollow">двухбашенные модели</a> и YouTube DNN (2016) для отбора кандидатов, <a href="/openfamcs-demo/handbook/recsys/posledovatelnye-modeli/" rel="noopener noreferrer nofollow">последовательные модели</a> (GRU4Rec, SASRec, BERT4Rec), <a href="/openfamcs-demo/handbook/recsys/grafovye-modeli/" rel="noopener noreferrer nofollow">графовые модели</a> от случайных блужданий до LightGCN.</li>
+<li><strong>Система целиком.</strong> <a href="/openfamcs-demo/handbook/recsys/kandidaty-i-ranzhirovanie/" rel="noopener noreferrer nofollow">Двухстадийная схема</a> «кандидаты → ранжирование», <a href="/openfamcs-demo/handbook/recsys/holodnyj-start-i-bandity/" rel="noopener noreferrer nofollow">холодный старт и бандиты</a>, <a href="/openfamcs-demo/handbook/recsys/prodakshen-i-ab-testy/" rel="noopener noreferrer nofollow">продакшен и A/B-тесты</a>.</li>
+<li><strong>2023–2026.</strong> Генеративные рекомендации: объекты кодируются <a href="/openfamcs-demo/handbook/recsys/semanticheskie-id-tiger/" rel="noopener noreferrer nofollow">семантическими ID</a>, а следующий объект порождается авторегрессионно (TIGER, Rajput et al., 2023); трансформеры масштабируют на логах по образцу языковых моделей (<a href="/openfamcs-demo/handbook/recsys/generativnye-rekomendateli/" rel="noopener noreferrer nofollow">HSTU и наследники</a>, Zhai et al., 2024); отдельная ветка — <a href="/openfamcs-demo/handbook/recsys/llm-v-rekomendaciyah/" rel="noopener noreferrer nofollow">LLM в рекомендациях</a>.</li>
+</ul>
+<p>Метрики и методология оценки — в <a href="/openfamcs-demo/handbook/recsys/oflajn-metriki/" rel="noopener noreferrer nofollow">следующей статье</a>.</p>
+<h2 id="постановки-задачи">Постановки задачи</h2>
+<p>«Рекомендации» — это несколько разных задач с разными входом, выходом и метриками; путаница между ними — частая причина невоспроизводимых сравнений.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Постановка</th>
+<th>Что предсказываем</th>
+<th>Метрика</th>
+<th>Где в разделе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rating prediction</td>
+<td>оценку <span class="tex">\hat r_{ui}</span> для пары</td>
+<td>RMSE, MAE</td>
+<td><a href="/openfamcs-demo/handbook/recsys/matrichnye-razlozheniya-als/" rel="noopener noreferrer nofollow">ALS и разложения</a></td>
+</tr>
+<tr>
+<td>Top-N</td>
+<td>упорядоченный список из <span class="tex">k</span> объектов для <span class="tex">u</span> по всей истории</td>
+<td>Recall@k, NDCG@k</td>
+<td><a href="/openfamcs-demo/handbook/recsys/matrichnye-razlozheniya-als/" rel="noopener noreferrer nofollow">ALS</a>, <a href="/openfamcs-demo/handbook/recsys/slim-i-ease/" rel="noopener noreferrer nofollow">EASE</a></td>
+</tr>
+<tr>
+<td>Next-item</td>
+<td>следующий объект <span class="tex">i_{t+1}</span> по упорядоченной истории</td>
+<td>HitRate/NDCG при глобальном временном сплите</td>
+<td><a href="/openfamcs-demo/handbook/recsys/posledovatelnye-modeli/" rel="noopener noreferrer nofollow">последовательные модели</a></td>
+</tr>
+<tr>
+<td>CTR/CVR prediction</td>
+<td><span class="tex">P(y=1\mid u,i,\text{контекст})</span> для показанного объекта</td>
+<td>log-loss, AUC, GAUC, калибровка</td>
+<td><a href="/openfamcs-demo/handbook/recsys/ctr-modeli/" rel="noopener noreferrer nofollow">CTR-модели</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rating prediction — наследие Netflix Prize; в продуктах с неявным сигналом почти не встречается. Top-N и next-item решают одну продуктовую задачу, но отвечают на разные вопросы: «что вообще подойдёт» и «что дальше». CTR-модель ранжирует уже собранных кандидатов и работает с контекстом показа.</p>
+<h2 id="публичные-датасеты">Публичные датасеты</h2>
+<p>Для обучения и сравнений используют несколько стандартных наборов, у каждого свои особенности.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Датасет</th>
+<th>Что внутри</th>
+<th>Масштаб</th>
+<th>Особенности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MovieLens (Harper &amp; Konstan, 2015)</td>
+<td>явные оценки фильмов 1–5 (с версии 10M — с шагом 0,5)</td>
+<td>от 100 тыс. (100K) до 32 млн (32M) оценок; популярны 1M и 20M</td>
+<td>чистый, но явный фидбэк; при бинаризации ведёт себя как неявный; де-факто стандарт учебных экспериментов</td>
+</tr>
+<tr>
+<td>Netflix Prize (2006)</td>
+<td>оценки 1–5 с датой</td>
+<td>~100 млн оценок, ~480 тыс. пользователей, ~17,8 тыс. фильмов</td>
+<td>после работы о деанонимизации (Narayanan &amp; Shmatikov, 2008) и иска Netflix прекратил распространять данные; встречается в основном в статьях тех лет</td>
+</tr>
+<tr>
+<td>Amazon Reviews (McAuley et al.; версия 2023)</td>
+<td>отзывы, оценки, метаданные товаров</td>
+<td>сотни миллионов отзывов по десяткам категорий</td>
+<td>есть тексты и метаданные — удобно для контентных и мультимодальных моделей</td>
+</tr>
+<tr>
+<td>Yambda (Яндекс Музыка, 2025)</td>
+<td>прослушивания, лайки/дизлайки, unlike, аудио-эмбеддинги</td>
+<td>~4,8 млрд событий</td>
+<td>неявный фидбэк в индустриальном масштабе, есть версии 50M и 500M; флаг <code>is_organic</code> отделяет события, пришедшие из рекомендаций; хорош для бенчмарка по времени</td>
+</tr>
+</tbody>
+</table></div>
+<p>Практические замечания. MovieLens — это явные оценки, и результаты на нём плохо переносятся на ленты и музыку, где доминирует неявный сигнал. На публичных наборах обычно нет контекста и позиции показа, поэтому эффекты смещений из раздела ниже в них не измерить. Yambda ценен тем, что сплит делается по глобальному времени (последние дни — тест), как в проде, а не по случайным событиям. Обсуждение бенчмарка есть в <a href="https://youtu.be/q55mPzvw-AM" rel="noopener noreferrer nofollow">семинаре DeepRecSys</a>.</p>
+<h2 id="матрица-взаимодействий">Матрица взаимодействий</h2>
+<p>Базовая структура данных — матрица <span class="tex">R \in \mathbb{R}^{|U| \times |I|}</span>, где строки — пользователи, столбцы — объекты, а в ячейке <span class="tex">r_{ui}</span> записан сигнал о взаимодействии. Матрица чудовищно разреженная: в типичном e-commerce заполнено меньше <span class="tex">0{,}1\%</span> ячеек. Хранить её нужно в разреженном формате (CSR/COO), а не как плотный массив:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> scipy.sparse <span class="tok-k">as</span> sp
+
+<span class="tok-c"># users, items — целочисленные индексы, weights — сила сигнала</span>
+R <span class="tok-p">=</span> sp<span class="tok-p">.</span>csr_matrix<span class="tok-p">(</span><span class="tok-p">(</span>weights<span class="tok-p">,</span> <span class="tok-p">(</span>users<span class="tok-p">,</span> items<span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">,</span> shape<span class="tok-p">=</span><span class="tok-p">(</span>n_users<span class="tok-p">,</span> n_items<span class="tok-p">)</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">плотность: </span><span class="tok-s">{</span>R<span class="tok-p">.</span>nnz <span class="tok-p">/</span> <span class="tok-p">(</span>n_users <span class="tok-p">*</span> n_items<span class="tok-p">)</span><span class="tok-s">:</span><span class="tok-s">.5%</span><span class="tok-s">}</span><span class="tok-s">"</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Помимо матрицы, почти всегда есть <strong>контекст</strong> (время, устройство, страница, позиция в выдаче) и <strong>признаки</strong> пользователей и объектов (категория, цена, текст описания, возраст аккаунта). Чисто коллаборативные методы смотрят только на <span class="tex">R</span>, контентные — на признаки, гибридные используют и то и другое.</p>
+<h2 id="явный-и-неявный-фидбэк">Явный и неявный фидбэк</h2>
+<p><strong>Явный фидбэк</strong> (explicit) — пользователь сам сообщил своё отношение: оценка фильму от 1 до 5, лайк или дизлайк, отзыв. Такой сигнал понятен по смыслу, но его мало: оценки ставит небольшая доля людей, и ставят их чаще под впечатлением — очень хорошим или очень плохим.</p>
+<p><strong>Неявный фидбэк</strong> (implicit) — то, что мы наблюдаем из поведения: клики, просмотры карточки, добавления в корзину, покупки, время прослушивания. Его на порядки больше, но у него три особенности, которые надо держать в голове:</p>
+<ol>
+<li><strong>Нет отрицательных примеров.</strong> Отсутствие клика не значит «не понравилось» — человек мог просто не увидеть объект. Ноль в матрице — это смесь «не интересно» и «не знаю».</li>
+<li><strong>Сигнал зашумлён.</strong> Клик бывает случайным, а покупка подарка ничего не говорит о вкусах покупателя.</li>
+<li><strong>Сигналы разной силы.</strong> Покупка весит больше, чем просмотр; прослушанный до конца трек — больше, чем пропущенный через три секунды. На практике события переводят в веса, например <span class="tex">w = 1</span> за просмотр, <span class="tex">w = 5</span> за корзину, <span class="tex">w = 20</span> за покупку, и подбирают веса по валидации.</li>
+</ol>
+<p>Удобно разделять <strong>предпочтение</strong> <span class="tex">p_{ui} = [r_{ui} &gt; 0]</span> (было ли взаимодействие) и <strong>уверенность</strong> <span class="tex">c_{ui} = 1 + \alpha r_{ui}</span> (насколько мы верим в это предпочтение). На этой идее построен неявный ALS — о нём в статье про матричные разложения.</p>
+<h2 id="лог-показов">Лог показов</h2>
+<p>Главная структура данных боевой системы — не матрица <span class="tex">R</span>, а <strong>лог показов</strong> (impressions log): строка на каждый показ с полями <code>user_id</code>, <code>item_id</code>, <code>ts</code>, поверхность, <strong>позиция</strong>, источник кандидата, версия модели и исход (клик, добавление в корзину, покупка, досмотр). Матрица <span class="tex">R</span> — агрегат этого лога.</p>
+<ul>
+<li><strong>Негативы.</strong> Объект, который <em>показали, но не кликнули</em>, — гораздо более честный негатив, чем случайный ноль в <span class="tex">R</span>: пользователь хотя бы мог его заметить. Это всё ещё шумный сигнал (могли не доскроллить, закрыть выдачу), но именно такие пары нужны CTR-моделям и обучению ранжирования.</li>
+<li><strong>Смещения.</strong> Позиция и источник кандидата в логе позволяют учитывать position bias и считать, что именно система решила показать; без них ничего из этого не восстановить.</li>
+<li><strong>Только клики.</strong> Если логировались лишь позитивные события, негативы можно лишь сэмплировать (см. <a href="/openfamcs-demo/handbook/recsys/neyavnyj-fidbek-bpr/" rel="noopener noreferrer nofollow">BPR</a>), а какая часть каталога вообще попадала в выдачу, неизвестно.</li>
+</ul>
+<p>Поэтому логирование показов с позицией — требование к платформе, а не оптимизация: исправить его постфактум нельзя.</p>
+<h2 id="смещения-в-данных">Смещения в данных</h2>
+<p>Логи собраны не в вакууме: пользователь видел то, что ему показала прошлая версия системы. Отсюда:</p>
+<ul>
+<li><strong>position bias</strong> — первые позиции кликают чаще независимо от качества;</li>
+<li><strong>popularity bias</strong> — популярные объекты собирают больше сигнала, модель рекомендует их ещё чаще, и разрыв растёт (петля обратной связи);</li>
+<li><strong>selection bias</strong> — у объектов, которые никогда не показывались, нет шанса получить взаимодействия.</li>
+</ul>
+<p>Полностью убрать эти эффекты из офлайн-данных нельзя, но их важно помнить при обучении (например, понижать вес популярных объектов в негативном сэмплинге) и при оценке (смотреть не только на точность, но и на покрытие каталога).</p>
+<h2 id="холодный-старт">Холодный старт</h2>
+<p>Коллаборативные методы опираются на историю, а её у новых пользователей, новых объектов и новой системы нет. Суть решений: для нового пользователя — популярное в его контексте и онбординг, для нового объекта — контентные признаки и принудительное исследование (exploration), для новой системы — правила и сбор данных. Подробности и алгоритмы (в том числе бандиты) — в статье <a href="/openfamcs-demo/handbook/recsys/holodnyj-start-i-bandity/" rel="noopener noreferrer nofollow">Холодный старт и бандиты</a>.</p>
+<h2 id="что-считать-успехом">Что считать успехом</h2>
+<p>Офлайн-метрики (Precision@k, NDCG и другие) показывают, насколько хорошо модель восстанавливает отложенные взаимодействия. Но бизнес интересует другое: выручка, удержание, время в продукте. Связь между ними неочевидна, поэтому финальное решение принимают по <strong>A/B-тесту</strong>, а офлайн-оценка служит фильтром: какие модели вообще стоит туда пускать. Об офлайн-метриках и правильной валидации — в следующей статье.</p>
+<h2 id="бейзлайны-которые-надо-побить">Бейзлайны, которые надо побить</h2>
+<p>Прежде чем обучать что-то сложное, посчитайте простые решения: популярное за последнее окно, популярное в сегменте, «с этим покупают», повторные покупки. Они удивительно сильны. Разбор — в статье <a href="/openfamcs-demo/handbook/recsys/nepersonalnye-i-kontentnye/" rel="noopener noreferrer nofollow">Неперсонализированные и контентные рекомендации</a>.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> pandas <span class="tok-k">as</span> pd
+
+recent <span class="tok-p">=</span> events<span class="tok-p">[</span>events<span class="tok-p">.</span>ts <span class="tok-p">&gt;</span><span class="tok-p">=</span> events<span class="tok-p">.</span>ts<span class="tok-p">.</span>max<span class="tok-p">(</span><span class="tok-p">)</span> <span class="tok-p">-</span> pd<span class="tok-p">.</span>Timedelta<span class="tok-p">(</span>days<span class="tok-p">=</span><span class="tok-n">7</span><span class="tok-p">)</span><span class="tok-p">]</span>
+top <span class="tok-p">=</span> recent<span class="tok-p">.</span>item_id<span class="tok-p">.</span>value_counts<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">.</span>index<span class="tok-p">[</span><span class="tok-p">:</span><span class="tok-n">10</span><span class="tok-p">]</span><span class="tok-p">.</span>tolist<span class="tok-p">(</span><span class="tok-p">)</span>   <span class="tok-c"># бейзлайн «популярное за неделю»</span>
+</code></pre></div>
+<p>Если модель не обгоняет «популярное за неделю» на честной валидации по времени, сначала проверьте данные и схему оценки (утечки, сплит, маскирование просмотренного, фильтры). Если с ними всё в порядке, возможно, в этом домене свежесть и тренды доминируют над персональными вкусами (новости, акции, сезонная розница) — тогда популярность должна стать признаком модели и отдельным источником кандидатов, а не только бейзлайном.</p>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Случайный сплит вместо глобального временного: модель видит будущую популярность, метрики завышены, порядок моделей может быть другим.</li>
+<li>Ноль в <span class="tex">R</span> принимается за «не понравилось»; на деле это смесь «не интересно» и «не видел».</li>
+<li>Не логируются показы и позиции: негативы и смещения потом не восстановить.</li>
+<li>Сравнение с слабым бейзлайном: популярное за неделю и «с этим покупают» часто сильнее, чем кажется.</li>
+<li>Оценка по пользователям, которых нет в обучении, без отдельного учёта холодного старта.</li>
+<li>На собеседовании: чем неявный фидбэк отличается от явного и почему нули в матрице — не негативы?</li>
+<li>На собеседовании: как собрать офлайн-оценку, чтобы она повторяла прод (временной сплит, окно теста, холодные пользователи)?</li>
+<li>На собеседовании: модель не бьёт «популярное за неделю» — что проверяете и в каком порядке?</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Почему нельзя считать нулевую ячейку неявной матрицы негативным примером?</summary>
+<p>Ноль означает «нет взаимодействия» и смешивает «не интересно» с «не знаю, что это есть»: объект мог просто не попасть в выдачу. Поэтому для обучения нужны либо веса уверенности, как в iALS, либо осознанный выбор негативов, как в BPR.</p>
+</details>
+<details class="callout md details"><summary>Что произойдёт с оценкой, если разбить события на train и test случайно, а не по времени?</summary>
+<p>Модель обучится на событиях, которые произошли позже тестовых, и увидит будущую популярность объектов. Метрики окажутся завышенными, а порядок моделей может поменяться по сравнению с реальным продом.</p>
+</details>
+<details class="callout md details"><summary>Чем top-N отличается от next-item prediction?</summary>
+<p>Top-N строит список по всей истории пользователя как множеству и оценивается по отложенным взаимодействиям; next-item использует порядок событий и предсказывает следующий объект, а тест обычно строится по глобальному времени. Это разные вопросы: «что подойдёт» и «что будет дальше».</p>
+</details>
+<details class="callout md details"><summary>Зачем логировать показы, а не только клики?</summary>
+<p>Показанный, но не кликнутый объект — более честный негатив, чем случайный ноль. Позиция и источник кандидата в логе нужны, чтобы учитывать position bias и обучать CTR-модели; восстановить это из одних кликов нельзя.</p>
+</details>
+<details class="callout md details"><summary>Модель не обгоняет «популярное за неделю». Что проверить?</summary>
+<p>Сначала данные и схему оценки: утечки, временной сплит, маскирование просмотренного. Если они чистые, в домене могут доминировать свежесть и тренды (новости, акции, сезонная розница) — тогда популярность надо сделать признаком и источником кандидатов.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li>Goldberg D., Nichols D., Oki B., Terry D. <em>Using collaborative filtering to weave an information tapestry</em>, CACM, 1992 — https://doi.org/10.1145/138859.138867</li>
+<li>Resnick P. et al. <em>GroupLens: An open architecture for collaborative filtering of netnews</em>, CSCW, 1994 — https://doi.org/10.1145/192844.192905</li>
+<li>Harper F.M., Konstan J.A. <em>The MovieLens Datasets: History and Context</em>, ACM TiiS, 2015 — https://doi.org/10.1145/2827872</li>
+<li>Ploshkin A. et al. <em>Yambda-5B — A Large-Scale Multi-modal Dataset for Ranking And Retrieval</em>, 2025 — https://arxiv.org/abs/2505.22238 (датасет: https://huggingface.co/datasets/yandex/yambda)</li>
+<li>Hou Y. et al. <em>Bridging Language and Items for Retrieval and Recommendation</em> (Amazon Reviews 2023), 2024 — https://arxiv.org/abs/2403.03952</li>
+<li>Лекции DeepRecSys: введение — https://youtu.be/bIc58LpxLrs; мини-курс MTS «Your First Recommendation System», часть 1 — https://youtu.be/M65RLMfEsaM; Учебник по ML от ШАД Яндекса, глава 9 «Рекомендательные системы» — https://contest.yandex.ru/tracks/ml/recommender-systems/introduction-to-recommender-systems</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/zadacha-i-dannye/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <span></span>
+        <a href="/openfamcs-demo/courses/recsys-search/postanovka-i-ocenka/oflajn-metriki/"><span>Дальше</span>Офлайн-метрики: Precision@k, Recall@k, MAP, NDCG</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

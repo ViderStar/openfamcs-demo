@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практика: иерархии, прерывистый спрос, аномалии и продакшен — NLP, LLM и временные ряды · OPEN FAMCS</title>
+<meta name="description" content="Практика: иерархии, прерывистый спрос, аномалии и продакшен: урок бесплатного курса «NLP, LLM и временные ряды» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/nlp-ts/ts/praktika-prognozirovaniya/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/nlp-ts/ts/praktika-prognozirovaniya/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "jXShC1qF5YP41c6L1cwDy7LKkkUeoO7lklHchGCeAsrEhrEQ6g1bB4Baku4IL3oR"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/nlp-ts/ts/praktika-prognozirovaniya/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-nlp">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/nlp-ts/">NLP, LLM и временные ряды</a></div>
+  
+  <div class="grp s-nlp"><i></i>NLP и большие языковые модели</div>
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/tokenizaciya-i-embeddingi/"><span class="st"></span>Токенизация и эмбеддинги слов</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/predobuchenie-bert-gpt/"><span class="st"></span>Предобучение: BERT, GPT и что между ними</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/generaciya-teksta/"><span class="st"></span>Генерация: декодирование и сэмплирование</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/doobuchenie-lora/"><span class="st"></span>Дообучение LLM: от полного fine-tuning до LoRA</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/ocenka-i-inferens-llm/"><span class="st"></span>Оценка и инференс LLM</a>
+  
+  
+  
+  <div class="grp s-nlp"><i></i>Временные ряды</div>
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/postanovka-i-validaciya/"><span class="st"></span>Прогнозирование: постановка, бейзлайны, валидация</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/ets-i-arima/"><span class="st"></span>Классика: экспоненциальное сглаживание и ARIMA</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/busting-na-lagah/"><span class="st"></span>Бустинг на лагах и признаки для рядов</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/nejroseti-dlya-ryadov/"><span class="st"></span>Нейросети и фундаментальные модели для рядов</a>
+  
+  
+  
+  <a class="s-nlp cur" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/" aria-current="page"><span class="st"></span>Практика: иерархии, прерывистый спрос, аномалии и продакшен</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/nlp-ts/">NLP, LLM и временные ряды</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/nlp-ts/#m-ts">Временные ряды</a></div>
+<h1 class="h1">Практика: иерархии, прерывистый спрос, аномалии и продакшен</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 10</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/nlp-ts/">NLP, LLM и временные ряды</a></div>
+  
+  <div class="grp s-nlp"><i></i>NLP и большие языковые модели</div>
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/tokenizaciya-i-embeddingi/"><span class="st"></span>Токенизация и эмбеддинги слов</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/predobuchenie-bert-gpt/"><span class="st"></span>Предобучение: BERT, GPT и что между ними</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/generaciya-teksta/"><span class="st"></span>Генерация: декодирование и сэмплирование</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/doobuchenie-lora/"><span class="st"></span>Дообучение LLM: от полного fine-tuning до LoRA</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/nlp/ocenka-i-inferens-llm/"><span class="st"></span>Оценка и инференс LLM</a>
+  
+  
+  
+  <div class="grp s-nlp"><i></i>Временные ряды</div>
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/postanovka-i-validaciya/"><span class="st"></span>Прогнозирование: постановка, бейзлайны, валидация</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/ets-i-arima/"><span class="st"></span>Классика: экспоненциальное сглаживание и ARIMA</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/busting-na-lagah/"><span class="st"></span>Бустинг на лагах и признаки для рядов</a>
+  
+  
+  
+  <a class="s-nlp" href="/openfamcs-demo/courses/nlp-ts/ts/nejroseti-dlya-ryadov/"><span class="st"></span>Нейросети и фундаментальные модели для рядов</a>
+  
+  
+  
+  <a class="s-nlp cur" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/" aria-current="page"><span class="st"></span>Практика: иерархии, прерывистый спрос, аномалии и продакшен</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/" title="1. Практика: иерархии, прерывистый спрос, аномалии и продакшен" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/step-3/" aria-current="step" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Проверка 2</h2>
+        <form id="qz-456" class="quiz qz" method="post" action="/openfamcs-demo/steps/456/answer/" hx-post="/openfamcs-demo/steps/456/answer/" hx-target="this" hx-swap="outerHTML">
+  <input type="hidden" name="csrfmiddlewaretoken" value="jXShC1qF5YP41c6L1cwDy7LKkkUeoO7lklHchGCeAsrEhrEQ6g1bB4Baku4IL3oR">
+  <div class="qz-q">Спрос за срок поставки приближённо <span class="tex">\mathcal N(100,\,15^2)</span>, нужен уровень обслуживания 0,95 (квантиль стандартного нормального 1,645). Чему равен страховой запас?</div>
+  <fieldset>
+    <legend class="visually-hidden">Один верный ответ</legend>
+    
+    <label class="opt "><input type="radio" name="option" value="0"><span class="k">A</span><span>15,0</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="1"><span class="k">B</span><span>32,9</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="2"><span class="k">C</span><span>124,7</span></label>
+    
+    <label class="opt "><input type="radio" name="option" value="3"><span class="k">D</span><span>24,7</span></label>
+    
+  </fieldset>
+  
+  <div class="qz-f"><a class="btn btn-primary" href="/openfamcs-demo/accounts/login/?next=/courses/nlp-ts/ts/praktika-prognozirovaniya/%3Fstep%3D3">Войти и&nbsp;ответить</a></div>
+  
+</form>
+
+
+        <div class="stage-f" id="stage-f">
+  <a class="btn btn-ghost" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/step-2/" data-step-prev aria-label="Предыдущий шаг"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg></a>
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/nlp-ts/ts/praktika-prognozirovaniya/%3Fstep%3D3">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/nlp-ts/ts/praktika-prognozirovaniya/step-4/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/nlp-ts/ts/nejroseti-dlya-ryadov/"><span>Назад</span>Нейросети и фундаментальные модели для рядов</a>
+        
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

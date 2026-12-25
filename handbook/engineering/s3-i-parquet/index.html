@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 и Parquet: где лежат данные · OPEN FAMCS</title>
+<meta name="description" content="Пока данные помещаются в один CSV рядом с ноутбуком, о хранении можно не думать. Потом таблица перестаёт влезать в память, к ней приходит второй человек, а обучение переезжает на другую машину. В ML …">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/handbook/engineering/s3-i-parquet/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/handbook/engineering/s3-i-parquet/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"S3 и Parquet: где лежат данные","description":"Пока данные помещаются в один CSV рядом с ноутбуком, о хранении можно не думать. Потом таблица перестаёт влезать в память, к ней приходит второй человек, а обучение переезжает на другую машину. В ML это почти всегда заканчивается одинаково: файлы лежат в объектном хранилище (S3), а таблицы внутри","url":"https://openfamcs.by/handbook/engineering/s3-i-parquet/","inLanguage":"ru","dateModified":"2026-12-25T07:51:33.108059+00:00","publisher":{"@type":"EducationalOrganization","@id":"https://openfamcs.by/#org","name":"OPEN FAMCS","url":"https://openfamcs.by/","logo":"https://openfamcs.by/static/brand/logo/favicon.svg","description":"Независимый образовательный проект выпускников ФПМИ БГУ: бесплатные курсы по машинному обучению и IT.","areaServed":"BY"},"articleSection":"Инженерия: от ноутбука до сервиса","author":[{"@type":"Person","name":"Артем Лебедевич"}]}</script>
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/handbook/handbook.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/handbook/handbook.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "z0eC4xSHBOTlmPO8GXAgIV9PI6Lup1KBAo3xJc4g6ivVC4mdL15OLSZfIgVYMg17"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" aria-current="page">Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/handbook/engineering/s3-i-parquet/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container hb-page hb-tone">
+  <div class="hb-readbar" aria-hidden="true"><i></i></div>
+  <div class="hb">
+    <aside class="hb-nav" aria-label="Статьи раздела">
+      
+<form class="hb-search" action="/openfamcs-demo/handbook/search/" method="get" role="search">
+  <svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-search"/></svg>
+  <input class="input" type="search" name="q" value="" placeholder="Поиск по конспектам" aria-label="Поиск по конспектам" autocomplete="off" maxlength="120"
+    hx-get="/openfamcs-demo/handbook/search/" hx-trigger="input changed delay:250ms, search" hx-target="#hb-nav-results" hx-sync="this:replace">
+</form>
+
+      <div id="hb-nav-results" class="hb-nav-results" aria-live="polite"></div>
+      <a class="grp" href="/openfamcs-demo/handbook/engineering/">ML-платформа</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/ml-sandbox/">ML Sandbox: своя ML-платформа за вечер</a>
+      
+      <a class="cur" href="/openfamcs-demo/handbook/engineering/s3-i-parquet/" aria-current="page">S3 и Parquet: где лежат данные</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/airflow/">Airflow: расписание, повторы и пересчёт прошлого</a>
+      
+      <a class="" href="/openfamcs-demo/handbook/engineering/reestr-modelej/">Реестр моделей: выкатить, откатить и найти, откуда взялась</a>
+      
+    </aside>
+
+    <article class="hb-main">
+      <nav class="crumbs" aria-label="Навигация"><a href="/openfamcs-demo/handbook/">Конспекты</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/handbook/engineering/">Инженерия: от ноутбука до сервиса</a></nav>
+      <h1 class="h1">S3 и Parquet: где лежат данные</h1>
+      <div class="hb-meta">
+        
+        
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>11&nbsp;мин</span>
+        <span class="hb-authors"><span class="avatar sm" title="Артем Лебедевич">АЛ</span>Артем Лебедевич</span>
+        <span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-edit"/></svg>25 декабря 2026</span>
+        
+        
+      </div>
+
+      
+      <details class="hb-mtoc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-list"/></svg>Содержание<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+        <a class="l2" href="#объект-это-не-файл">Объект — это не файл</a><a class="l2" href="#почему-parquet-а-не-csv">Почему Parquet, а не CSV</a><a class="l2" href="#порядок-строк-решает">Порядок строк решает</a><a class="l2" href="#разделы">Разделы</a><a class="l2" href="#запрос-без-загрузки">Запрос без загрузки</a><a class="l2" href="#ключи-и-доступ">Ключи и доступ</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+      </details>
+      
+
+      <div class="prose"><p>Пока данные помещаются в один CSV рядом с ноутбуком, о хранении можно не думать. Потом таблица перестаёт влезать в память, к ней приходит второй человек, а обучение переезжает на другую машину. В ML это почти всегда заканчивается одинаково: файлы лежат в <strong>объектном хранилище</strong> (S3), а таблицы внутри них записаны в <strong>Parquet</strong>. В этой главе разберём, как из таблицы, которая в CSV занимает 85 МБ, достать цены за один день, скачав 0,2 МБ, и когда это перестаёт работать.</p>
+<p>Все примеры запускаются в <a href="/openfamcs-demo/handbook/engineering/ml-sandbox/" rel="noopener noreferrer nofollow">ML Sandbox</a>. Откройте Python внутри контейнера, адрес хранилища и ключи там уже есть в окружении:</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>docker compose <span class="tok-f">exec</span> -w /opt/airflow airflow /opt/jobs/bin/python
+</code></pre></div>
+<h2 id="объект-это-не-файл">Объект — это не файл</h2>
+<p>В S3 есть <strong>бакеты</strong>, в бакетах — <strong>объекты</strong>, у каждого объекта есть <strong>ключ</strong>. Папок нет: <code>sales/2020/july.parquet</code> — один длинный ключ, а слеш в нём просто символ. Веб-интерфейсы рисуют папки, потому что так привычнее.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> os
+<span class="tok-k">import</span> boto3
+
+s3 <span class="tok-p">=</span> boto3<span class="tok-p">.</span>client<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">s3</span><span class="tok-s">"</span><span class="tok-p">,</span> endpoint_url<span class="tok-p">=</span>os<span class="tok-p">.</span>environ<span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">S3_ENDPOINT</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">)</span>
+
+s3<span class="tok-p">.</span>put_object<span class="tok-p">(</span>Bucket<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">runs</span><span class="tok-s">"</span><span class="tok-p">,</span> Key<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">demo/hello.txt</span><span class="tok-s">"</span><span class="tok-p">,</span> Body<span class="tok-p">=</span><span class="tok-s">b</span><span class="tok-s">"</span><span class="tok-s">hello</span><span class="tok-s">"</span><span class="tok-p">)</span>
+s3<span class="tok-p">.</span>put_object<span class="tok-p">(</span>Bucket<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">runs</span><span class="tok-s">"</span><span class="tok-p">,</span> Key<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">demo/hello.txt</span><span class="tok-s">"</span><span class="tok-p">,</span> Body<span class="tok-p">=</span><span class="tok-s">b</span><span class="tok-s">"</span><span class="tok-s">bye</span><span class="tok-s">"</span><span class="tok-p">)</span>
+
+s3<span class="tok-p">.</span>get_object<span class="tok-p">(</span>Bucket<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">runs</span><span class="tok-s">"</span><span class="tok-p">,</span> Key<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">demo/hello.txt</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">Body</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">.</span>read<span class="tok-p">(</span><span class="tok-p">)</span>   <span class="tok-c"># b'bye'</span>
+s3<span class="tok-p">.</span>get_object<span class="tok-p">(</span>Bucket<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">runs</span><span class="tok-s">"</span><span class="tok-p">,</span> Key<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">demo/hello.txt</span><span class="tok-s">"</span><span class="tok-p">,</span> Range<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">bytes=0-1</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">Body</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">.</span>read<span class="tok-p">(</span><span class="tok-p">)</span>   <span class="tok-c"># b'by'</span>
+</code></pre></div>
+<p>Отсюда видно главное отличие от диска.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Диск</th>
+<th>Обычный бакет S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прочитать кусок</td>
+<td>можно</td>
+<td>можно: заголовок <code>Range</code></td>
+</tr>
+<tr>
+<td>Дописать в конец</td>
+<td>можно</td>
+<td>нельзя, объект записывают целиком</td>
+</tr>
+<tr>
+<td>Переименовать</td>
+<td>мгновенно</td>
+<td>копия и удаление</td>
+</tr>
+<tr>
+<td>Два процесса пишут в одно место</td>
+<td>зависит от блокировок</td>
+<td>останется то, что записали последним</td>
+</tr>
+</tbody>
+</table></div>
+<p>Объект либо есть целиком, либо его нет: наполовину записанную таблицу никто не прочитает. Поэтому шаг пайплайна, который пишет один файл в свой ключ, легко сделать <a href="/openfamcs-demo/handbook/engineering/airflow/" rel="noopener noreferrer nofollow">повторяемым</a>.</p>
+<div class="callout md note"><p class="callout-title">Один код для облака и песочницы</p>
+<p>API придумал Amazon, но его понимают десятки хранилищ. Меняется только <code>endpoint_url</code> и ключи. В песочнице это SeaweedFS.</p>
+</div>
+<h2 id="почему-parquet-а-не-csv">Почему Parquet, а не CSV</h2>
+<p>CSV хранит таблицу по строкам, текстом и без типов. Parquet хранит её <strong>по колонкам</strong>: сначала все даты, потом все товары, потом все цены. Соседние значения похожи, поэтому хорошо сжимаются, а типы записаны в самом файле.</p>
+<p>Замер на большой таблице покупок: 901 023 строки, пять колонок, <code>customer_id</code> — 64 случайных символа, как в наборе H&amp;M. В учебных данных из <code>make data</code> строк около 60 000, поэтому ваши числа будут другими.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Размер, МБ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td style="text-align:right">85,5</td>
+</tr>
+<tr>
+<td>Parquet, сжатие snappy</td>
+<td style="text-align:right">25,9</td>
+</tr>
+<tr>
+<td>CSV + gzip</td>
+<td style="text-align:right">20,9</td>
+</tr>
+<tr>
+<td>Parquet, сжатие zstd</td>
+<td style="text-align:right">14,7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сжатый CSV тоже маленький, но его придётся распаковать целиком даже ради одной колонки. Parquet устроен иначе. Строки разбиты на <strong>группы</strong> (row groups), внутри группы каждая колонка лежит отдельным куском, а в конце файла находится <strong>подвал</strong>: где какой кусок, какие в нём минимум и максимум. Читатель сначала берёт подвал, потом решает, какие куски ему нужны, и просит их через <code>Range</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что прочитали из S3</th>
+<th style="text-align:right">Скачано, МБ</th>
+<th style="text-align:right">Запросов</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Всю таблицу</td>
+<td style="text-align:right">14,8</td>
+<td style="text-align:right">51</td>
+</tr>
+<tr>
+<td>Одну колонку <code>price</code></td>
+<td style="text-align:right">1,3</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>Колонку <code>price</code> за один день</td>
+<td style="text-align:right">0,2</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Повторите на учебных данных. Сначала перепишем таблицу так, чтобы групп стало десять:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> datetime
+<span class="tok-k">import</span> pyarrow.parquet <span class="tok-k">as</span> pq
+<span class="tok-k">from</span> jobs <span class="tok-k">import</span> io
+
+table <span class="tok-p">=</span> pq<span class="tok-p">.</span>read_table<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">raw/transactions.parquet</span><span class="tok-s">"</span><span class="tok-p">,</span> filesystem<span class="tok-p">=</span>io<span class="tok-p">.</span>store<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">)</span>
+path <span class="tok-p">=</span> <span class="tok-s">"</span><span class="tok-s">runs/demo/transactions.parquet</span><span class="tok-s">"</span>
+pq<span class="tok-p">.</span>write_table<span class="tok-p">(</span>table<span class="tok-p">,</span> path<span class="tok-p">,</span> filesystem<span class="tok-p">=</span>io<span class="tok-p">.</span>store<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> row_group_size<span class="tok-p">=</span><span class="tok-n">6_000</span><span class="tok-p">,</span> compression<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">zstd</span><span class="tok-s">"</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Размер группы выбирает тот, кто пишет файл. По умолчанию PyArrow кладёт в одну группу до 1 048 576 строк: в исходной учебной таблице группа одна, и пропускать там нечего. Теперь читаем колонку и один день:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>prices <span class="tok-p">=</span> pq<span class="tok-p">.</span>read_table<span class="tok-p">(</span>path<span class="tok-p">,</span> filesystem<span class="tok-p">=</span>io<span class="tok-p">.</span>store<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> columns<span class="tok-p">=</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">price</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">)</span>
+day <span class="tok-p">=</span> pq<span class="tok-p">.</span>read_table<span class="tok-p">(</span>
+    path<span class="tok-p">,</span>
+    filesystem<span class="tok-p">=</span>io<span class="tok-p">.</span>store<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span>
+    columns<span class="tok-p">=</span><span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">price</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-p">,</span>
+    filters<span class="tok-p">=</span><span class="tok-p">[</span><span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">t_dat</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">=</span><span class="tok-s">"</span><span class="tok-p">,</span> datetime<span class="tok-p">.</span>date<span class="tok-p">(</span><span class="tok-n">2020</span><span class="tok-p">,</span> <span class="tok-n">8</span><span class="tok-p">,</span> <span class="tok-n">1</span><span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">]</span><span class="tok-p">,</span>
+<span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>prices<span class="tok-p">.</span>num_rows<span class="tok-p">,</span> day<span class="tok-p">.</span>num_rows<span class="tok-p">)</span>
+</code></pre></div>
+<p>Загляните в подвал файла: видно, сколько места занимает каждая колонка и какие даты попали в первую группу.</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>meta <span class="tok-p">=</span> pq<span class="tok-p">.</span>ParquetFile<span class="tok-p">(</span>path<span class="tok-p">,</span> filesystem<span class="tok-p">=</span>io<span class="tok-p">.</span>store<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">)</span><span class="tok-p">.</span>metadata
+<span class="tok-f">print</span><span class="tok-p">(</span>meta<span class="tok-p">.</span>num_rows<span class="tok-p">,</span> meta<span class="tok-p">.</span>num_row_groups<span class="tok-p">)</span>
+
+<span class="tok-k">for</span> i <span class="tok-k">in</span> <span class="tok-f">range</span><span class="tok-p">(</span>meta<span class="tok-p">.</span>num_columns<span class="tok-p">)</span><span class="tok-p">:</span>
+    column <span class="tok-p">=</span> meta<span class="tok-p">.</span>row_group<span class="tok-p">(</span><span class="tok-n">0</span><span class="tok-p">)</span><span class="tok-p">.</span>column<span class="tok-p">(</span>i<span class="tok-p">)</span>
+    <span class="tok-f">print</span><span class="tok-p">(</span>column<span class="tok-p">.</span>path_in_schema<span class="tok-p">,</span> column<span class="tok-p">.</span>total_compressed_size<span class="tok-p">,</span> column<span class="tok-p">.</span>statistics<span class="tok-p">.</span>min<span class="tok-p">,</span> column<span class="tok-p">.</span>statistics<span class="tok-p">.</span>max<span class="tok-p">)</span>
+</code></pre></div>
+<p>В большой таблице 80 % файла занял <code>customer_id</code>: 64 случайных символа сжимаются плохо, в лучшем случае вдвое. Если идентификатор превратить в целое число и хранить словарь отдельно, таблица уменьшится в несколько раз. Искать самую тяжёлую колонку стоит до того, как покупать диск.</p>
+<h2 id="порядок-строк-решает">Порядок строк решает</h2>
+<p>Фильтр по дате сработал, потому что таблица отсортирована по дате. В обоих файлах десять групп, и нужный день попал в одну из них. Перемешайте строки, и любой день окажется во всех десяти группах: минимум и максимум везде будут одинаковые, пропустить нечего.</p>
+<p>Правило: <strong>сортируйте таблицу по колонке, по которой чаще всего фильтруете</strong>. Для событий это обычно дата.</p>
+<h2 id="разделы">Разделы</h2>
+<p>Когда данные приходят каждый день, один файл пришлось бы переписывать целиком. Таблицу режут на <strong>разделы</strong> (partitions): один день — один объект, а значение колонки записано в ключе.</p>
+<div class="code"><div class="code-head"><span class="lang">text</span></div><pre><code>runs/daily_sales/day=2020-07-01/part.parquet
+runs/daily_sales/day=2020-07-02/part.parquet
+</code></pre></div>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> pandas <span class="tok-k">as</span> pd
+<span class="tok-k">import</span> pyarrow.dataset <span class="tok-k">as</span> ds
+
+<span class="tok-k">for</span> day<span class="tok-p">,</span> orders <span class="tok-k">in</span> <span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">2020-07-01</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-n">612</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">2020-07-02</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-n">675</span><span class="tok-p">}</span><span class="tok-p">.</span>items<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">:</span>
+    io<span class="tok-p">.</span>write<span class="tok-p">(</span>pd<span class="tok-p">.</span>DataFrame<span class="tok-p">(</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">orders</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-p">[</span>orders<span class="tok-p">]</span><span class="tok-p">}</span><span class="tok-p">)</span><span class="tok-p">,</span> <span class="tok-s">f</span><span class="tok-s">"</span><span class="tok-s">runs/demo/sales/day=</span><span class="tok-s">{</span>day<span class="tok-s">}</span><span class="tok-s">/part.parquet</span><span class="tok-s">"</span><span class="tok-p">)</span>
+
+sales <span class="tok-p">=</span> ds<span class="tok-p">.</span>dataset<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">runs/demo/sales</span><span class="tok-s">"</span><span class="tok-p">,</span> filesystem<span class="tok-p">=</span>io<span class="tok-p">.</span>store<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">,</span> partitioning<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">hive</span><span class="tok-s">"</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>sales<span class="tok-p">.</span>to_table<span class="tok-p">(</span><span class="tok-f">filter</span><span class="tok-p">=</span>ds<span class="tok-p">.</span>field<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">day</span><span class="tok-s">"</span><span class="tok-p">)</span> <span class="tok-p">==</span> <span class="tok-s">"</span><span class="tok-s">2020-07-02</span><span class="tok-s">"</span><span class="tok-p">)</span><span class="tok-p">.</span>to_pandas<span class="tok-p">(</span><span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Данные за остальные дни читатель не скачает: дату он видит в ключе. Откроет он ещё только один файл, чтобы узнать типы колонок. А пересчитать один день — значит перезаписать один объект.</p>
+<p>Резать слишком мелко нельзя. Та же таблица, прочитали одну колонку:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Разложили на</th>
+<th style="text-align:right">Размер, МБ</th>
+<th style="text-align:right">Время чтения, с</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 файлов</td>
+<td style="text-align:right">14,8</td>
+<td style="text-align:right">0,01</td>
+</tr>
+<tr>
+<td>2000 файлов</td>
+<td style="text-align:right">28,8</td>
+<td style="text-align:right">1,22</td>
+</tr>
+</tbody>
+</table></div>
+<p>У каждого файла свой подвал и свой запрос, а сжимать в крошечном файле нечего. Хранилище здесь стоит на той же машине; до облака каждый запрос идёт дольше, и разница вырастет. Ориентир для начала — файлы от сотни мегабайт. Если за день набирается килобайт, режьте по месяцам.</p>
+<h2 id="запрос-без-загрузки">Запрос без загрузки</h2>
+<p>DuckDB умеет выполнять SQL прямо по файлам в S3 и сам скачивает только нужные куски:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-k">import</span> duckdb
+
+db <span class="tok-p">=</span> duckdb<span class="tok-p">.</span>connect<span class="tok-p">(</span><span class="tok-p">)</span>
+db<span class="tok-p">.</span>execute<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">INSTALL httpfs; LOAD httpfs</span><span class="tok-s">"</span><span class="tok-p">)</span>
+db<span class="tok-p">.</span>execute<span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"""</span>
+<span class="tok-s">    CREATE SECRET sandbox (</span>
+<span class="tok-s">        TYPE s3, ENDPOINT </span><span class="tok-s">'</span><span class="tok-s">s3:8333</span><span class="tok-s">'</span><span class="tok-s">, URL_STYLE </span><span class="tok-s">'</span><span class="tok-s">path</span><span class="tok-s">'</span><span class="tok-s">, USE_SSL false,</span>
+<span class="tok-s">        KEY_ID </span><span class="tok-s">'</span><span class="tok-s">{</span>os<span class="tok-p">.</span>environ<span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">AWS_ACCESS_KEY_ID</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-s">}</span><span class="tok-s">'</span><span class="tok-s">,</span>
+<span class="tok-s">        SECRET </span><span class="tok-s">'</span><span class="tok-s">{</span>os<span class="tok-p">.</span>environ<span class="tok-p">[</span><span class="tok-s">"</span><span class="tok-s">AWS_SECRET_ACCESS_KEY</span><span class="tok-s">"</span><span class="tok-p">]</span><span class="tok-s">}</span><span class="tok-s">'</span>
+<span class="tok-s">    )</span>
+<span class="tok-s">"""</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>db<span class="tok-p">.</span>sql<span class="tok-p">(</span><span class="tok-s">"""</span>
+<span class="tok-s">    SELECT product_type_name, count(*) AS orders</span>
+<span class="tok-s">    FROM </span><span class="tok-s">'</span><span class="tok-s">s3://raw/transactions.parquet</span><span class="tok-s">'</span>
+<span class="tok-s">    JOIN </span><span class="tok-s">'</span><span class="tok-s">s3://raw/articles.parquet</span><span class="tok-s">'</span><span class="tok-s"> USING (article_id)</span>
+<span class="tok-s">    GROUP BY 1 ORDER BY orders DESC LIMIT 3</span>
+<span class="tok-s">"""</span><span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Для таблиц до десятков гигабайт этого часто хватает, и кластер не нужен.</p>
+<h2 id="ключи-и-доступ">Ключи и доступ</h2>
+<p>Ключ S3 — это пароль от данных. Держите его в переменных окружения, а не в коде и не в ноутбуке. Сервису, который только читает, выдают ключ только на чтение.</p>
+<p>Дать файл человеку без ключа можно <strong>подписанной ссылкой</strong>. Она открывает один объект и сама перестаёт работать:</p>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code>outside <span class="tok-p">=</span> boto3<span class="tok-p">.</span>client<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">s3</span><span class="tok-s">"</span><span class="tok-p">,</span> endpoint_url<span class="tok-p">=</span><span class="tok-s">"</span><span class="tok-s">http://localhost:8333</span><span class="tok-s">"</span><span class="tok-p">)</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>outside<span class="tok-p">.</span>generate_presigned_url<span class="tok-p">(</span>
+    <span class="tok-s">"</span><span class="tok-s">get_object</span><span class="tok-s">"</span><span class="tok-p">,</span>
+    Params<span class="tok-p">=</span><span class="tok-p">{</span><span class="tok-s">"</span><span class="tok-s">Bucket</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-s">"</span><span class="tok-s">raw</span><span class="tok-s">"</span><span class="tok-p">,</span> <span class="tok-s">"</span><span class="tok-s">Key</span><span class="tok-s">"</span><span class="tok-p">:</span> <span class="tok-s">"</span><span class="tok-s">articles.parquet</span><span class="tok-s">"</span><span class="tok-p">}</span><span class="tok-p">,</span>
+    ExpiresIn<span class="tok-p">=</span><span class="tok-n">3600</span><span class="tok-p">,</span>   <span class="tok-c"># час</span>
+<span class="tok-p">)</span><span class="tok-p">)</span>
+</code></pre></div>
+<p>Ссылку подписывают для того адреса, по которому её откроют. Внутри Docker хранилище называется <code>s3</code>, а браузер на вашем компьютере знает его как <code>localhost</code>, поэтому клиент здесь отдельный.</p>
+<p>Пока срок не вышел, файл скачает любой, у кого есть ссылка. С персональными данными так не делают.</p>
+<div class="callout md warn"><p class="callout-title">Ловушка</p>
+<p>«Папку» нельзя прочитать как единое целое. Пока один процесс пишет в неё десять файлов, второй увидит четыре и посчитает метрику по неполным данным. Пишите в новый ключ, а готовность отмечайте последним маленьким объектом или меняйте ссылку на папку в конце.</p>
+</div>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Хранить таблицу в CSV: типы теряются, <code>00123</code> становится числом 123, дата — строкой.</li>
+<li>Читать весь файл ради двух колонок. Всегда передавайте <code>columns</code>.</li>
+<li>Резать на разделы по колонке с миллионом значений, например по покупателю: получатся миллионы крошечных файлов.</li>
+<li>Перезаписывать <code>raw</code>. Исходные данные не меняют, результат кладут в другое место, иначе эксперимент не повторить.</li>
+<li>Проверять скорость на диске, а запускать на S3. Через сеть важно число запросов, а не только мегабайты.</li>
+<li>На собеседовании: чем колоночный формат лучше строчного и когда хуже; что такое predicate pushdown; почему много маленьких файлов — это плохо.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Почему нельзя дописать строку в объект S3?</summary>
+<p>Объект записывают целиком. Чтобы добавить строки, создают новый объект рядом, например раздел за новый день, а читают папку как одну таблицу.</p>
+</details>
+<details class="callout md details"><summary>Как читатель узнаёт, какие группы строк можно пропустить?</summary>
+<p>Из подвала файла. Там для каждой группы записаны минимум и максимум каждой колонки. Если нужная дата не попадает в этот промежуток, группу не скачивают.</p>
+</details>
+<details class="callout md details"><summary>Таблицу перемешали, и запрос за один день стал качать всю колонку. Почему?</summary>
+<p>Теперь в каждой группе есть строки за все дни, и минимум с максимумом ничего не отсекают. Помогает сортировка по дате перед записью.</p>
+</details>
+<details class="callout md details"><summary>Когда CSV всё-таки годится?</summary>
+<p>Когда файл маленький и его открывает человек: выгрузка в Excel, десяток строк для примера. Для обмена между программами лучше Parquet.</p>
+</details>
+<details class="callout md details"><summary>В бакете 50 000 файлов по 20 КБ. Что сделать?</summary>
+<p>Склеить их: прочитать раздел, отсортировать, записать одним или несколькими крупными файлами в новый ключ. А потом исправить задание, которое их плодит.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://parquet.apache.org/docs/file-format/" rel="noopener noreferrer nofollow">Parquet: устройство файла</a></li>
+<li><a href="https://arrow.apache.org/docs/python/dataset.html" rel="noopener noreferrer nofollow">PyArrow: наборы данных и разделы</a></li>
+<li><a href="https://duckdb.org/docs/stable/core_extensions/httpfs/s3api" rel="noopener noreferrer nofollow">DuckDB: работа с S3</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" rel="noopener noreferrer nofollow">Amazon S3: что такое объектное хранилище</a></li>
+</ul>
+</div>
+      
+
+      
+
+      
+      <nav class="pager" aria-label="Соседние статьи">
+        <a href="/openfamcs-demo/handbook/engineering/ml-sandbox/"><span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow-left"/></svg>Назад</span>ML Sandbox: своя ML-платформа за вечер</a>
+        <a href="/openfamcs-demo/handbook/engineering/airflow/"><span>Дальше<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></span>Airflow: расписание, повторы и пересчёт прошлого</a>
+      </nav>
+      
+    </article>
+
+    <aside class="hb-toc" aria-label="На этой странице">
+      <a class="l2" href="#объект-это-не-файл">Объект — это не файл</a><a class="l2" href="#почему-parquet-а-не-csv">Почему Parquet, а не CSV</a><a class="l2" href="#порядок-строк-решает">Порядок строк решает</a><a class="l2" href="#разделы">Разделы</a><a class="l2" href="#запрос-без-загрузки">Запрос без загрузки</a><a class="l2" href="#ключи-и-доступ">Ключи и доступ</a><a class="l2" href="#ловушки">Ловушки</a><a class="l2" href="#проверь-себя">Проверь себя</a><a class="l2" href="#что-почитать">Что почитать</a>
+    </aside>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

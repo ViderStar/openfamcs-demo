@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git и GitHub для ML-проекта — Основы машинного обучения · OPEN FAMCS</title>
+<meta name="description" content="Git и GitHub для ML-проекта: урок бесплатного курса «Основы машинного обучения» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/ml-basics/python/git-dlya-ml-proekta/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/ml-basics/python/git-dlya-ml-proekta/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "I77J6C4RftRBQjWVtKIdZCHHGuLQuYX8JvWELhgqKXtb6yu0yOdL2zx7GEVkRdeE"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/python/git-dlya-ml-proekta/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/" aria-current="page"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/ml-basics/#m-python">Python и исследования</a></div>
+<h1 class="h1">Git и GitHub для ML-проекта</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 9</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/" aria-current="page"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/" aria-current="step" title="1. Git и GitHub для ML-проекта" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Git и GitHub для ML-проекта</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Python и исследования</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>10&nbsp;мин</span></div>
+    <h3 class="h3">Git и GitHub для ML-проекта</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/python/git-dlya-ml-proekta/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Git для ML-проекта — это не «сохранить файл на GitHub», а журнал изменений, к которому привязаны эксперименты: по хешу коммита можно вернуться к коду, давшему нужную метрику. Репозиторий же — ваше резюме: по нему на собеседовании видят, как вы работаете, а на защите проекта его открывают первым. Нужно понимать модель, несколько команд и особенности ML: данные, чекпоинты, секреты и ноутбуки.</p>
+<h2 id="ментальная-модель">Ментальная модель</h2>
+<p>Коммит — <strong>снимок</strong> всего проекта плюс ссылка на родителя, а не «разница». Ветка — <strong>указатель</strong> на один из коммитов, который сдвигается при новом коммите. <code>HEAD</code> — на что вы сейчас смотрите. Поэтому создать ветку дёшево (это просто имя), а переключение между ними — смена снимка.</p>
+<p>Три области: рабочая папка → <strong>индекс</strong> (staging, что попадёт в следующий коммит) → <strong>репозиторий</strong> (история). Команда <code>git add</code> перекладывает изменения в индекс, <code>git commit</code> фиксирует индекс.</p>
+<h2 id="ежедневные-команды">Ежедневные команды</h2>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>git status                       <span class="tok-c"># что изменено и что в индексе
+</span>git add src/train.py configs/    <span class="tok-c"># добавлять явно, а не «git add .» вслепую
+</span>git diff --staged                <span class="tok-c"># посмотреть, что уйдёт в коммит
+</span>git commit -m <span class="tok-s">"Add time-based split for validation"</span>
+git log --oneline --graph -10    <span class="tok-c"># история коротко
+</span>git switch -c exp/lr-schedule    <span class="tok-c"># новая ветка для эксперимента
+</span>git switch main                  <span class="tok-c"># вернуться
+</span>git pull --rebase                <span class="tok-c"># подтянуть чужие изменения
+</span>git push -u origin exp/lr-schedule
+</code></pre></div>
+<p>Перед коммитом смотрите <code>git status</code> и <code>git diff --staged</code>: так вы не закоммитите случайно файл с данными или ключом.</p>
+<h2 id="gitignore-для-ml"><code>.gitignore</code> для ML</h2>
+<p>Не в git: данные, чекпоинты, логи запусков, секреты, окружения, кэши. В git: код, конфиги, ноутбуки без выводов, README, lock-файл (<code>uv.lock</code>).</p>
+<div class="code"><div class="code-head"><span class="lang">gitignore</span></div><pre><code># данные и результаты
+data/
+*.parquet
+*.csv
+models/
+checkpoints/
+*.pt
+*.ckpt
+mlruns/
+mlflow.db
+wandb/
+
+# секреты и окружение
+.env
+.env.*
+!.env.example
+.venv/
+
+# python и ноутбуки
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+</code></pre></div>
+<p>Ноутбуки: вывод ячеек (графики в base64, таблицы) раздувает репозиторий и портит диффы. Пользуйтесь <code>nbstripout</code> (<code>uv add --dev nbstripout &amp;&amp; uv run nbstripout --install</code> — очищает выводы при коммите) или ограничьте вывод вручную; подробнее о ноутбуках — в <a href="/openfamcs-demo/handbook/python/jupyter-noutbuki/" rel="noopener noreferrer nofollow">«Jupyter»</a>. Для файла <code>.gitignore</code> не забудьте, что он действует только на <strong>неотслеживаемые</strong> файлы: если файл уже закоммичен, нужно <code>git rm --cached &lt;файл&gt;</code>.</p>
+<h2 id="ветки-и-pull-request">Ветки и pull request</h2>
+<p>Схема для учебного и рабочего проекта: <code>main</code> всегда работает; для каждой идеи — короткая ветка (<code>exp/…</code>, <code>fix/…</code>, <code>feat/…</code>), по готовности — <strong>pull request</strong> (PR). PR — место для обсуждения: описание «что и зачем», метрика до и после, ссылка на запуск в трекере. Даже работая одни, используйте PR: он оформляет историю и даёт возможность посмотреть собственный дифф перед слиянием. Сливайте через squash, если в ветке много служебных коммитов, и удаляйте ветку после слияния.</p>
+<p>Эксперименты, которые не получились, не нужно прятать: оставьте ветку или тег <code>exp/…</code> с README-заметкой, а вывод запишите в журнал (<a href="/openfamcs-demo/handbook/python/kak-vesti-issledovanie/" rel="noopener noreferrer nofollow">«Как вести исследование»</a>).</p>
+<h2 id="осмысленные-коммиты">Осмысленные коммиты</h2>
+<p>Один коммит — одно логическое изменение, сообщение отвечает на «что и зачем» в повелительном наклонении: <code>Fix target leakage in rolling features</code>, а не <code>update</code>/<code>fix2</code>/<code>final_final</code>. Метрики в сообщение не вставляйте — их место в трекере; но указывайте коммит в запуске, а в журнале — запись «гипотеза → коммит → метрика». Не коммитьте «сломанный» код в <code>main</code>. Сообщения в командном проекте принято писать по-английски (удобно соавторам, ревьюерам и работодателям).</p>
+<h2 id="откатить-и-не-потерять">Откатить и не потерять</h2>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code>git restore src/train.py             <span class="tok-c"># отбросить правки в файле (необратимо для несохранённого!)
+</span>git restore --staged src/train.py    <span class="tok-c"># убрать из индекса, правки остаются
+</span>git restore --source<span class="tok-p">=</span>HEAD~2 src/train.py   <span class="tok-c"># взять версию файла из прошлого коммита
+</span>git revert a3f9c1e                   <span class="tok-c"># новый коммит, отменяющий коммит a3f9c1e
+</span>git reflog                           <span class="tok-c"># журнал перемещений HEAD: найти «потерянный» коммит
+</span>git switch -c rescue a3f9c1e         <span class="tok-c"># вернуть потерянное состояние в новую ветку
+</span></code></pre></div>
+<p><strong><code>revert</code> против <code>reset</code>.</strong> <code>revert</code> добавляет новый коммит и безопасен для опубликованной истории. <code>reset --hard</code> двигает ветку и стирает правки в рабочей папке; применяйте только к локальным коммитам, которые ещё не отправили. Даже после ошибочного <code>reset</code> коммит обычно можно найти в <code>reflog</code>: записи о коммитах, недостижимых из веток, по умолчанию хранятся 30 дней (<code>gc.reflogExpireUnreachable</code>), остальные — 90; поэтому паниковать не нужно.</p>
+<div class="callout md warn"><p class="callout-title">Не делайте force-push в общие ветки</p>
+<p><code>git push --force</code> перезаписывает историю на сервере: коммиты коллег пропадают, чужие ветки расходятся. В своей личной ветке допустим <code>git push --force-with-lease</code> (откажет, если на сервере появилось то, чего вы не видели). В <code>main</code> — никогда.</p>
+</div>
+<h2 id="большие-файлы">Большие файлы</h2>
+<p>Git хранит каждую версию файла целиком, поэтому 500-мегабайтный parquet превращает репозиторий в тяжёлого монстра, а GitHub отклонит файлы свыше 100 МБ. Варианты:</p>
+<ul>
+<li><strong>Данные вне репозитория</strong> (обычный выбор): в git лежит код, скрипт или команда загрузки (<code>make data</code>), хеш и описание источника; сами данные — в S3, на диске, в Kaggle/Hugging Face Datasets. См. <a href="/openfamcs-demo/handbook/python/vosproizvodimost-i-trekking/" rel="noopener noreferrer nofollow">«Воспроизводимость»</a>.</li>
+<li><strong>DVC</strong> — версионирует данные через маленькие <code>.dvc</code>-файлы в git.</li>
+<li><strong>Git LFS</strong> — хранит большие файлы на сервере, в репозитории остаются указатели: <code>git lfs install</code>, <code>git lfs track "*.pt"</code> (уберите <code>*.pt</code> из <code>.gitignore</code>, иначе <code>git add</code> откажется добавлять файл). Подходит для небольших весов модели (у бесплатных планов хостингов есть квоты).</li>
+</ul>
+<p>Если большой файл уже закоммичен, простое удаление не уменьшит репозиторий: он остаётся в истории; нужен <code>git filter-repo --invert-paths --path &lt;файл&gt;</code> (или BFG) и force-push; <code>git rm --cached</code> лишь перестаёт отслеживать файл и историю не чистит (проще — создать новый репозиторий, если история короткая).</p>
+<h2 id="утёк-секрет-порядок-действий">Утёк секрет: порядок действий</h2>
+<p>Ключ API, пароль или токен попал в коммит — даже в приватный репозиторий, даже если удалили следующим коммитом.</p>
+<ol>
+<li><strong>Сначала отзовите (rotate) ключ</strong> в сервисе-источнике и выпустите новый. Секрет считается скомпрометированным с момента публикации: боты сканируют GitHub за минуты.</li>
+<li>Проверьте логи использования и затронутые ресурсы.</li>
+<li>Только потом уберите из истории (<code>git filter-repo</code> или BFG) и пересоберите репозиторий; для публичного репо история уже скопирована, поэтому шаг 1 важнее шага 3.</li>
+<li>Профилактика: секреты только в переменных окружения и в <code>.env</code> вне git, рядом <code>.env.example</code> без значений; включите <strong>secret scanning</strong> в настройках репозитория.</li>
+</ol>
+<h2 id="readme-и-github-как-портфолио">README и GitHub как портфолио</h2>
+<p>README — точка входа: что за проект, какой результат (одно число и один график), как воспроизвести одной командой, структура папок. Структуру отчёта см. в <a href="/openfamcs-demo/handbook/python/kak-oformit-rezultat/" rel="noopener noreferrer nofollow">«Как оформить результат»</a>. Для собеседований: закрепите 2–3 лучших репозитория, в каждом — история из осмысленных коммитов, зафиксированное окружение (<code>uv.lock</code>), воспроизводимый запуск, честные ограничения. Один доведённый проект с понятным README весит больше десяти заброшенных. Не публикуйте данные с персональной информацией и чужие закрытые датасеты.</p>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li><code>git add .</code> без <code>.gitignore</code>: в коммит попали <code>data/</code>, <code>.env</code>, веса.</li>
+<li>Работа сразу в <code>main</code>, коммиты «wip» без смысла; один гигантский коммит в конце проекта.</li>
+<li><code>git reset --hard</code> или <code>git checkout .</code> при несохранённых правках; <code>push --force</code> в общую ветку.</li>
+<li>Ноутбуки с выводами и конфликтами слияния в JSON.</li>
+<li>Удалили секрет следующим коммитом и считаете проблему решённой.</li>
+<li>На интервью: «чем <code>merge</code> отличается от <code>rebase</code>?», «как отменить опубликованный коммит?» (<code>revert</code>), «что делать, если закоммитили ключ?» (ротация), «как хранить данные и модели в репозитории?», «что такое <code>reflog</code>?».</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Что такое ветка в git и почему её создание дёшево?</summary>
+<p>Ветка — подвижный указатель (имя) на коммит. Создание — запись одного небольшого файла с хешем; история и файлы не копируются.</p>
+</details>
+<details class="callout md details"><summary>Чем `git revert` отличается от `git reset --hard`?</summary>
+<p><code>revert</code> создаёт новый коммит с обратными изменениями и не переписывает историю — безопасен для общих веток. <code>reset --hard</code> перемещает ветку и стирает правки в рабочей папке; допустим только для локальной, не опубликованной истории.</p>
+</details>
+<details class="callout md details"><summary>Вы нечаянно сделали `reset --hard` и потеряли коммит. Как вернуть?</summary>
+<p>Через <code>git reflog</code> найти хеш потерянного коммита (записи о недостижимых коммитах по умолчанию хранятся 30 дней) и создать ветку: <code>git switch -c rescue &lt;хеш&gt;</code>. Несохранённые, не закоммиченные правки так не вернуть.</p>
+</details>
+<details class="callout md details"><summary>В репозиторий попал токен. Первые действия?</summary>
+<p>Отозвать и заменить токен в сервисе; проверить, не использовался ли он; затем убрать из истории и включить secret scanning. Очистка истории без отзыва ключа не защищает, потому что токен мог уже быть скопирован.</p>
+</details>
+<details class="callout md details"><summary>Где хранить 2 ГБ данных для проекта и как ссылаться на них?</summary>
+<p>Вне git: во внешнем хранилище или через DVC; в репозитории — скрипт/команда загрузки, хеш и описание источника, чтобы любой мог получить ту же версию данных.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://git-scm.com/book/ru/v2" rel="noopener noreferrer nofollow">Pro Git (на русском)</a> — бесплатная книга.</li>
+<li><a href="https://git-scm.com/docs/git-reflog" rel="noopener noreferrer nofollow">Документация <code>git reflog</code></a>.</li>
+<li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener noreferrer nofollow">GitHub Docs: удаление конфиденциальных данных из репозитория</a>.</li>
+<li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning" rel="noopener noreferrer nofollow">GitHub Docs: о secret scanning</a>.</li>
+<li><a href="https://git-lfs.com/" rel="noopener noreferrer nofollow">Git LFS</a> и <a href="https://dvc.org/doc/start" rel="noopener noreferrer nofollow">DVC: Get Started</a>.</li>
+<li><a href="https://www.conventionalcommits.org/ru/v1.0.0/" rel="noopener noreferrer nofollow">Conventional Commits</a>.</li>
+<li><a href="https://ohshitgit.com/ru" rel="noopener noreferrer nofollow">Oh Shit, Git!?!</a> — типовые «как выпутаться».</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/python/git-dlya-ml-proekta/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span>Назад</span>Воспроизводимость: сиды, данные, MLflow</a>
+        <a href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span>Дальше</span>Как оформить результат и защитить проект</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

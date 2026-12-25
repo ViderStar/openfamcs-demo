@@ -286,6 +286,7 @@ a.ev:hover{background:var(--surface-2)}
 .mod-b .h3{font:800 clamp(22px,2.4vw,32px)/1.15 var(--font-display);letter-spacing:-.03em}
 .mod-r{padding:0;align-self:center}
 .lsns{padding:0}
+.mod-topics{margin:0;padding:14px 0 4px;color:var(--muted)}
 .lsn{grid-template-columns:72px minmax(0,1fr) auto;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);border-radius:0;transition:padding var(--dur-2) var(--ease)}
 a.lsn:hover{background:none;padding-left:12px}
 .lsn .t{font-size:18px}

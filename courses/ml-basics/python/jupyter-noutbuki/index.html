@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jupyter: как работать в ноутбуках и не утонуть — Основы машинного обучения · OPEN FAMCS</title>
+<meta name="description" content="Jupyter: как работать в ноутбуках и не утонуть: урок бесплатного курса «Основы машинного обучения» на русском.">
+<meta name="theme-color" content="#060A16">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://openfamcs.by/courses/ml-basics/python/jupyter-noutbuki/">
+<meta property="og:site_name" content="OPEN FAMCS">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfamcs.by/courses/ml-basics/python/jupyter-noutbuki/">
+<link rel="sitemap" type="application/xml" href="/openfamcs-demo/sitemap.xml">
+
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true}'>
+<meta name="katex-js" content="/openfamcs-demo/static/vendor/katex/katex.min.js">
+<meta name="katex-css" content="/openfamcs-demo/static/vendor/katex/katex.min.css">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon-16.svg" type="image/svg+xml" sizes="16x16">
+<link rel="icon" href="/openfamcs-demo/static/brand/logo/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/manrope-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/openfamcs-demo/static/brand/fonts/unbounded-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/fonts.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/tokens.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/brand/components.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/site.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/hub.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/css/about.css">
+<link rel="stylesheet" href="/openfamcs-demo/static/courses/courses.css">
+<script src="/openfamcs-demo/static/js/theme.js"></script>
+<script src="/openfamcs-demo/static/vendor/htmx/htmx.min.js" defer></script>
+<script src="/openfamcs-demo/static/vendor/alpine/alpine-csp.min.js" defer></script>
+<script src="/openfamcs-demo/static/js/site.js" defer></script>
+<script src="/openfamcs-demo/static/courses/courses.js" defer></script>
+</head>
+<body class="" hx-headers='{"X-CSRFToken": "si1inK6ovaB8HCCMHlIhite6FY0JPca5tGQd2piX0EdIXRaRMpdPlq4wF8adcrrB"}'>
+<a class="skip" href="#main">К содержанию</a>
+<div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
+
+<header class="hdr">
+  <div class="container">
+    <a class="brand" href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная">
+      <span class="full"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" width="201" height="40"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></span>
+      <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="/openfamcs-demo/#courses">Курсы</a>
+      <a href="/openfamcs-demo/ml/" >Машинное обучение</a>
+      
+      <a href="/openfamcs-demo/handbook/" >Конспекты</a>
+      <a href="/openfamcs-demo/news/" >Новости</a>
+      <a href="/openfamcs-demo/people/" >Авторы</a>
+      <a href="/openfamcs-demo/about/" >О&nbsp;нас</a>
+    </nav>
+    <div class="hdr-actions">
+      
+      <a class="btn btn-outline btn-login" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/python/jupyter-noutbuki/">Войти</a>
+      
+      <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+<div class="container">
+  <div class="player s-classic">
+    <aside class="pl-nav" id="pl-nav" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/" aria-current="page"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+    <article class="pl-main">
+      <div class="crumbs"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev"/></svg><a href="/openfamcs-demo/courses/ml-basics/#m-python">Python и исследования</a></div>
+<h1 class="h1">Jupyter: как работать в ноутбуках и не утонуть</h1>
+
+<details class="pl-mnav">
+  <summary><span>Урок 5</span><svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-chev-down"/></svg></summary>
+  <aside class="pl-nav m" id="pl-nav-m" aria-label="Уроки курса">
+  <div class="prog"><a href="/openfamcs-demo/courses/ml-basics/">Основы машинного обучения</a></div>
+  
+  <div class="grp s-classic"><i></i>Python и исследования</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/okruzhenie-uv/"><span class="st"></span>Окружение: uv, виртуальные окружения и структура проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/python-dlya-ml/"><span class="st"></span>Python для ML: что нужно на самом деле</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/numpy-vektorizaciya/"><span class="st"></span>NumPy: массивы, broadcasting, векторизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span class="st"></span>Таблицы: pandas и polars</a>
+  
+  
+  
+  <a class="s-classic cur" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/" aria-current="page"><span class="st"></span>Jupyter: как работать в ноутбуках и не утонуть</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span class="st"></span>Графики, которые читаются: matplotlib и seaborn</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-vesti-issledovanie/"><span class="st"></span>Как вести исследование: гипотеза, бейзлайн, эксперимент</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/vosproizvodimost-i-trekking/"><span class="st"></span>Воспроизводимость: сиды, данные, MLflow</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/git-dlya-ml-proekta/"><span class="st"></span>Git и GitHub для ML-проекта</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/python/kak-oformit-rezultat/"><span class="st"></span>Как оформить результат и защитить проект</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Математическая база</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/vektory-i-matricy/"><span class="st"></span>Векторы, матрицы и нормы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/sobstvennye-vektory-i-svd/"><span class="st"></span>Собственные векторы и сингулярное разложение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/gradienty-i-optimizaciya/"><span class="st"></span>Производные, градиенты и оптимизация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-veroyatnostej/"><span class="st"></span>Теория вероятностей</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/ocenki-parametrov-i-mmp/"><span class="st"></span>Оценки параметров и метод максимального правдоподобия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/intervaly-i-proverka-gipotez/"><span class="st"></span>Доверительные интервалы и проверка гипотез</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/matrichnoe-differencirovanie/"><span class="st"></span>Матричное дифференцирование</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/bajesovskaya-statistika/"><span class="st"></span>Байесовская статистика</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/teoriya-informacii/"><span class="st"></span>Теория информации для ML</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/math/statistika-ab-testov/"><span class="st"></span>Статистика A/B-тестов</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Классическое машинное обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/chto-takoe-ml/"><span class="st"></span>Что такое машинное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/razvedochnyj-analiz-dannyh/"><span class="st"></span>Разведочный анализ данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/knn-i-naivnyj-bajes/"><span class="st"></span>Метод ближайших соседей и наивный Байес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/linejnaya-regressiya/"><span class="st"></span>Линейная регрессия</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/logisticheskaya-regressiya-i-metriki/"><span class="st"></span>Логистическая регрессия и метрики классификации</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metod-opornyh-vektorov/"><span class="st"></span>Метод опорных векторов</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/derevya-reshenij/"><span class="st"></span>Деревья решений</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/ansambli-i-sluchajnyj-les/"><span class="st"></span>Ансамбли и случайный лес</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/gradientnyj-busting/"><span class="st"></span>Градиентный бустинг</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/giperparametry-i-interpretiruemost/"><span class="st"></span>Подбор гиперпараметров и интерпретируемость</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/klasterizaciya/"><span class="st"></span>Кластеризация: k-means, иерархическая, DBSCAN</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/snizhenie-razmernosti/"><span class="st"></span>Снижение размерности: PCA, t-SNE, UMAP</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/priznaki-i-kodirovanie-kategorij/"><span class="st"></span>Признаки и кодирование категорий</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/nesbalansirovannye-klassy/"><span class="st"></span>Несбалансированные классы</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/metriki-klassifikacii-i-kalibrovka/"><span class="st"></span>Метрики классификации и калибровка</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/validaciya-i-utechki-dannyh/"><span class="st"></span>Валидация и утечки данных</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/classic/poisk-anomalij/"><span class="st"></span>Поиск аномалий</a>
+  
+  
+  
+  <div class="grp s-classic"><i></i>Введение в глубокое обучение</div>
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/nejron-i-mnogoslojnyj-perceptron/"><span class="st"></span>Нейрон и многослойный перцептрон</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/obratnoe-rasprostranenie-oshibki/"><span class="st"></span>Обратное распространение ошибки</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/optimizatory-i-regulyarizaciya/"><span class="st"></span>Оптимизаторы, регуляризация и практика обучения</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/svertochnye-seti/"><span class="st"></span>Свёрточные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/posledovatelnosti-i-rnn/"><span class="st"></span>Последовательности: эмбеддинги и рекуррентные сети</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/vnimanie-i-transformery/"><span class="st"></span>Внимание и трансформеры</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/normalizaciya-i-inicializaciya/"><span class="st"></span>Нормализация и инициализация</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/pytorch-na-praktike/"><span class="st"></span>PyTorch на практике: обучение и дообучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/kontrastivnoe-obuchenie/"><span class="st"></span>Эмбеддинги и контрастивное обучение</a>
+  
+  
+  
+  <a class="s-classic" href="/openfamcs-demo/courses/ml-basics/dl/generativnye-modeli/"><span class="st"></span>Генеративные модели: VAE, GAN, диффузия</a>
+  
+  
+  
+</aside>
+
+</details>
+
+      
+      <nav class="sbar" id="sbar" aria-label="Шаги урока">
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/" aria-current="step" title="1. Jupyter: как работать в ноутбуках и не утонуть" aria-label="Шаг 1: статья хендбука"><span class="n">1</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-bulb"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/step-2/" title="2. Проверка 1" aria-label="Шаг 2: вопрос"><span class="n">2</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/step-3/" title="3. Проверка 2" aria-label="Шаг 3: вопрос"><span class="n">3</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+  <a class="sp" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/step-4/" title="4. Проверка 3" aria-label="Шаг 4: вопрос"><span class="n">4</span><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-target"/></svg></a>
+  
+</nav>
+
+      <section class="stage" aria-labelledby="step-t">
+        <h2 class="h2" id="step-t">Jupyter: как работать в ноутбуках и не утонуть</h2>
+        
+<div class="task">
+  <span class="ti"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span>
+  <div>
+    <div class="row"><span class="badge stream dot">Python и исследования</span><span class="badge"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-clock"/></svg>11&nbsp;мин</span></div>
+    <h3 class="h3">Jupyter: как работать в ноутбуках и не утонуть</h3>
+  </div>
+  <div class="acts"><a class="btn btn-outline" href="/openfamcs-demo/handbook/python/jupyter-noutbuki/" target="_blank" rel="noopener">Открыть в&nbsp;конспектах<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-ext"/></svg></a></div>
+</div>
+<div class="prose art-embed"><p>Ноутбук — лучший инструмент для разведки: код, графики и пояснения в одном документе, результат видно сразу. Он же — главный источник невоспроизводимых результатов: ячейки выполнялись в произвольном порядке, переменная давно удалена из кода, но жива в памяти. Эта глава — как устроены ноутбук и его ядро, чтобы использовать его без самообмана, и когда пора переносить код в модуль.</p>
+<h2 id="ядро-и-скрытое-состояние">Ядро и скрытое состояние</h2>
+<p>Ноутбук — это файл <code>.ipynb</code> (JSON со списком ячеек и их выводом) плюс отдельный процесс — <strong>ядро</strong> (kernel), в котором выполняется код. Все ячейки делят одно пространство имён; ядро помнит всё, что выполнялось, <strong>независимо от того, что сейчас написано в ячейках</strong>. Отсюда главные проблемы:</p>
+<ul>
+<li><strong>Выполнение не по порядку.</strong> Счётчики <code>In [3]</code>, <code>In [1]</code>, <code>In [7]</code> показывают реальный порядок. Результат зависит от истории кликов, а не от текста документа.</li>
+<li><strong>Скрытое состояние.</strong> Вы удалили ячейку с <code>df = df[df.price &gt; 0]</code>, но <code>df</code> в памяти остался отфильтрованным; «нужные» результаты получены состоянием, которого в файле нет.</li>
+<li><strong>Мутация на месте.</strong> Повторный запуск ячейки <code>df["x"] += 1</code> каждый раз меняет данные.</li>
+</ul>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-c"># ячейка 1</span>
+x <span class="tok-p">=</span> <span class="tok-n">10</span>
+<span class="tok-c"># ячейка 2</span>
+x <span class="tok-p">=</span> x <span class="tok-p">*</span> <span class="tok-n">2</span>
+<span class="tok-f">print</span><span class="tok-p">(</span>x<span class="tok-p">)</span>     <span class="tok-c"># 20 при первом запуске, 40 — при втором, 80 — при третьем</span>
+</code></pre></div>
+<div class="callout md tip"><p class="callout-title">Правило «Restart &amp; Run All»</p>
+<p>Перед тем как показать результат, закоммитить или написать вывод в статью: <code>Kernel → Restart Kernel and Run All Cells</code>. Работает без ошибок и выдаёт те же числа — ноутбук воспроизводим. Нет — вы нашли скрытое состояние. Делайте это каждые 30–60 минут работы, а не в конце дня.</p>
+</div>
+<p>Ядро подключается к конкретному окружению. Чтобы ноутбук видел зависимости проекта, поставьте <code>ipykernel</code> в <code>.venv</code> (<code>uv add --dev ipykernel</code>) и выберите это ядро; проверка в первой ячейке — <code>import sys; print(sys.executable)</code>. Про окружения — в главе <a href="/openfamcs-demo/handbook/python/okruzhenie-uv/" rel="noopener noreferrer nofollow">uv</a>.</p>
+<h2 id="структура-ноутбука">Структура ноутбука</h2>
+<p>Одно хорошее правило: ноутбук читается сверху вниз как отчёт.</p>
+<ol>
+<li><strong>Заголовок и вопрос</strong> (markdown): что проверяем, на каких данных, какая метрика.</li>
+<li><strong>Конфиг-ячейка</strong>: все пути, сиды, гиперпараметры в одном месте.</li>
+<li><strong>Загрузка данных</strong>: одна ячейка, с проверками размеров.</li>
+<li><strong>Функции</strong> — но не здесь, а в <code>src/</code> (см. ниже).</li>
+<li><strong>Эксперимент, результаты, выводы</strong> (markdown с числами).</li>
+</ol>
+<div class="code"><div class="code-head"><span class="lang">python</span></div><pre><code><span class="tok-c"># %% конфиг</span>
+<span class="tok-k">from</span> pathlib <span class="tok-k">import</span> Path
+<span class="tok-k">import</span> numpy <span class="tok-k">as</span> np
+
+SEED <span class="tok-p">=</span> <span class="tok-n">42</span>
+DATA <span class="tok-p">=</span> Path<span class="tok-p">(</span><span class="tok-s">"</span><span class="tok-s">../data/processed/train.parquet</span><span class="tok-s">"</span><span class="tok-p">)</span>
+rng <span class="tok-p">=</span> np<span class="tok-p">.</span>random<span class="tok-p">.</span>default_rng<span class="tok-p">(</span>SEED<span class="tok-p">)</span>
+
+<span class="tok-c"># %% автоперезагрузка модулей из src/</span>
+<span class="tok-p">%</span>load_ext autoreload
+<span class="tok-p">%</span>autoreload <span class="tok-n">2</span>
+<span class="tok-k">from</span> churn.features <span class="tok-k">import</span> build_features      <span class="tok-c"># правите churn/features.py — ноутбук подхватывает</span>
+</code></pre></div>
+<p><code>%autoreload 2</code> перед выполнением каждой ячейки перезагружает изменённые модули, поэтому логика живёт в <code>.py</code>-файлах (тесты, ревью, импорт из других ноутбуков), а ноутбук только вызывает её и показывает результат. Ограничение: методы старых объектов обновляются, но их состояние от старого <code>__init__</code> не пересоздаётся; замена <code>@property</code> на метод (и наоборот) и C-расширения не перезагружаются — тогда пересоздайте объект или перезапустите ядро.</p>
+<h2 id="магические-команды">Магические команды</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%timeit expr</code> / <code>%%timeit</code></td>
+<td>время строки / ячейки (много запусков)</td>
+</tr>
+<tr>
+<td><code>%time expr</code></td>
+<td>один замер</td>
+</tr>
+<tr>
+<td><code>%load_ext autoreload</code>, <code>%autoreload 2</code></td>
+<td>перезагрузка импортируемых модулей</td>
+</tr>
+<tr>
+<td><code>%who</code>, <code>%whos</code></td>
+<td>какие переменные есть в ядре</td>
+</tr>
+<tr>
+<td><code>%matplotlib inline</code></td>
+<td>графики в выводе (в современных ядрах по умолчанию)</td>
+</tr>
+<tr>
+<td><code>%debug</code></td>
+<td>зайти в отладчик после исключения</td>
+</tr>
+<tr>
+<td><code>!ls data</code>, <code>!uv pip list</code></td>
+<td>команда оболочки</td>
+</tr>
+<tr>
+<td><code>%env VAR</code></td>
+<td>переменные окружения</td>
+</tr>
+<tr>
+<td><code>%%bash</code>, <code>%%writefile f.py</code></td>
+<td>ячейка целиком как shell / запись в файл</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>%pip install</code> в ноутбуке меняет окружение без записи в <code>pyproject.toml</code> — для экспериментов в Colab нормально, для проекта нет: ставьте через <code>uv add</code> и перезапускайте ядро.</p>
+<h2 id="запуск-без-интерфейса">Запуск без интерфейса</h2>
+<p>Ноутбук, который можно запустить из командной строки, годится для сервера, CI и серий экспериментов.</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code><span class="tok-c"># выполнить и сохранить результат в новый файл
+</span>uv run jupyter nbconvert --to notebook --execute notebooks/exp.ipynb --output exp_run.ipynb
+
+<span class="tok-c"># параметризованный запуск (papermill; первая ячейка с тегом "parameters")
+</span>uv run papermill notebooks/exp.ipynb out/exp_lr01.ipynb -p lr <span class="tok-n">0</span>.1 -p seed <span class="tok-n">7</span>
+
+<span class="tok-c"># сделать из результата HTML-отчёт
+</span>uv run jupyter nbconvert --to html out/exp_lr01.ipynb
+</code></pre></div>
+<p>В ячейке-конфиге с тегом <code>parameters</code> стоят значения по умолчанию (<code>lr = 0.01</code>, <code>seed = 42</code>); papermill вставляет после неё ячейку, где значения перезаписаны командной строкой, и исполняет ноутбук. Прогон, в котором сохраняется выполненная копия <code>out/...ipynb</code>, — готовый журнал эксперимента: код, параметры и числа в одном файле. Проверка: ноутбук из двух ячеек (<code>alpha = 0.1</code> и <code>print(alpha * 2)</code>) при <code>-p alpha 0.6</code> напечатал <code>1.2</code>. <code>papermill</code> и <code>nbconvert</code> нужны в зависимостях (<code>uv add --dev papermill nbconvert</code>), ядро — тоже. Для длинных прогонов на удалённой машине запускайте в <code>tmux</code> или через <code>nohup</code>, чтобы разрыв SSH их не убил.</p>
+<h2 id="ноутбуки-в-git">Ноутбуки в git</h2>
+<p>Диффы <code>.ipynb</code> нечитаемы: в JSON попадают выводы, base64-картинки, счётчики выполнения, идентификаторы ячеек; один пересчёт даёт тысячи изменённых строк, а конфликты слияния фактически не разрешаются. Три способа, от простого к основательному:</p>
+<div class="code"><div class="code-head"><span class="lang">bash</span></div><pre><code><span class="tok-c"># 1. очистить выводы вручную перед коммитом
+</span>uv run jupyter nbconvert --clear-output --inplace notebooks/exp.ipynb
+
+<span class="tok-c"># 2. nbstripout: git-фильтр, который чистит выводы автоматически при коммите
+</span>uv add --dev nbstripout jupytext
+uv run nbstripout --install          <span class="tok-c"># настраивает фильтр в текущем репозитории
+</span>
+<span class="tok-c"># 3. jupytext: хранить ноутбук как .py (формат percent) и синхронизировать
+</span>uv run jupytext --set-formats ipynb,py:percent notebooks/exp.ipynb
+uv run jupytext --sync notebooks/exp.ipynb
+</code></pre></div>
+<p>С jupytext в git кладут <code>.py</code> (нормальный диф, нормальное ревью), а <code>.ipynb</code> — в <code>.gitignore</code> или как локальный артефакт. Если выводы нужны как результат (отчёт для коллег) — публикуйте HTML или выполненную копию отдельно, а не в основной ветке. Подробнее — в главе <a href="/openfamcs-demo/handbook/python/git-dlya-ml-proekta/" rel="noopener noreferrer nofollow">Git для ML-проекта</a>.</p>
+<h2 id="colab-kaggle-vs-code">Colab, Kaggle, VS Code</h2>
+<ul>
+<li><strong>Google Colab</strong>: бесплатный доступ к GPU, но ресурсы не гарантированы (тип GPU, длина сессии и простои меняются, сессия может оборваться). Диск виртуальной машины <strong>стирается</strong> вместе с сессией: чекпоинты и данные храните на Google Drive (<code>drive.mount</code>) или в облачном хранилище, сохраняйте чекпоинт каждые N шагов. Окружение не ваше: версии библиотек предустановлены, фиксируйте их в первой ячейке.</li>
+<li><strong>Kaggle Notebooks</strong>: GPU/TPU в рамках квот в неделю; доступ в интернет отключён для соревновательных ноутбуков; выходные файлы лежат в <code>/kaggle/working</code>, данные — только для чтения в <code>/kaggle/input</code>.</li>
+<li><strong>VS Code</strong> (расширения Python и Jupyter): те же <code>.ipynb</code>, но с отладчиком, автодополнением, git-диффом и выбором ядра из <code>.venv</code>; файлы <code>.py</code> с разделителями <code># %%</code> запускаются как ячейки без <code>.ipynb</code> вообще. Это удобный компромисс между скриптом и ноутбуком.</li>
+<li><strong>JupyterLab</strong> локально: <code>uv run --with jupyterlab jupyter lab</code> (или добавьте <code>jupyterlab</code> в группу зависимостей <code>notebooks</code>).</li>
+</ul>
+<p>Лимиты и квоты облачных сервисов меняются, актуальные значения смотрите в их документации перед планированием обучения.</p>
+<h2 id="когда-ноутбук-должен-стать-модулем">Когда ноутбук должен стать модулем</h2>
+<p>Признаки: ячейка длиннее экрана; код копируется между ноутбуками; нужен запуск по расписанию или в проде; нужны тесты; ноутбук нельзя перезапустить, не дождавшись часа. Порядок: функции — в <code>src/pkg/*.py</code>, ноутбук импортирует их и остаётся «тонким» слоем: параметры, вызов, графики, выводы. Обучение и инференс — скрипты с аргументами командной строки; ноутбук читает их результаты. Как оформить итог исследования — см. <a href="/openfamcs-demo/handbook/python/kak-oformit-rezultat/" rel="noopener noreferrer nofollow">Как оформить результат</a>.</p>
+<h2 id="ловушки">Ловушки</h2>
+<ul>
+<li>Результаты, полученные «после нескольких правок без перезапуска»; графики без подписей осей, потерянные после очистки выводов.</li>
+<li>Данные и секреты в ноутбуке (путь <code>/Users/me/...</code>, токены в выводах, которые попадут в git вместе с <code>.ipynb</code>).</li>
+<li>Утечки через состояние: <code>scaler.fit</code> выполнен на всём датасете в ячейке выше, а ячейка разбиения запущена позже.</li>
+<li>Огромные выводы (<code>print(df)</code> на миллион строк) раздувают файл и вкладку браузера.</li>
+<li>Ядро занимает GPU-память после остановки обучения: <code>Restart</code> освобождает её, <code>del model</code> часто — нет.</li>
+<li>На собеседованиях: что такое ядро и почему ноутбуки невоспроизводимы; как вы запускаете эксперименты на сервере; как хранить ноутбуки в git; когда код надо выносить из ноутбука; как параметризовать ноутбук.</li>
+</ul>
+<h2 id="проверь-себя">Проверь себя</h2>
+<details class="callout md details"><summary>Что такое ядро и что произойдёт с переменными при его перезапуске?</summary>
+<p>Ядро — процесс, исполняющий код ячеек. При перезапуске вся память (переменные, загруженные модули, модели на GPU) сбрасывается, файлы на диске остаются.</p>
+</details>
+<details class="callout md details"><summary>Ноутбук выдаёт разные результаты при повторных прогонах. С чего начать?</summary>
+<p><code>Restart &amp; Run All</code>: если результат меняется — проверить сиды (передавать <code>rng</code> и фиксировать во всех библиотеках), недетерминизм GPU и мутацию данных в ячейках, запускаемых повторно.</p>
+</details>
+<details class="callout md details"><summary>Как запустить один и тот же ноутбук с пятью значениями learning rate на сервере?</summary>
+<p>Пометить ячейку конфига тегом <code>parameters</code> и запустить <code>papermill exp.ipynb out/lr_X.ipynb -p lr X</code> в цикле (в <code>tmux</code>/<code>nohup</code>); выходные ноутбуки — журнал прогонов.</p>
+</details>
+<details class="callout md details"><summary>Зачем `%autoreload 2` и в чём его предел?</summary>
+<p>Подхватывает изменения в импортируемых <code>.py</code>-модулях без перезапуска ядра, позволяя держать логику вне ноутбука. Методы старых объектов подменяются, но состояние от старого <code>__init__</code> не пересоздаётся; смена <code>@property</code> на метод и C-расширения не поддерживаются — тогда пересоздать объект или перезапустить ядро.</p>
+</details>
+<details class="callout md details"><summary>Как хранить ноутбуки в git, чтобы диффы были читаемыми?</summary>
+<p>Либо чистить выводы (<code>nbstripout</code>/<code>nbconvert --clear-output</code>), либо хранить парный <code>.py</code> в формате percent через <code>jupytext</code> и коммитить его.</p>
+</details>
+<h2 id="что-почитать">Что почитать</h2>
+<ul>
+<li><a href="https://docs.jupyter.org/" rel="noopener noreferrer nofollow">Project Jupyter: Documentation</a> и <a href="https://jupyterlab.readthedocs.io/" rel="noopener noreferrer nofollow">JupyterLab docs</a>.</li>
+<li><a href="https://ipython.readthedocs.io/en/stable/interactive/magics.html" rel="noopener noreferrer nofollow">IPython: Built-in magic commands</a>, <a href="https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html" rel="noopener noreferrer nofollow">autoreload</a>.</li>
+<li><a href="https://nbconvert.readthedocs.io/en/latest/execute_api.html" rel="noopener noreferrer nofollow">nbconvert: Executing notebooks</a>.</li>
+<li><a href="https://papermill.readthedocs.io/" rel="noopener noreferrer nofollow">papermill</a>.</li>
+<li><a href="https://jupytext.readthedocs.io/" rel="noopener noreferrer nofollow">jupytext</a> и <a href="https://github.com/kynan/nbstripout" rel="noopener noreferrer nofollow">nbstripout</a>.</li>
+<li><a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks" rel="noopener noreferrer nofollow">VS Code: Jupyter Notebooks</a>.</li>
+<li><a href="https://research.google.com/colaboratory/faq.html" rel="noopener noreferrer nofollow">Google Colab: FAQ</a>.</li>
+</ul>
+</div>
+
+
+        <div class="stage-f" id="stage-f">
+  
+  
+  <span class="spacer"></span>
+  
+  
+    <a class="btn btn-outline" href="/openfamcs-demo/accounts/login/?next=/courses/ml-basics/python/jupyter-noutbuki/%3Fstep%3D1">Войти</a>
+    <a class="btn btn-primary" href="/openfamcs-demo/courses/ml-basics/python/jupyter-noutbuki/step-2/" data-step-next>Дальше<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+    
+  
+</div>
+
+      </section>
+      <div class="fb-wrap" id="lesson-feedback">
+
+</div>
+
+      
+      <nav class="pager" aria-label="Соседние уроки">
+        <a href="/openfamcs-demo/courses/ml-basics/python/pandas-i-polars/"><span>Назад</span>Таблицы: pandas и polars</a>
+        <a href="/openfamcs-demo/courses/ml-basics/python/vizualizaciya/"><span>Дальше</span>Графики, которые читаются: matplotlib и seaborn</a>
+      </nav>
+    </article>
+  </div>
+</div>
+
+
+</main>
+
+<footer class="ftr" data-theme="dark">
+  <svg class="sym fern" viewBox="0 0 40.5 65.02" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#fern"/></svg>
+  <div class="container">
+    <div class="ftr-row">
+      <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
+      <ul class="ftr-links">
+        <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
+        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
+        <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
+        <li><a href="/openfamcs-demo/news/">Новости</a></li>
+        <li><a href="/openfamcs-demo/people/">Авторы</a></li>
+        <li><a href="/openfamcs-demo/about/">О&nbsp;нас</a></li>
+        <li><a href="/openfamcs-demo/propose/">Предложить или исправить</a></li>
+        <li><a href="/openfamcs-demo/privacy/">Конфиденциальность</a></li>
+      </ul>
+    </div>
+    <div class="ftr-big" aria-hidden="true">OPEN<span class="d">·</span>FAMCS</div>
+    <p class="ftr-copy">© 2026 OPEN FAMCS · независимый проект выпускников ФПМИ БГУ · Минск</p>
+  </div>
+</footer>
+
+<div class="toasts-region" aria-live="polite" id="toasts">
+
+</div>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* about, people, news (EDU FAMCS). Tokens only, no hex. Loaded after hub.css; classes prefixed ab- / pp- / nw-. */
+/* about, people, news (OPEN FAMCS). Tokens only, no hex. Loaded after hub.css; classes prefixed ab- / pp- / nw-. */
 
 .ab-face,.pp-face,.nw-date{font-family:var(--font-display)}
 
