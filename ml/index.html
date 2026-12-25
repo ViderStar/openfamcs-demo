@@ -34,7 +34,7 @@
 <script src="/openfamcs-demo/static/js/site.js" defer></script>
 
 </head>
-<body class="pg-ml" hx-headers='{"X-CSRFToken": "tZS1IH5p3W9Kd5F28Zc3bCAb7DEdmpdTunHWnmhYyqLktkd7d3HBezqB7NOHJEup"}'>
+<body class="pg-ml" hx-headers='{"X-CSRFToken": "zdIjMbeF24uvCG0WAuAsus7gv6gF4G5G8W5v79OXyTH2SIIR430YfBn6kAxxHGds"}'>
 <a class="skip" href="#main">К содержанию</a>
 <div class="demo-bar" role="note">Демо-версия для отзывов: вход, запись на курсы и формы здесь не работают.</div>
 
@@ -45,8 +45,7 @@
       <span class="short"><img class="only-light" src="/openfamcs-demo/static/brand/logo/logo-open-light.svg" alt="OPEN FAMCS" height="30"><img class="only-dark" src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" height="30"></span>
     </a>
     <nav class="nav" id="main-nav" aria-label="Основная навигация">
-      <a href="/openfamcs-demo/#courses">Курсы</a>
-      <a href="/openfamcs-demo/ml/" aria-current="page">Машинное обучение</a>
+      <a href="/openfamcs-demo/#courses" aria-current="page">Курсы</a>
       
       <a href="/openfamcs-demo/handbook/" >Конспекты</a>
       <a href="/openfamcs-demo/news/" >Новости</a>
@@ -77,7 +76,10 @@
         <span class="hpill"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-flag"/></svg>проект на&nbsp;каждый поток</span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="/openfamcs-demo/courses/season-3/">Записаться<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+        
+<a class="btn btn-primary btn-lg" href="/openfamcs-demo/accounts/login/?next=/ml/">Записаться<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+
+
         <a class="btn btn-glass btn-lg" href="#plan">Программа</a>
       </div>
     </div>
@@ -92,10 +94,10 @@
 
 <section class="section tight" id="streams" aria-labelledby="streams-t">
   <div class="container">
-    <div class="sec-title"><h2 id="streams-t" class="display-l">Потоки</h2></div>
+    <div class="sec-title"><h2 id="streams-t" class="display-l">Один поток&nbsp;— один проект</h2></div>
     <div class="streams">
       
-      <a class="stream-card s-recsys" href="/openfamcs-demo/courses/season-3/">
+      <div class="stream-card s-recsys">
         <div class="stream-art"><span class="idx">01</span>
 
 <svg viewBox="0 0 220 120" aria-hidden="true">
@@ -109,11 +111,11 @@
 </div>
         <div class="stream-body">
           <div class="row"><span class="badge stream dot">февраль</span></div>
-          <h3 class="h3">Рекомендательные системы и поиск</h3>
+          <h3 class="h3">Рекомендательные системы и поиск<small>Коллаборативная фильтрация, ALS, two-tower, BM25 и learning to rank.</small></h3>
         </div>
-      </a>
+      </div>
       
-      <a class="stream-card s-nlp" href="/openfamcs-demo/courses/season-3/">
+      <div class="stream-card s-nlp">
         <div class="stream-art"><span class="idx">02</span>
 
 <svg viewBox="0 0 220 120" aria-hidden="true" fill="currentColor">
@@ -127,11 +129,11 @@
 </div>
         <div class="stream-body">
           <div class="row"><span class="badge stream dot">март</span></div>
-          <h3 class="h3">NLP, LLM и агенты</h3>
+          <h3 class="h3">NLP, LLM и агенты<small>Трансформеры, дообучение и RAG, инструменты и оценка агентов.</small></h3>
         </div>
-      </a>
+      </div>
       
-      <a class="stream-card s-mlops" href="/openfamcs-demo/courses/season-3/">
+      <div class="stream-card s-mlops">
         <div class="stream-art"><span class="idx">03</span>
 
 <svg viewBox="0 0 220 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"><path d="M54 60H74M124 60H144"/><path d="M169 80V98C169 104 165 106 160 106H44C36 106 32 102 32 96V80" stroke-dasharray="4 5"/></g><g fill="currentColor"><rect x="10" y="40" width="44" height="40" rx="10" opacity=".2"/><rect x="74" y="34" width="50" height="52" rx="12"/><rect x="144" y="40" width="50" height="40" rx="10" opacity=".2"/><rect x="20" y="50" width="24" height="6" rx="3"/><rect x="20" y="62" width="16" height="6" rx="3" opacity=".5"/><path d="M154 68l8-10 8 6 12-14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="none" stroke="var(--surface)" stroke-width="2" opacity=".85"><path d="M84 48h30M84 60h30M84 72h18"/></g><g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"><rect x="62" y="12" width="74" height="12" rx="6"/><path d="M99 24v10"/></g><circle cx="194" cy="40" r="7" fill="var(--accent)"/></svg>
@@ -139,9 +141,9 @@
 </div>
         <div class="stream-body">
           <div class="row"><span class="badge stream dot">апрель</span></div>
-          <h3 class="h3">System Design и MLOps</h3>
+          <h3 class="h3">System Design и MLOps<small>Как спроектировать ML-систему и довести её до продакшена: Docker, Airflow, MLflow.</small></h3>
         </div>
-      </a>
+      </div>
       
     </div>
   </div>
@@ -151,7 +153,7 @@
 
 <section class="section tight" id="plan" aria-labelledby="plan-t">
   <div class="container">
-    <div class="sec-title"><h2 id="plan-t" class="display-l">Расписание</h2></div>
+    <div class="sec-title"><h2 id="plan-t" class="display-l">Старт в&nbsp;феврале. Защиты до&nbsp;июля</h2></div>
     <div class="gantt" style="--cols:10">
       <div class="g-row head">
         <span class="g-spacer"></span>
@@ -159,26 +161,26 @@
       </div>
       
       <div class="g-row s-recsys">
-        <a class="g-label" href="/openfamcs-demo/courses/season-3/">
+        <span class="g-label">
           <span class="idx">01</span>
           <b>Рекомендательные системы и поиск</b>
-        </a>
+        </span>
         <div class="g-track"><span class="g-bar" style="grid-column:1 / 3"></span></div>
       </div>
       
       <div class="g-row s-nlp">
-        <a class="g-label" href="/openfamcs-demo/courses/season-3/">
+        <span class="g-label">
           <span class="idx">02</span>
           <b>NLP, LLM и агенты</b>
-        </a>
+        </span>
         <div class="g-track"><span class="g-bar" style="grid-column:3 / 5"></span></div>
       </div>
       
       <div class="g-row s-mlops">
-        <a class="g-label" href="/openfamcs-demo/courses/season-3/">
+        <span class="g-label">
           <span class="idx">03</span>
           <b>System Design и MLOps</b>
-        </a>
+        </span>
         <div class="g-track"><span class="g-bar" style="grid-column:5 / 7"></span></div>
       </div>
       
@@ -197,15 +199,15 @@
   <div class="container">
     <div class="sec-title"><h2 id="nl-t" class="display-l">Ближайшее занятие</h2></div>
     
-    <a class="nl s-recsys" href="/openfamcs-demo/courses/season-3/recsys/intro-metrics/">
+    <div class="nl s-recsys">
       <div class="nl-date"><b>8</b><span>февраля</span></div>
       <div>
         <span class="badge stream dot">Рекомендательные системы и поиск</span>
         <h3 class="h2">Введение в рекомендации и метрики</h3>
         
       </div>
-      <span class="btn btn-secondary">Открыть<svg class="ico sm" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></span>
-    </a>
+      
+    </div>
     
   </div>
 </section>
@@ -213,7 +215,7 @@
 
 <section class="section tight" aria-labelledby="flow-t">
   <div class="container">
-    <div class="sec-title"><h2 id="flow-t" class="display-l">Как проходит поток</h2></div>
+    <div class="sec-title"><h2 id="flow-t" class="display-l">От&nbsp;лекции до&nbsp;сертификата</h2></div>
     <div class="flow" style="--n:5">
       <div class="flow-i"><span class="fi"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-book"/></svg></span><h3 class="h4">Лекции</h3></div>
       <a class="flow-i" href="/openfamcs-demo/handbook/engineering/ml-sandbox/"><span class="fi"><svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-layers"/></svg></span><h3 class="h4">Практика в&nbsp;ML&nbsp;Sandbox</h3></a>
@@ -230,7 +232,7 @@
 <section class="section tight" aria-labelledby="stats-t">
   <div class="container">
     <div class="band stats-band">
-      <h2 id="stats-t" class="display-l">Уже сделали</h2>
+      <h2 id="stats-t" class="display-l">Уже доказали делом</h2>
       <div class="mega">
         <div><b>2</b><span>сезона</span></div><div><b>42</b><span>занятия</span></div><div><b>929</b><span>проверенных работ</span></div><div><b>55</b><span>сертификатов</span></div>
       </div>
@@ -242,7 +244,7 @@
 
 <section class="section tight" id="seasons" aria-labelledby="seasons-t">
   <div class="container">
-    <div class="sec-title"><h2 id="seasons-t" class="display-l">Сезоны</h2></div>
+    <div class="sec-title"><h2 id="seasons-t" class="display-l">Было и&nbsp;будет</h2></div>
     <div class="idx-list season-tiles">
       
 
@@ -277,7 +279,7 @@
 
 <section class="section tight" aria-labelledby="team-t">
   <div class="container">
-    <div class="sec-title"><h2 id="team-t" class="display-l">Лекторы</h2></div>
+    <div class="sec-title"><h2 id="team-t" class="display-l">Учат действующие инженеры</h2></div>
     <div class="team fit">
       
       <div class="member s-recsys">
@@ -291,7 +293,7 @@
       </div>
       
       <div class="member s-mlops">
-        <span class="face">АБ</span>
+        <span class="face"><img src="/openfamcs-demo/media/people/person-27.jpg" alt="" loading="lazy"></span>
         <div><h3 class="h3"><a href="/openfamcs-demo/people/aleksey-belenkov/">Алексей Беленков</a></h3><p>System Design и MLOps</p></div>
       </div>
       
@@ -306,7 +308,10 @@
       <div>
         <h2 class="display-l">Вайбкодинг можно. Понимание&nbsp;— на&nbsp;защите.</h2>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="/openfamcs-demo/courses/season-3/">Записаться<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+          
+<a class="btn btn-primary btn-lg" href="/openfamcs-demo/accounts/login/?next=/ml/">Записаться<svg class="ico" aria-hidden="true"><use href="/openfamcs-demo/static/brand/icons.svg#i-arrow"/></svg></a>
+
+
           <a class="btn btn-glass btn-lg" href="#seasons">Прошлые сезоны</a>
         </div>
       </div>
@@ -325,7 +330,6 @@
       <a href="/openfamcs-demo/" aria-label="OPEN FAMCS — главная"><img src="/openfamcs-demo/static/brand/logo/logo-open-dark.svg" alt="OPEN FAMCS" width="201" height="40"></a>
       <ul class="ftr-links">
         <li><a href="/openfamcs-demo/#courses">Курсы</a></li>
-        <li><a href="/openfamcs-demo/ml/">Машинное обучение</a></li>
         <li><a href="/openfamcs-demo/handbook/">Конспекты</a></li>
         <li><a href="/openfamcs-demo/news/">Новости</a></li>
         <li><a href="/openfamcs-demo/people/">Авторы</a></li>

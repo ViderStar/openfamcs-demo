@@ -139,6 +139,8 @@
 
 /* ══ flat layer (design/flat) ═════════════════════════════════════════════ */
 /* index: a two-column typographic table of contents */
+.hb-topic+.hb-topic{margin-top:clamp(48px,7vw,88px)}
+.hb-topic>.display-l{margin-bottom:24px}
 .hb-toc-list{columns:2;column-gap:64px;border-top:1px solid var(--line-strong)}
 .hb-tile{break-inside:avoid;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;padding:22px 0;border-bottom:1px dashed var(--line-strong);
   color:var(--text);text-decoration:none;transition:padding var(--dur-2) var(--ease)}
@@ -146,10 +148,16 @@
 .hb-tile .n{font:800 15px/1 var(--font-display);color:var(--faint);letter-spacing:.04em}
 .hb-tile.has-pic{grid-template-columns:104px minmax(0,1fr) auto;align-items:center;padding:18px 0}
 .hb-tile .pic{width:104px}
-.hb-tile .t h2{font:800 clamp(20px,2.2vw,28px)/1.15 var(--font-display);letter-spacing:-.03em;color:var(--heading)}
+.hb-tile .t h3{font:800 clamp(20px,2.2vw,28px)/1.15 var(--font-display);letter-spacing:-.03em;color:var(--heading)}
 .hb-tile .t .progress{display:block;margin-top:12px;max-width:260px;height:3px;box-shadow:none}
 .hb-tile .c{font-size:14px;color:var(--muted);white-space:nowrap}
-@media (max-width:760px){.hb-toc-list{columns:1}}
+@media (max-width:760px){
+  .hb-toc-list{columns:1}
+  .hb-tile.has-pic{grid-template-columns:84px minmax(0,1fr)}
+  .hb-tile .pic{width:84px}
+  .hb-tile .t h3{font-size:19px}
+  .hb-tile .c{grid-column:2}
+}
 
 /* search hits as rows */
 .hb-hits{gap:0;border-top:1px solid var(--line-strong)}
